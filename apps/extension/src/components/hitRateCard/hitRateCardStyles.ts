@@ -160,3 +160,46 @@ export const LineValue = styled.span`
   font-variant-numeric: tabular-nums;
   color: ${shadcnTheme.foreground};
 `;
+
+export const SignInPanel = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`;
+
+export const PlayerContext = styled.div`
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: ${shadcnTheme.cardForeground};
+`;
+
+export const HelperText = styled.p`
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: ${shadcnTheme.mutedForeground};
+`;
+
+export const SignInButton = styled.button`
+  width: 100%;
+  border: none;
+  background: ${shadcnTheme.primary};
+  color: hsl(0 0% 98%);
+  padding: 0.5rem 0.75rem;
+  border-radius: ${shadcnTheme.radiusSm};
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  cursor: pointer;
+
+  &:hover {
+    background: hsl(240 5.9% 20%);
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${shadcnTheme.ring};
+    outline-offset: 2px;
+  }
+`;

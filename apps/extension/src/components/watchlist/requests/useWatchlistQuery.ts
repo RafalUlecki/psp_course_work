@@ -6,49 +6,48 @@ import {
   removeWatchlistPlayer,
 } from "./fetchWatchlist";
 
+export const WATCHLIST_QUERY_KEY = ["watchlist"] as const;
+
 interface UseWatchlistQueryProps {
-  clientId: string;
+  enabled: boolean;
 }
 
-export const watchlistQueryKey = (clientId: string): [string, string] => [
-  "watchlist",
-  clientId,
-];
-
 export const useWatchlistQuery = (props: UseWatchlistQueryProps) => {
-  const { clientId } = props;
+  const { enabled } = props;
 
   return useQuery({
-    queryKey: watchlistQueryKey(clientId),
-    queryFn: () => fetchWatchlist({ clientId }),
+    queryKey: WATCHLIST_QUERY_KEY,
+    queryFn: () => fetchWatchlist(),
+    enabled,
     retry: false,
     refetchOnWindowFocus: false,
   });
 };
 
-interface ToggleWatchlistVars {
-  playerId: number;
-  watched: boolean;
+interface UseWatchlistToggleProps {
+  enabled: boolean;
 }
 
-export const useWatchlistToggle = (props: UseWatchlistQueryProps) => {
-  const { clientId } = props;
+export const useWatchlistToggle = (props: UseWatchlistToggleProps) => {
+  const { enabled } = props;
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (vars: ToggleWatchlistVars): Promise<void> => {
-      const { playerId, watched } = vars;
+    mutationFn: async (mutationProps: {
+      playerId: number;
+      watched: boolean;
+    }) => {
+      const { playerId, watched } = mutationProps;
+
       if (watched) {
-        await removeWatchlistPlayer({ clientId, playerId });
+        await removeWatchlistPlayer({ playerId });
         return;
       }
 
-      await addWatchlistPlayer({ clientId, playerId });
+      await addWatchlistPlayer({ playerId });
     },
-    onSuccess: async (): Promise<void> => {
-      await queryClient.invalidateQueries({
-        queryKey: watchlistQueryKey(clientId),
-      });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: WATCHLIST_QUERY_KEY });
     },
   });
 };

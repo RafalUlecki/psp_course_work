@@ -18,6 +18,7 @@ export interface FetchHitRateSuccessResponse {
 
 export interface FetchHitRateFailureResponse {
   ok: false;
+  unauthorized?: boolean;
 }
 
 export type FetchHitRateResponse =

@@ -19,34 +19,91 @@
       }
 
       main {
-        max-width: 22rem;
+        max-width: 24rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
       }
 
       h1 {
-        margin: 0 0 0.25rem;
+        margin: 0;
         font-size: 1.125rem;
       }
 
-      p {
-        margin: 0 0 1rem;
+      .subtitle {
+        margin: 0.25rem 0 0;
         color: hsl(240 3.8% 46.1%);
         font-size: 0.875rem;
       }
 
-      fieldset {
-        margin: 0;
-        padding: 0.75rem 1rem;
+      .card {
+        padding: 1rem;
         border: 1px solid hsl(240 5.9% 90%);
         border-radius: 0.5rem;
       }
 
-      legend {
-        padding: 0 0.25rem;
+      .card h2 {
+        margin: 0 0 0.75rem;
         font-size: 0.875rem;
         font-weight: 600;
       }
 
-      label {
+      .account-status {
+        margin: 0 0 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.35;
+      }
+
+      .account-details {
+        margin: 0 0 0.75rem;
+        color: hsl(240 3.8% 46.1%);
+        font-size: 0.8125rem;
+      }
+
+      .button-row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      button {
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+      }
+
+      .button-primary {
+        border: none;
+        background: hsl(240 5.9% 10%);
+        color: hsl(0 0% 98%);
+      }
+
+      .button-secondary {
+        border: 1px solid hsl(240 5.9% 90%);
+        background: hsl(0 0% 100%);
+        color: hsl(240 10% 3.9%);
+      }
+
+      .dev-only {
+        border-style: dashed;
+        border-color: hsl(38 92% 50%);
+        background: hsl(48 100% 96%);
+      }
+
+      .dev-only legend,
+      .dev-only h2 {
+        color: hsl(32 95% 30%);
+      }
+
+      fieldset.dev-only {
+        margin: 0;
+        padding: 0.75rem 1rem;
+      }
+
+      .dev-only label {
         display: flex;
         align-items: center;
         gap: 0.5rem;
@@ -54,14 +111,57 @@
         font-size: 0.875rem;
         cursor: pointer;
       }
+
+      .dev-banner {
+        margin: 0 0 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: hsl(32 95% 30%);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
     </style>
   </head>
   <body>
     <main>
-      <h1>PropHover</h1>
-      <p>Choose which test client owns the hover-card watchlist.</p>
-      <fieldset>
-        <legend>Client</legend>
+      <header>
+        <h1>PropHover</h1>
+        <p class="subtitle" id="versionLine">Settings</p>
+      </header>
+
+      <section class="card" id="accountCard" data-prophover-options-account="">
+        <h2>Account</h2>
+        <p class="account-status" id="accountStatus"></p>
+        <p class="account-details" id="accountDetails" hidden></p>
+        <div class="button-row">
+          <button
+            type="button"
+            class="button-primary"
+            id="signInButton"
+            data-prophover-options-sign-in=""
+            hidden
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            class="button-secondary"
+            id="signOutButton"
+            data-prophover-options-sign-out=""
+            hidden
+          >
+            Sign out
+          </button>
+        </div>
+      </section>
+
+      <fieldset class="dev-only" id="devClientFieldset" hidden>
+        <legend>Dev-only test client</legend>
+        <p class="dev-banner">Development fallback</p>
         <label>
           <input type="radio" name="clientId" value="A" />
           Client A

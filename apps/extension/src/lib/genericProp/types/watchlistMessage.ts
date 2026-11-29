@@ -12,13 +12,11 @@ export interface WatchlistListBody {
 export interface WatchlistGetMessage {
   type: typeof WATCHLIST_REQUEST_MESSAGE;
   method: "GET";
-  clientId: string;
 }
 
 export interface WatchlistMutateMessage {
   type: typeof WATCHLIST_REQUEST_MESSAGE;
   method: "POST" | "DELETE";
-  clientId: string;
   playerId: number;
 }
 
@@ -38,6 +36,7 @@ export interface WatchlistRequestSuccess {
 
 export interface WatchlistRequestFailure {
   ok: false;
+  unauthorized?: boolean;
 }
 
 export type WatchlistRequestResponse =

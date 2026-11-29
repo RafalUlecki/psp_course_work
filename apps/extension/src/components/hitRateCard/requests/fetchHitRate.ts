@@ -37,6 +37,9 @@ export const fetchHitRate = async (
   )) as FetchHitRateResponse;
 
   if (!isOkResponse(response)) {
+    if (response.unauthorized) {
+      throw new Error("Unauthorized");
+    }
     throw new Error("Hit rate request failed");
   }
 
