@@ -1,5 +1,7 @@
 # PropHover
 
+**PSP III architektūros dokumentas:** [docs/architekturos-dokumentas.md](docs/architekturos-dokumentas.md) (našumo testo kartojimas ir vienos komandos paleidimas — ten ir žemiau).
+
 Chrome plėtinys + Next.js API: ant **betsson.lt** NBA taškų eilutės užvedus pelę matote **hit rate** (kiek rungtynių statistika buvo **virš** linijos) pagal filtrus ir slankiklį. Rungtynių duomenys — Postgres (demo CSV). Klientas (**A** / **B**) yra tenant; watchlist yra **asmeninis kiekvienam vartotojui**. Vienas žmogus = klientas su vienu admin vartotoju. Tapatybė iš prisijungimo žetono (`POST /api/auth/login`).
 
 **Stack (dev):** Node 20 · Next 16 · React 19 · Postgres 16 · Prisma 6 · Chrome MV3 · Vite 6 · Docker Compose
