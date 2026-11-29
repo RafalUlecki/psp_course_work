@@ -1,0 +1,19 @@
+export const LOGIN_API_PATH = "/api/auth/login";
+
+export const AUTH_SIGN_IN_PATH = "/auth/sign-in";
+export const AUTH_SUCCESS_PATH = "/auth/success";
+
+export const AUTH_TOKEN_STORAGE_KEY = "prophoverAuthToken";
+
+export const PROPHOVER_AUTH_TOKEN_MESSAGE_TYPE = "prophover:auth-token";
+
+export const EXTENSION_FLOW_QUERY_VALUE = "1";
+
+export const CHROME_EXTENSION_ID_PATTERN = /^[a-p]{32}$/;
+
+export const HANDOFF_STATE_MAX_LENGTH = 128;
+
+export const WRONG_CREDENTIALS_UI_ERROR = "Wrong email or password.";
+
+export const EXTENSION_UNREACHABLE_NOTE =
+  "We could not reach the PropHover extension. You can close this tab and return to betsson.lt; if sign-in still fails in the extension, try again from the extension’s Sign in button.";

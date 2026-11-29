@@ -1,0 +1,28 @@
+import type { ChromeRuntime } from "./chromeRuntime";
+
+export interface SendAuthTokenToExtensionProps {
+  extensionId: string;
+  state: string;
+  token: string;
+  chromeRuntime: ChromeRuntime | null;
+}
+
+export type SendAuthTokenToExtensionReason =
+  | "missing_runtime"
+  | "invalid_extension_id"
+  | "invalid_state"
+  | "no_response"
+  | "rejected";
+
+export interface SendAuthTokenToExtensionSuccess {
+  ok: true;
+}
+
+export interface SendAuthTokenToExtensionFailure {
+  ok: false;
+  reason: SendAuthTokenToExtensionReason;
+}
+
+export type SendAuthTokenToExtensionResult =
+  | SendAuthTokenToExtensionSuccess
+  | SendAuthTokenToExtensionFailure;
