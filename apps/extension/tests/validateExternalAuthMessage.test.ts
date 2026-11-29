@@ -49,6 +49,68 @@ describe("validateExternalAuthMessage", () => {
     assert.deepEqual(result, { ok: false });
   });
 
+  it("should ignore a message when the state was never registered", () => {
+    const pendingStates = createPendingAuthStateStore(60_000);
+
+    const result = validateExternalAuthMessage({
+      message: {
+        type: AUTH_TOKEN_MESSAGE_TYPE,
+        token: "token-value",
+        state: "unregistered-state",
+      },
+      senderOrigin: "http://localhost:3000",
+      configuredWebOrigin: "http://localhost:3000",
+      pendingStates,
+      nowMs: 1_000,
+    });
+
+    assert.deepEqual(result, { ok: false });
+  });
+
+  it("should ignore a message when the pending state has expired", () => {
+    const pendingStates = createPendingAuthStateStore(1_000);
+    const state = "state-expired";
+    const nowMs = 3_000;
+
+    pendingStates.register(state, nowMs);
+
+    const result = validateExternalAuthMessage({
+      message: {
+        type: AUTH_TOKEN_MESSAGE_TYPE,
+        token: "token-value",
+        state,
+      },
+      senderOrigin: "http://localhost:3000",
+      configuredWebOrigin: "http://localhost:3000",
+      pendingStates,
+      nowMs: nowMs + 1_001,
+    });
+
+    assert.deepEqual(result, { ok: false });
+  });
+
+  it("should ignore a message when the type is not prophover auth", () => {
+    const pendingStates = createPendingAuthStateStore(60_000);
+    const state = "state-type";
+    const nowMs = 4_000;
+
+    pendingStates.register(state, nowMs);
+
+    const result = validateExternalAuthMessage({
+      message: {
+        type: "wrong-type",
+        token: "token-value",
+        state,
+      },
+      senderOrigin: "http://localhost:3000",
+      configuredWebOrigin: "http://localhost:3000",
+      pendingStates,
+      nowMs: nowMs + 1,
+    });
+
+    assert.deepEqual(result, { ok: false });
+  });
+
   it("should ignore a message when the state was already consumed", () => {
     const pendingStates = createPendingAuthStateStore(60_000);
     const state = "state-once";
