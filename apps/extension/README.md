@@ -4,9 +4,17 @@ Chrome Manifest V3 content script for `https://www.betsson.lt/*`. Full prerequis
 
 ## Behaviour
 
-Looks for player-name + line rows (bundled `players.json`) under a points market header containing `taškai` and not `+` (e.g. **Žaidėjo pelnyti taškai**). Hit-rate requests go through the background service worker to `GET /api/hit-rate`. The hover card is a fixed overlay on `document.body` (last-N, venue, line slider, watchlist star).
+Looks for player-name + line rows (bundled `players.json`) under a points market header containing `taškai` and not `+` (e.g. **Žaidėjo pelnyti taškai**). Hit-rate requests go through the background service worker to `GET /api/hit-rate` with `Authorization: Bearer <token>` when you are signed in. The hover card is a fixed overlay on `document.body` (last-N, venue, line slider, watchlist star).
 
-Pick **Client A** or **Client B** on the options page. That choice is stored in `chrome.storage.local` (`clientId`) and used locally to cache hover-card stars. Watchlist identity on the API comes from the login token, not `X-Client-Id`. After `seed:demo`, both clients start with empty watchlists unless the demo seed added per-user stars.
+When you are signed out, the hover card shows a **Sign in** prompt and does not load data. After sign-in, the web app sends the token back to the extension via `externally_connectable` (`chrome.runtime.sendMessage` with `{ type: "prophover:auth-token", token, state }`).
+
+## Sign-in contract (shared with PH-33)
+
+- Extension opens `<WEB_URL>/auth/sign-in?ext=1&state=<random>&extId=<chrome.runtime.id>` in a new tab.
+- Web success page calls `chrome.runtime.sendMessage(extId, { type: "prophover:auth-token", token, state })`.
+- Background validates origin, message type, and single-use `state` (about 10 minutes), then stores the token in `chrome.storage.local` only.
+
+Configure `VITE_WEB_APP_BASE` and `VITE_HIT_RATE_API_BASE` in `.env` (defaults to `http://localhost:3000` for both).
 
 ## Setup
 
@@ -17,13 +25,14 @@ Pick **Client A** or **Client B** on the options page. That choice is stored in 
    npm run seed:demo
    ```
 
-2. Copy `apps/extension/.env.example` to `apps/extension/.env`. Keep the placeholder:
+2. Copy `apps/extension/.env.example` to `apps/extension/.env`:
 
    ```bash
    VITE_HIT_RATE_API_BASE="http://localhost:3000"
+   VITE_WEB_APP_BASE="http://localhost:3000"
    ```
 
-3. Run the API and the extension watch build together (repo root; this is the documented start command):
+3. Run the API and the extension watch build together (repo root):
 
    ```bash
    npm start
@@ -38,11 +47,17 @@ Pick **Client A** or **Client B** on the options page. That choice is stored in 
 
 4. Chrome → `chrome://extensions` → Load unpacked → `apps/extension/dist`.
 
-5. Open a Betsson NBA event, market **Žaidėjo pelnyti taškai**, hover a seeded player. If that market is missing, use the curl fallback in the [root README demo](../../README.md#demo).
+5. Open PropHover **Extension options** to sign in, or use **Sign in** on the hover card when signed out.
 
-6. Pick **Client A** or **Client B** in extension options (`chrome://extensions` → PropHover → **Details** → **Extension options**). That picker is local-only; the API watchlist is the signed-in user's.
+6. Open a Betsson NBA event, market **Žaidėjo pelnyti taškai**, hover a seeded player.
 
 Reload the extension after each build and after `seed:demo` (it rewrites `players.json`).
+
+**Note:** End-to-end sign-in needs the PH-33 web auth page on `main`. Options account details use `GET /api/me` when that route is available.
+
+## Dev-only test client picker
+
+Non-production builds show a dashed **Development fallback** fieldset on the options page (Client A / B). It only updates the `clientId` storage key for local tooling and does not replace sign-in.
 
 Unit tests for this package live in `apps/extension/tests/` and run with:
 

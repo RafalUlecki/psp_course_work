@@ -9,10 +9,11 @@ interface UseHitRateQueryProps {
   lastN: number;
   opponent: string;
   venue: string;
+  enabled: boolean;
 }
 
 export const useHitRateQuery = (props: UseHitRateQueryProps) => {
-  const { playerId, stat, line, lastN, opponent, venue } = props;
+  const { playerId, stat, line, lastN, opponent, venue, enabled } = props;
 
   return useQuery({
     queryKey: ["hitRate", playerId, stat, line, lastN, opponent, venue],
@@ -25,6 +26,7 @@ export const useHitRateQuery = (props: UseHitRateQueryProps) => {
         opponent,
         venue,
       }),
+    enabled,
     retry: false,
     refetchOnWindowFocus: false,
   });

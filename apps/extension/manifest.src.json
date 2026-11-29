@@ -12,6 +12,12 @@
     "http://localhost:3000/*",
     "https://YOUR_HOSTED_API_ORIGIN.example/*"
   ],
+  "externally_connectable": {
+    "matches": [
+      "http://localhost:*/*",
+      "https://YOUR_HOSTED_WEB_ORIGIN.example/*"
+    ]
+  },
   "content_scripts": [
     {
       "matches": ["https://www.betsson.lt/*"],

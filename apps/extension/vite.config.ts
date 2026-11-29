@@ -1,17 +1,60 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { buildSync } from "esbuild";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
-const copyStaticExtensionFilesPlugin = (): Plugin => ({
-  name: "copy-static-extension-files",
+import manifestSource from "./manifest.src.json";
+
+const MANIFEST_VERSION = manifestSource.version;
+
+const resolveHostedOrigin = (
+  appBase: string,
+  placeholder: string,
+): string => {
+  const origin = new URL(appBase).origin;
+
+  if (origin.startsWith("http://localhost")) {
+    return placeholder;
+  }
+
+  return `${origin}/*`;
+};
+
+const writeManifestPlugin = (apiBase: string, webAppBase: string): Plugin => ({
+  name: "write-extension-manifest",
   closeBundle() {
     const distDir = resolve(__dirname, "dist");
     mkdirSync(distDir, { recursive: true });
-    copyFileSync(
-      resolve(__dirname, "manifest.src.json"),
+
+    const manifest = JSON.parse(
+      readFileSync(resolve(__dirname, "manifest.src.json"), "utf8"),
+    ) as {
+      host_permissions: string[];
+      externally_connectable: { matches: string[] };
+    };
+
+    const hostedApiMatch = resolveHostedOrigin(
+      apiBase,
+      "https://YOUR_HOSTED_API_ORIGIN.example/*",
+    );
+    const hostedWebMatch = resolveHostedOrigin(
+      webAppBase,
+      "https://YOUR_HOSTED_WEB_ORIGIN.example/*",
+    );
+
+    manifest.host_permissions = [
+      "http://localhost:3000/*",
+      hostedApiMatch,
+    ];
+    manifest.externally_connectable.matches = [
+      "http://localhost:*/*",
+      hostedWebMatch,
+    ];
+
+    writeFileSync(
       resolve(distDir, "manifest.json"),
+      `${JSON.stringify(manifest, null, 2)}\n`,
     );
     copyFileSync(
       resolve(__dirname, "options.html"),
@@ -20,7 +63,10 @@ const copyStaticExtensionFilesPlugin = (): Plugin => ({
   },
 });
 
-const bundleBackgroundPlugin = (apiBase: string): Plugin => ({
+const bundleBackgroundPlugin = (
+  apiBase: string,
+  webAppBase: string,
+): Plugin => ({
   name: "bundle-background",
   closeBundle() {
     buildSync({
@@ -31,12 +77,13 @@ const bundleBackgroundPlugin = (apiBase: string): Plugin => ({
       target: "chrome114",
       define: {
         "import.meta.env.VITE_HIT_RATE_API_BASE": JSON.stringify(apiBase),
+        "import.meta.env.VITE_WEB_APP_BASE": JSON.stringify(webAppBase),
       },
     });
   },
 });
 
-const bundleOptionsPlugin = (): Plugin => ({
+const bundleOptionsPlugin = (devOptions: boolean): Plugin => ({
   name: "bundle-options",
   closeBundle() {
     buildSync({
@@ -45,6 +92,10 @@ const bundleOptionsPlugin = (): Plugin => ({
       bundle: true,
       format: "iife",
       target: "chrome114",
+      define: {
+        __PROPHOVER_EXTENSION_VERSION__: JSON.stringify(MANIFEST_VERSION),
+        __PROPHOVER_DEV_OPTIONS__: JSON.stringify(devOptions),
+      },
     });
   },
 });
@@ -52,13 +103,15 @@ const bundleOptionsPlugin = (): Plugin => ({
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, "VITE_");
   const apiBase = env.VITE_HIT_RATE_API_BASE || "http://localhost:3000";
+  const webAppBase = env.VITE_WEB_APP_BASE || apiBase;
+  const devOptions = mode !== "production";
 
   return {
     plugins: [
       react(),
-      bundleBackgroundPlugin(apiBase),
-      bundleOptionsPlugin(),
-      copyStaticExtensionFilesPlugin(),
+      bundleBackgroundPlugin(apiBase, webAppBase),
+      bundleOptionsPlugin(devOptions),
+      writeManifestPlugin(apiBase, webAppBase),
     ],
     build: {
       outDir: "dist",

@@ -1,4 +1,31 @@
 import {
+  AUTH_ME_API_PATH,
+  AUTH_REVOKE_API_PATH,
+  FETCH_PROFILE_MESSAGE,
+  SIGN_OUT_MESSAGE,
+  START_SIGN_IN_MESSAGE,
+} from "./auth/constants";
+import {
+  clearAuthSessionExpired,
+  clearAuthToken,
+  markAuthSessionExpired,
+  readAuthToken,
+  writeAuthToken,
+} from "./auth/authTokenStorage";
+import { buildSignInUrl } from "./auth/buildSignInUrl";
+import { parseMeProfile } from "./auth/parseMeProfile";
+import {
+  createPendingAuthStateStore,
+  generateAuthState,
+} from "./auth/pendingAuthState";
+import {
+  handleUnauthorizedResponse,
+  isUnauthorizedResponse,
+} from "./auth/resolveApiUnauthorized";
+import { resolveWebOriginFromBase } from "./auth/resolveAllowedSenderOrigin";
+import { validateExternalAuthMessage } from "./auth/validateExternalAuthMessage";
+import type { FetchProfileResponse } from "./auth/types/runtimeMessages";
+import {
   FETCH_HIT_RATE_MESSAGE,
   HIT_RATE_API_PATH,
   WATCHLIST_API_PATH,
@@ -13,8 +40,13 @@ import type {
   WatchlistRequestResponse,
 } from "./lib/genericProp/types/watchlistMessage";
 
-const HIT_RATE_API_BASE =
+const API_BASE =
   import.meta.env.VITE_HIT_RATE_API_BASE || "http://localhost:3000";
+const WEB_APP_BASE =
+  import.meta.env.VITE_WEB_APP_BASE || API_BASE;
+const CONFIGURED_WEB_ORIGIN = resolveWebOriginFromBase(WEB_APP_BASE);
+
+const pendingAuthStates = createPendingAuthStateStore();
 
 const isFetchHitRateMessage = (
   message: FetchHitRateMessage | WatchlistRequestMessage | { type?: string },
@@ -25,9 +57,46 @@ const isWatchlistRequestMessage = (
 ): message is WatchlistRequestMessage =>
   message.type === WATCHLIST_REQUEST_MESSAGE;
 
+const buildAuthorizedHeaders = (
+  token: string | null,
+  headers?: HeadersInit,
+): Headers => {
+  const next = new Headers(headers);
+
+  if (token !== null) {
+    next.set("Authorization", `Bearer ${token}`);
+  }
+
+  return next;
+};
+
+const apiFetch = async (
+  url: string,
+  init?: RequestInit,
+): Promise<Response> => {
+  const token = await readAuthToken();
+  const headers = buildAuthorizedHeaders(token, init?.headers);
+  const response = await fetch(url, { ...init, headers });
+
+  if (isUnauthorizedResponse(response)) {
+    await handleUnauthorizedResponse({
+      hadToken: token !== null,
+      onMarkSessionExpired: markAuthSessionExpired,
+    });
+  }
+
+  return response;
+};
+
 const fetchHitRateFromApi = async (
   message: FetchHitRateMessage,
 ): Promise<FetchHitRateResponse> => {
+  const token = await readAuthToken();
+
+  if (token === null) {
+    return { ok: false, unauthorized: true };
+  }
+
   const { playerId, stat, line, lastN, opponent, venue } = message;
   const params = new URLSearchParams({
     playerId,
@@ -44,9 +113,13 @@ const fetchHitRateFromApi = async (
     params.set("venue", venue);
   }
 
-  const response = await fetch(
-    `${HIT_RATE_API_BASE}${HIT_RATE_API_PATH}?${params.toString()}`,
+  const response = await apiFetch(
+    `${API_BASE}${HIT_RATE_API_PATH}?${params.toString()}`,
   );
+
+  if (isUnauthorizedResponse(response)) {
+    return { ok: false, unauthorized: true };
+  }
 
   if (!response.ok) {
     return { ok: false };
@@ -58,9 +131,15 @@ const fetchHitRateFromApi = async (
 const fetchWatchlistFromApi = async (
   message: WatchlistRequestMessage,
 ): Promise<WatchlistRequestResponse> => {
+  const token = await readAuthToken();
+
+  if (token === null) {
+    return { ok: false, unauthorized: true };
+  }
+
   const { method } = message;
   const init: RequestInit = { method };
-  let url = `${HIT_RATE_API_BASE}${WATCHLIST_API_PATH}`;
+  let url = `${API_BASE}${WATCHLIST_API_PATH}`;
 
   if (method === "POST") {
     init.headers = { "Content-Type": "application/json" };
@@ -71,7 +150,11 @@ const fetchWatchlistFromApi = async (
     url += `?playerId=${message.playerId}`;
   }
 
-  const response = await fetch(url, init);
+  const response = await apiFetch(url, init);
+
+  if (isUnauthorizedResponse(response)) {
+    return { ok: false, unauthorized: true };
+  }
 
   if (!response.ok) {
     return { ok: false };
@@ -80,7 +163,123 @@ const fetchWatchlistFromApi = async (
   return { ok: true, body: await response.json() };
 };
 
+const fetchMeProfile = async (): Promise<FetchProfileResponse> => {
+  const token = await readAuthToken();
+
+  if (token === null) {
+    return { ok: false };
+  }
+
+  const response = await apiFetch(`${API_BASE}${AUTH_ME_API_PATH}`);
+
+  if (isUnauthorizedResponse(response)) {
+    return { ok: false };
+  }
+
+  if (!response.ok) {
+    return { ok: true, profile: null };
+  }
+
+  const body = await response.json();
+  const profile = parseMeProfile(body);
+
+  return { ok: true, profile };
+};
+
+const revokeTokenOnServer = async (): Promise<void> => {
+  const token = await readAuthToken();
+
+  if (token === null) {
+    return;
+  }
+
+  await apiFetch(`${API_BASE}${AUTH_REVOKE_API_PATH}`, { method: "POST" });
+};
+
+const startSignInFlow = (): void => {
+  const state = generateAuthState();
+  pendingAuthStates.register(state, Date.now());
+
+  const url = buildSignInUrl({
+    webAppBase: WEB_APP_BASE,
+    state,
+    extensionId: chrome.runtime.id,
+  });
+
+  void chrome.tabs.create({ url });
+};
+
+const signOutFlow = async (): Promise<void> => {
+  await revokeTokenOnServer();
+  await clearAuthToken();
+  await clearAuthSessionExpired();
+};
+
+chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => {
+  const validated = validateExternalAuthMessage({
+    message,
+    senderOrigin: sender.origin,
+    configuredWebOrigin: CONFIGURED_WEB_ORIGIN,
+    pendingStates: pendingAuthStates,
+    nowMs: Date.now(),
+  });
+
+  if (!validated.ok) {
+    return;
+  }
+
+  void writeAuthToken(validated.token).then(() => {
+    sendResponse({ ok: true });
+  });
+
+  return true;
+});
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (
+    typeof message === "object" &&
+    message !== null &&
+    "type" in message &&
+    message.type === START_SIGN_IN_MESSAGE
+  ) {
+    startSignInFlow();
+    sendResponse({ ok: true });
+    return true;
+  }
+
+  if (
+    typeof message === "object" &&
+    message !== null &&
+    "type" in message &&
+    message.type === SIGN_OUT_MESSAGE
+  ) {
+    void signOutFlow()
+      .then(() => {
+        sendResponse({ ok: true });
+      })
+      .catch(() => {
+        sendResponse({ ok: false });
+      });
+    return true;
+  }
+
+  if (
+    typeof message === "object" &&
+    message !== null &&
+    "type" in message &&
+    message.type === FETCH_PROFILE_MESSAGE
+  ) {
+    void fetchMeProfile()
+      .then((result) => {
+        sendResponse(result);
+      })
+      .catch(() => {
+        const failure: FetchProfileResponse = { ok: false };
+        sendResponse(failure);
+      });
+    return true;
+  }
+
   if (isFetchHitRateMessage(message)) {
     void fetchHitRateFromApi(message)
       .then((result) => {

@@ -25,17 +25,16 @@ const sendWatchlistMessage = async (
   return response;
 };
 
-export const fetchWatchlist = async (props: {
-  clientId: string;
-}): Promise<WatchlistListBody> => {
-  const { clientId } = props;
+export const fetchWatchlist = async (): Promise<WatchlistListBody> => {
   const response = await sendWatchlistMessage({
     type: WATCHLIST_REQUEST_MESSAGE,
     method: "GET",
-    clientId,
   });
 
   if (!isListSuccess(response)) {
+    if (!response.ok && response.unauthorized) {
+      throw new Error("Unauthorized");
+    }
     throw new Error("Watchlist request failed");
   }
 
@@ -43,14 +42,12 @@ export const fetchWatchlist = async (props: {
 };
 
 export const addWatchlistPlayer = async (props: {
-  clientId: string;
   playerId: number;
 }): Promise<void> => {
-  const { clientId, playerId } = props;
+  const { playerId } = props;
   const response = await sendWatchlistMessage({
     type: WATCHLIST_REQUEST_MESSAGE,
     method: "POST",
-    clientId,
     playerId,
   });
 
@@ -60,14 +57,12 @@ export const addWatchlistPlayer = async (props: {
 };
 
 export const removeWatchlistPlayer = async (props: {
-  clientId: string;
   playerId: number;
 }): Promise<void> => {
-  const { clientId, playerId } = props;
+  const { playerId } = props;
   const response = await sendWatchlistMessage({
     type: WATCHLIST_REQUEST_MESSAGE,
     method: "DELETE",
-    clientId,
     playerId,
   });
 
