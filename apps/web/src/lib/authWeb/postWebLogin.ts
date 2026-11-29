@@ -1,0 +1,59 @@
+import { INVALID_CREDENTIALS_ERROR } from "@/src/lib/auth/errors";
+
+import { LOGIN_API_PATH } from "./constants";
+import type {
+  PostWebLoginProps,
+  PostWebLoginResult,
+} from "./types/postWebLogin";
+
+interface LoginJsonBody {
+  token?: string;
+  error?: string;
+}
+
+const parseLoginJson = (text: string): LoginJsonBody | null => {
+  try {
+    const value: LoginJsonBody = JSON.parse(text);
+    if (value === null || typeof value !== "object" || Array.isArray(value)) {
+      return null;
+    }
+    return value;
+  } catch {
+    return null;
+  }
+};
+
+export const postWebLogin = async (
+  props: PostWebLoginProps,
+): Promise<PostWebLoginResult> => {
+  const { email, password, loginPath, fetchImpl } = props;
+  const path = loginPath.length > 0 ? loginPath : LOGIN_API_PATH;
+
+  let response: Response;
+
+  try {
+    response = await fetchImpl(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+    });
+  } catch {
+    return { ok: false, kind: "network" };
+  }
+
+  const bodyText = await response.text();
+  const parsed = parseLoginJson(bodyText);
+
+  if (response.status === 401) {
+    if (parsed?.error === INVALID_CREDENTIALS_ERROR) {
+      return { ok: false, kind: "invalid_credentials" };
+    }
+    return { ok: false, kind: "invalid_credentials" };
+  }
+
+  if (response.status !== 200 || parsed === null || typeof parsed.token !== "string") {
+    return { ok: false, kind: "unexpected" };
+  }
+
+  return { ok: true, token: parsed.token };
+};
