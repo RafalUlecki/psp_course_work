@@ -1,5 +1,6 @@
 import { isRequireAuthOk, requireAuth } from "@/src/lib/auth/requireAuth";
 import { handleListClientWatchlistsRequest } from "@/src/lib/clients/handleListClientWatchlistsRequest";
+import { withRateLimit } from "@/src/lib/rateLimit";
 
 const clientWatchlistsCorsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -10,7 +11,11 @@ const clientWatchlistsCorsHeaders = {
 export const OPTIONS = async (): Promise<Response> =>
   new Response(null, { status: 204, headers: clientWatchlistsCorsHeaders });
 
-export const GET = async (request: Request): Promise<Response> => {
+export const GET = async (request: Request): Promise<Response> =>
+  withRateLimit({
+    request,
+    responseHeaders: clientWatchlistsCorsHeaders,
+    handler: async () => {
   const auth = await requireAuth({
     authorizationHeader: request.headers.get("authorization"),
     now: new Date(),
@@ -31,4 +36,5 @@ export const GET = async (request: Request): Promise<Response> => {
     status: result.status,
     headers: clientWatchlistsCorsHeaders,
   });
-};
+    },
+  });
