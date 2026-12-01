@@ -26,6 +26,10 @@ npm run perf
 
 `npm test` is the unit-test command (Node test runner). It must be run from `apps/web` and also picks up `apps/extension/tests/**/*.test.ts`. It does not need a database.
 
+### API rate limits
+
+Public API routes use a fixed-window limiter (`src/lib/rateLimit.ts`): keyed by Bearer token when present, otherwise the first `x-forwarded-for` client IP (or a shared fallback). Limits are enforced in-memory in the Node process (expired windows are pruned). **Multiple app instances do not share counters** — use a shared store (e.g. Redis) if you scale horizontally. Over limit: HTTP 429 with `{ "error": "rate_limited" }` and a `Retry-After` header (seconds).
+
 `npm run perf` times sequential `GET /api/hit-rate` calls against the API (Compose on `localhost:3000` after the [root README](../../README.md) setup). It prints p50 / p95 / max versus the 300 ms Stage I target. Snapshot: [docs/performance/hit-rate-response-time.md](../../docs/performance/hit-rate-response-time.md).
 
 ## Database (Prisma + Postgres)
