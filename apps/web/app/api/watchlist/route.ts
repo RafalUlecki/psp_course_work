@@ -3,6 +3,7 @@ import {
   isGuardExtensionApiAccessOk,
 } from "@/src/lib/auth/requireExtensionClient";
 import { PROPHOVER_EXTENSION_KEY_HEADER } from "@/src/lib/auth/types/requireExtensionClient";
+import { withRateLimit } from "@/src/lib/rateLimit";
 import { handleWatchlistRequest } from "@/src/lib/watchlist/handleWatchlistRequest";
 
 const watchlistCorsHeaders = {
@@ -11,7 +12,11 @@ const watchlistCorsHeaders = {
   "Access-Control-Allow-Headers": `Authorization, Content-Type, ${PROPHOVER_EXTENSION_KEY_HEADER}`,
 };
 
-const jsonResult = async (request: Request): Promise<Response> => {
+const jsonResult = async (request: Request): Promise<Response> =>
+  withRateLimit({
+    request,
+    responseHeaders: watchlistCorsHeaders,
+    handler: async () => {
   const url = new URL(request.url);
   const auth = await guardExtensionApiAccess({
     authorizationHeader: request.headers.get("authorization"),
@@ -41,7 +46,8 @@ const jsonResult = async (request: Request): Promise<Response> => {
     status: result.status,
     headers: watchlistCorsHeaders,
   });
-};
+    },
+  });
 
 export const OPTIONS = async (): Promise<Response> =>
   new Response(null, { status: 204, headers: watchlistCorsHeaders });

@@ -1,4 +1,5 @@
 import { handleLoginRequest } from "@/src/lib/auth/handleLoginRequest";
+import { withRateLimit } from "@/src/lib/rateLimit";
 
 const loginCorsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -9,14 +10,19 @@ const loginCorsHeaders = {
 export const OPTIONS = async (): Promise<Response> =>
   new Response(null, { status: 204, headers: loginCorsHeaders });
 
-export const POST = async (request: Request): Promise<Response> => {
-  const result = await handleLoginRequest({
-    bodyText: await request.text(),
-    now: new Date(),
-  });
+export const POST = async (request: Request): Promise<Response> =>
+  withRateLimit({
+    request,
+    responseHeaders: loginCorsHeaders,
+    handler: async () => {
+      const result = await handleLoginRequest({
+        bodyText: await request.text(),
+        now: new Date(),
+      });
 
-  return Response.json(result.body, {
-    status: result.status,
-    headers: loginCorsHeaders,
+      return Response.json(result.body, {
+        status: result.status,
+        headers: loginCorsHeaders,
+      });
+    },
   });
-};

@@ -2,13 +2,16 @@
 
 Šis dokumentas atitinka Moodle šabloną *III-uzduoties-architekturos-dokumento-sablonas* ir fiksuoja **galutinės sistemos** sprendimus su nuorodomis į repozitoriją. I etapo projektavimo dokumentas: [PropHover-projektavimo-dokumetas.md](../PropHover-projektavimo-dokumetas.md).
 
-**Pastaba (2026-11):** dalis skyrių užbaigta prieš sujungiant **PH-33** (web prisijungimo UI) ir **PH-44** (plėtinio prisijungimas). Ten, kur palikta **TODO**, užduotis bus užbaigta po **PH-44**.
-
 ---
 
 ## 1. Sistema ir kontekstas
 
-**TODO** — trumpas sistemos aprašymas gynimui (nuoroda į [README.md](../README.md); palyginimas su I etapo apimtimi po auth UI užbaigimo).
+| Aspektas | Aprašymas (galutinė sistema) |
+| -------- | ---------------------------- |
+| **Paskirtis** | **PropHover** — Chrome MV3 plėtinys ir Next.js API: ant [betsson.lt](https://betsson.lt) NBA props eilutės užvedus pelę rodoma **hit rate** (kiek rungtynių statistika buvo **virš** linijos) pagal filtrus ir slankiklį. Rungtynių žurnalai — Postgres; skaičiavimas serveryje. Žr. [README.md](../README.md). |
+| **Naudotojai** | Žmonės, kurie tiria NBA statymų eilutes (props): užveda pelę, skaito %, naudoja filtrus; prisijungę gali kurti **asmeninį** watchlist. I etape: [PropHover-projektavimo-dokumetas.md §1](../PropHover-projektavimo-dokumetas.md). |
+| **Apimtis (III etapas)** | betsson.lt generinis eilučių detektorius ([apps/extension/src/lib/genericProp/detectPropRows.ts](../apps/extension/src/lib/genericProp/detectPropRows.ts)); hit-rate API su tenantais **A/B**, rolėmis **admin/member** ir kliento nustatymais ([apps/web/src/lib/hitRate/](../apps/web/src/lib/hitRate/), [apps/web/src/lib/clientSettings/](../apps/web/src/lib/clientSettings/)); Bearer autentifikacija web + plėtinys ([docs/auth-extension-handoff.md](auth-extension-handoff.md)); vienos komandos Compose paleidimas ([docker-compose.yml](../docker-compose.yml)). |
+| **Ne apimtyje** | Kitos sporto šakos, automatinis pelningų linijų ieškojimas, socialinis srautas — kaip I etape: [PropHover-projektavimo-dokumetas.md §2](../PropHover-projektavimo-dokumetas.md). |
 
 ---
 
@@ -98,7 +101,11 @@ Maršrutas: [apps/web/app/api/hit-rate/route.ts](../apps/web/app/api/hit-rate/ro
 | Šaknies `.env` pavyzdys | [.env.example](../.env.example) |
 | Web konteinerio startas (migracija, seed, `next start`) | [apps/web/docker-entrypoint.sh](../apps/web/docker-entrypoint.sh), [apps/web/Dockerfile](../apps/web/Dockerfile) |
 
-**TODO (PH-33 / PH-44):** galutinis prisijungimo srautas naršyklėje ir plėtinyje (ne tik `curl` / būsimas Bearer iš plėtinio) — bus papildyta po auth UI užduočių.
+**Prisijungimas naršyklėje ir plėtinyje (PH-33 / PH-44):**
+
+- Web: [apps/web/app/auth/sign-in/page.tsx](../apps/web/app/auth/sign-in/page.tsx) → `POST /api/auth/login` → [apps/web/app/auth/success/page.tsx](../apps/web/app/auth/success/page.tsx).
+- Plėtinys atidaro prisijungimą per [apps/extension/src/background.ts](../apps/extension/src/background.ts) `startSignInFlow` → žetoną gauna per `chrome.runtime.onMessageExternal` ir [apps/extension/src/auth/validateExternalAuthMessage.ts](../apps/extension/src/auth/validateExternalAuthMessage.ts); saugo [apps/extension/src/auth/authTokenStorage.ts](../apps/extension/src/auth/authTokenStorage.ts) (`chrome.storage.local`).
+- Sutartis: [docs/auth-extension-handoff.md](auth-extension-handoff.md).
 
 ---
 
@@ -114,48 +121,99 @@ Maršrutas: [apps/web/app/api/hit-rate/route.ts](../apps/web/app/api/hit-rate/ro
 
 ### 4.2. Duomenų kelio diagrama
 
-**TODO (užbaigti po PH-44):** mermaid diagrama su pilnu keliu (įskaitant plėtinio autentifikaciją ir žetoną API užklausose). Dabar plėtinio hit-rate kvietimas [apps/extension/src/background.ts](../apps/extension/src/background.ts) dar nesiunčia `Authorization` — tai papildys PH-44.
+Vienas naudotojo veiksmas: **užvedimas** ant props eilutės betsson.lt → hit-rate kortelė (su Bearer žetonu iš plėtinio saugyklos).
 
-### 4.3. Komponentų lentelė (hit-rate modulis ir API)
+```mermaid
+flowchart TD
+  subgraph ext [Chrome plėtinys]
+    BS[betsson.lt DOM]
+    DPR[detectPropRows]
+    SGPH[startGenericPropHover]
+    UHC[useHoverCardController]
+    HRC[HitRateCard + useHitRateQuery]
+    FH[fetchHitRate sendMessage]
+    BG[background.ts service worker]
+    ATS[readAuthToken chrome.storage.local]
+  end
+  subgraph web [Next.js apps/web]
+    RT[app/api/hit-rate/route.ts GET]
+    RA[requireAuth + verifyToken]
+    HHR[handleHitRateRequest]
+    CSS[ClientSettingsStore defaultLastN]
+    GHR[getHitRate]
+    FG[filterGames]
+    CHR[computeHitRate + isHit]
+    GL[getGameLogsByPlayerId]
+  end
+  DB[(Postgres GameLog)]
+  BS --> DPR --> SGPH --> UHC --> HRC --> FH --> BG
+  BG --> ATS
+  ATS --> BG
+  BG -->|GET Bearer Authorization| RT
+  RT --> RA --> HHR
+  HHR --> CSS
+  HHR --> GHR --> FG --> CHR
+  GHR --> GL --> DB
+  CHR --> HRC
+```
+
+### 4.3. Komponentų lentelė (galutinė sistema — nuo puslapio iki DB)
 
 | Komponentas | Atsakomybė | Failas / funkcija |
 | ----------- | ---------- | ----------------- |
+| Props eilučių detektorius | Suranda taškų props eilutes betsson.lt | [apps/extension/src/lib/genericProp/detectPropRows.ts](../apps/extension/src/lib/genericProp/detectPropRows.ts) |
+| Hover bootstrap | Pririša detektorių ir kortelę prie puslapio | [apps/extension/src/components/genericPropHover/startGenericPropHover.tsx](../apps/extension/src/components/genericPropHover/startGenericPropHover.tsx) |
+| Užvedimo būsena | Rodo / slepia kortelę pagal pelės poziciją | [apps/extension/src/components/genericPropHover/useHoverCardController.ts](../apps/extension/src/components/genericPropHover/useHoverCardController.ts) |
+| Hit-rate UI | Kortelė, filtrai, slankiklis | [apps/extension/src/components/hitRateCard/HitRateCard.tsx](../apps/extension/src/components/hitRateCard/HitRateCard.tsx) |
+| Kliento pusės užklausa | TanStack Query → `sendMessage` į worker | [apps/extension/src/components/hitRateCard/requests/useHitRateQuery.ts](../apps/extension/src/components/hitRateCard/requests/useHitRateQuery.ts), [apps/extension/src/components/hitRateCard/requests/fetchHitRate.ts](../apps/extension/src/components/hitRateCard/requests/fetchHitRate.ts) |
+| Service worker API | `readAuthToken`, `apiFetch` su `Authorization: Bearer` | [apps/extension/src/background.ts](../apps/extension/src/background.ts) `fetchHitRateFromApi`, `buildAuthorizedHeaders` |
+| Žetonas plėtinyje | Skaitymas / rašymas `chrome.storage.local` | [apps/extension/src/auth/authTokenStorage.ts](../apps/extension/src/auth/authTokenStorage.ts) `readAuthToken`, `writeAuthToken` |
+| Web → plėtinio handoff | Išorinis pranešimas po prisijungimo | [apps/extension/src/auth/validateExternalAuthMessage.ts](../apps/extension/src/auth/validateExternalAuthMessage.ts); sutartis [docs/auth-extension-handoff.md](auth-extension-handoff.md) |
 | API maršrutas | HTTP riba, CORS, `requireAuth`, JSON | [apps/web/app/api/hit-rate/route.ts](../apps/web/app/api/hit-rate/route.ts) `GET` |
-| Užklausos apdorojimas su tenantu | Įterpti `defaultLastN`, jei trūksta `lastN` | [apps/web/src/lib/hitRate/handleHitRateRequest.ts](../apps/web/src/lib/hitRate/handleHitRateRequest.ts) |
-| Query validacija | Zod / URL → `HitRateRequest` | [apps/web/src/lib/hitRate/query/parseHitRateQuery.ts](../apps/web/src/lib/hitRate/query/parseHitRateQuery.ts) |
+| Autentifikacija | Bearer tikrinimas, `clientId` / rolė iš žetono | [apps/web/src/lib/auth/requireAuth.ts](../apps/web/src/lib/auth/requireAuth.ts), [apps/web/src/lib/auth/verifyToken.ts](../apps/web/src/lib/auth/verifyToken.ts) |
+| Užklausos apdorojimas su tenantu | Įterpti `defaultLastN`, jei trūksta `lastN` (PH-64) | [apps/web/src/lib/hitRate/handleHitRateRequest.ts](../apps/web/src/lib/hitRate/handleHitRateRequest.ts) `searchParamsWithClientLastN` |
+| Query validacija | URL → `HitRateRequest` | [apps/web/src/lib/hitRate/query/parseHitRateQuery.ts](../apps/web/src/lib/hitRate/query/parseHitRateQuery.ts) |
 | Orkestravimas | Įkelti logus, filtruoti, skaičiuoti, suformuoti atsaką | [apps/web/src/lib/hitRate/getHitRate.ts](../apps/web/src/lib/hitRate/getHitRate.ts) |
 | Filtravimas | `lastN`, varžovas, venue | [apps/web/src/lib/hitRate/filterGames.ts](../apps/web/src/lib/hitRate/filterGames.ts) |
 | Pataikymo taisyklė | Statistika **griežtai &gt;** linijos | [apps/web/src/lib/hitRate/isHit.ts](../apps/web/src/lib/hitRate/isHit.ts) |
 | Procentas | `hits` / `n` | [apps/web/src/lib/hitRate/computeHitRate.ts](../apps/web/src/lib/hitRate/computeHitRate.ts) |
-| Rungtynių šaltinis | Prisma adapteris; testuose — portas `GameLogReader` | [apps/web/src/lib/gameLogs/getGameLogsByPlayerId.ts](../apps/web/src/lib/gameLogs/getGameLogsByPlayerId.ts), tipas [apps/web/src/lib/gameLogs/types/getGameLogsByPlayerId.ts](../apps/web/src/lib/gameLogs/types/getGameLogsByPlayerId.ts) |
-| Kliento nustatymų portas | `defaultLastN` pagal `clientId` | [apps/web/src/lib/clientSettings/types/clientSettingsStore.ts](../apps/web/src/lib/clientSettings/types/clientSettingsStore.ts), [apps/web/src/lib/clientSettings/memoryClientSettingsStore.ts](../apps/web/src/lib/clientSettings/memoryClientSettingsStore.ts) |
-| Plėtinys — užklausa | TanStack Query + service worker fetch | [apps/extension/src/components/hitRateCard/requests/useHitRateQuery.ts](../apps/extension/src/components/hitRateCard/requests/useHitRateQuery.ts), [apps/extension/src/background.ts](../apps/extension/src/background.ts) |
+| Rungtynių šaltinis | Prisma; testuose — `GameLogLoader` portas | [apps/web/src/lib/gameLogs/getGameLogsByPlayerId.ts](../apps/web/src/lib/gameLogs/getGameLogsByPlayerId.ts) |
+| Kliento nustatymų portas | `defaultLastN` pagal `clientId` | [apps/web/src/lib/clientSettings/types/clientSettingsStore.ts](../apps/web/src/lib/clientSettings/types/clientSettingsStore.ts) |
+| Žetonų saugyklė (web) | Portas testams / Prisma prod | [apps/web/src/lib/auth/types/authTokenStore.ts](../apps/web/src/lib/auth/types/authTokenStore.ts), [apps/web/src/lib/auth/prismaAuthTokenStore.ts](../apps/web/src/lib/auth/prismaAuthTokenStore.ts) |
+| Watchlist saugyklė (web) | Portas izoliacijai ir CRUD | [apps/web/src/lib/watchlist/types/watchlistStore.ts](../apps/web/src/lib/watchlist/types/watchlistStore.ts), [apps/web/src/lib/watchlist/prismaWatchlistStore.ts](../apps/web/src/lib/watchlist/prismaWatchlistStore.ts) |
 
 ### 4.4. Projektuotas sprendimas ir pagrindimas
 
-1. **Grynos hit-rate funkcijos** (`filterGames`, `isHit`, `computeHitRate`) — lengva testuoti be DB ([apps/web/src/lib/hitRate/computeHitRate.test.ts](../apps/web/src/lib/hitRate/computeHitRate.test.ts), [apps/web/src/lib/hitRate/isHit.test.ts](../apps/web/src/lib/hitRate/isHit.test.ts)); maršrutas lieka plonas.
-2. **`ClientSettingsStore` ir `GameLogReader` portai** — produkcijoje Prisma, testuose atminties / mock implementacijos; business logika nepriklauso nuo Prisma importo rankiniame teste.
-3. **Indeksas `(playerId, gameDate)`** — pagrįstas našumo matu ([docs/performance/hit-rate-response-time.md](performance/hit-rate-response-time.md)).
+1. **Grynos hit-rate funkcijos** (`filterGames`, `isHit`, `computeHitRate`) — lengva testuoti be DB ([apps/web/src/lib/hitRate/computeHitRate.test.ts](../apps/web/src/lib/hitRate/computeHitRate.test.ts), [apps/web/src/lib/hitRate/isHit.test.ts](../apps/web/src/lib/hitRate/isHit.test.ts)); HTTP maršrutas lieka plonas ir tik kviečia `src/lib`.
+2. **Portų interfeisai (`AuthTokenStore`, `WatchlistStore`, `ClientSettingsStore`, `GameLogLoader`)** — produkcijoje Prisma adapteriai ([apps/web/src/lib/auth/prismaAuthTokenStore.ts](../apps/web/src/lib/auth/prismaAuthTokenStore.ts), [apps/web/src/lib/watchlist/prismaWatchlistStore.ts](../apps/web/src/lib/watchlist/prismaWatchlistStore.ts)); vienetiniuose testuose atminties implementacijos ([apps/web/src/lib/auth/memoryAuthTokenStore.ts](../apps/web/src/lib/auth/memoryAuthTokenStore.ts)). Verslo taisyklės neimportuoja Prisma tiesiogiai.
+3. **Plėtinio MV3 atskyrimas** — turinio skriptas nelaiko žetono ir nekviečia API tiesiogiai; `background.ts` vienintelis tinklo sluoksnis su Bearer antrašte ([apps/extension/src/background.ts](../apps/extension/src/background.ts)), kad atitiktų CORS ir saugų saugojimą ([apps/extension/src/auth/types/authTokenStorage.ts](../apps/extension/src/auth/types/authTokenStorage.ts) interfeisas, implementacija `authTokenStorage.ts`).
+4. **Indeksas `(playerId, gameDate)`** — pagrįstas PH-66 našumo matu ([docs/performance/hit-rate-response-time.md](performance/hit-rate-response-time.md), [apps/web/prisma/schema.prisma](../apps/web/prisma/schema.prisma)).
 
 ### 4.5. Vienas nedidelis pakeitimas ir testas, kuris jį patvirtintų
 
-**Pakeitimas (dar neįgyvendintas):** atsakyme `filters` visada rodyti **faktinį** `lastN`, kurį serveris panaudojo skaičiavimui (įskaitant atvejį, kai reikšmė įrašyta iš `ClientSettingsStore`, o ne iš query).
+**Pakeitimas:** užklausoje be `lastN` serveris į URL įrašo tenant `defaultLastN` ([apps/web/src/lib/hitRate/handleHitRateRequest.ts](../apps/web/src/lib/hitRate/handleHitRateRequest.ts)); [apps/web/src/lib/hitRate/getHitRate.ts](../apps/web/src/lib/hitRate/getHitRate.ts) `echoFilters` grąžina `filters.lastN` JSON atsakyme. Esami testai tikrina skaičiavimo `n` ([apps/web/src/lib/hitRate/handleHitRateRequest.test.ts](../apps/web/src/lib/hitRate/handleHitRateRequest.test.ts) „should apply the client defaultLastN when lastN is omitted“), bet **ne** `body.filters.lastN`.
 
-**Testas, kuris patvirtintų:** naujas arba papildytas testas `handleHitRateRequest` suite — [apps/web/src/lib/hitRate/handleHitRateRequest.test.ts](../apps/web/src/lib/hitRate/handleHitRateRequest.test.ts): užklausa be `lastN`, `defaultLastN: 5` atminties store → 200 atsakymas, `body.filters.lastN === 5`.
-
-**TODO (PH-44):** diagrama ir plėtinio auth sluoksnis komponentų lentelėje.
+**Siūlomas papildymas (regresijai):** tame pačiame test suite pridėti vieną teiginį: užklausa be `lastN`, atminties `defaultLastN: 5` → `status === 200` ir `body.filters.lastN === 5`.
 
 ---
 
 ## 5. Kas pasikeitė nuo I etapo
 
-**TODO** — užbaigti po PH-44 ir galutinio auth UI; preliminarios temos:
+I etapo projektavimas: [PropHover-projektavimo-dokumetas.md](../PropHover-projektavimo-dokumetas.md). Žemiau — kas pasikeitė III etape, **kodėl** ir **pasekmė**.
 
-- NextAuth planas → **nuosavas 14 dienų Bearer žetonas** (`AUTH_TOKEN_TTL_DAYS`) — [apps/web/src/lib/auth/constants.ts](../apps/web/src/lib/auth/constants.ts).
-- Vienas globalus klientas → **tenantai A / B** ir **admin / member** rolės — [README.md](../README.md), PH-63/PH-64 PR istorija.
-- Fixtures / ESPN → **betsson.lt** generinis detektorius — [apps/extension/src/lib/genericProp/detectPropRows.ts](../apps/extension/src/lib/genericProp/detectPropRows.ts) (PH-41).
-- Kokybės atributas: iš hipotezės (&lt; 300 ms) → **išmatuotas** p50 4,11 ms — [docs/performance/hit-rate-response-time.md](performance/hit-rate-response-time.md).
-- *(N4)* Galimas vartotojui matomas pavadinimas **PropHover → Hoverate** ir kortelės dizainas (PH-45) — tik jei Rafal patvirtins (žr. Linear PH-67).
+| Pokytis | Priežastis | Pasekmė |
+| ------- | ---------- | ------- |
+| **NextAuth (planas) → nuosavas Bearer žetonas (14 d.)** (PH-43) | SaaS reikalavimas: serveris valdo tenantą ir rolę; paprastesnis plėtinio handoff be cookie sesijos | `POST /api/auth/login`, žetonas DB per `AuthTokenStore` — [apps/web/src/lib/auth/handleLoginRequest.ts](../apps/web/src/lib/auth/handleLoginRequest.ts); TTL [apps/web/src/lib/auth/parseAuthTokenTtlDays.ts](../apps/web/src/lib/auth/parseAuthTokenTtlDays.ts), [apps/web/src/lib/auth/constants.ts](../apps/web/src/lib/auth/constants.ts) |
+| **Web prisijungimo UI** (PH-33) | Vartotojui matomas srautas, ne tik `curl` | [apps/web/app/auth/sign-in/page.tsx](../apps/web/app/auth/sign-in/page.tsx), [apps/web/app/auth/success/page.tsx](../apps/web/app/auth/success/page.tsx) |
+| **Plėtinio prisijungimas** (PH-44) | Žetonas į `chrome.storage.local`; API kvietimai su Bearer | [apps/extension/src/background.ts](../apps/extension/src/background.ts) `onMessageExternal`, [docs/auth-extension-handoff.md](auth-extension-handoff.md); [apps/extension/README.md](../apps/extension/README.md) |
+| **`X-Client-Id` antraštė nebenaudojama** (PH-59) | Vieninga tapatybė — tik iš žetono (mažiau klaidingų „A su B header“ scenarijų) | [apps/web/src/lib/auth/requireAuth.ts](../apps/web/src/lib/auth/requireAuth.ts); scenarijus [README.md § Demo](../README.md) (token A + `X-Client-Id: B`) |
+| **Tenantai A/B + rolės admin/member** (PH-63) | SaaS: vienas žmogus = organizacija; watchlist asmeninis; admin mato kliento agregatus | [apps/web/prisma/seedDevUsers.ts](../apps/web/prisma/seedDevUsers.ts), [README.md](../README.md) demo lentelė; testai [apps/web/src/lib/clients/handleListClientWatchlistsRequest.test.ts](../apps/web/src/lib/clients/handleListClientWatchlistsRequest.test.ts) |
+| **Kliento nustatymai ir A/B izoliacija** (PH-64) | Skirtingi `defaultLastN` be kodo keitimo | `PATCH /api/client-settings` (tik admin) — [apps/web/src/lib/clientSettings/handleClientSettingsRequest.ts](../apps/web/src/lib/clientSettings/handleClientSettingsRequest.ts); hit-rate testas [apps/web/src/lib/hitRate/handleHitRateRequest.test.ts](../apps/web/src/lib/hitRate/handleHitRateRequest.test.ts) |
+| **Fixtures / ESPN → betsson.lt generinis detektorius** (PH-41) | Tikras demonstracijos tinklapis kursiniui | [apps/extension/src/lib/genericProp/detectPropRows.ts](../apps/extension/src/lib/genericProp/detectPropRows.ts), [apps/extension/tests/detectPropRows.test.ts](../apps/extension/tests/detectPropRows.test.ts) |
+| **Docker Compose viena komanda** (PH-65) | Pakartojamas „visa sistema“ paleidimas gynimui ir PH-66 | `docker compose up --build` — [docker-compose.yml](../docker-compose.yml), [README.md § Visa sistema konteineriuose](../README.md) |
+| **Našumo testas ir fiksuoti rezultatai** (PH-66) | I etapo hipotezė (&lt; 300 ms) → įrodymas su pakartojamu skriptu | `npm run perf` — [apps/web/scripts/runPerf.ts](../apps/web/scripts/runPerf.ts); **p50 4,11 ms** — [docs/performance/hit-rate-response-time.md](performance/hit-rate-response-time.md) |
+
+Vartotojui matomas pavadinimas lieka **PropHover** (vidiniai identifikatoriai nepakeisti).
 
 ---
 
@@ -175,7 +233,7 @@ Bendras modelis: agentas atidaro PR → maintaineris peržiūri diff → sujungi
 
 ## 7. Papildomi kriterijai (bonus)
 
-**TODO** — užpildyti tik jei demonstruojamos papildomos funkcijos (PH-67 out of scope kol neįgyvendinta).
+Neužpildyta — papildomos funkcijos šiame etape nedemonstruojamos (žr. PH-67 out of scope).
 
 ---
 

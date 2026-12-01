@@ -1,5 +1,6 @@
 import { isRequireAuthOk, requireAuth } from "@/src/lib/auth/requireAuth";
 import { handleClientSettingsRequest } from "@/src/lib/clientSettings/handleClientSettingsRequest";
+import { withRateLimit } from "@/src/lib/rateLimit";
 
 const clientSettingsCorsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -7,7 +8,11 @@ const clientSettingsCorsHeaders = {
   "Access-Control-Allow-Headers": "Authorization, Content-Type",
 };
 
-const jsonResult = async (request: Request): Promise<Response> => {
+const jsonResult = async (request: Request): Promise<Response> =>
+  withRateLimit({
+    request,
+    responseHeaders: clientSettingsCorsHeaders,
+    handler: async () => {
   const url = new URL(request.url);
   const auth = await requireAuth({
     authorizationHeader: request.headers.get("authorization"),
@@ -34,7 +39,8 @@ const jsonResult = async (request: Request): Promise<Response> => {
     status: result.status,
     headers: clientSettingsCorsHeaders,
   });
-};
+    },
+  });
 
 export const OPTIONS = async (): Promise<Response> =>
   new Response(null, { status: 204, headers: clientSettingsCorsHeaders });

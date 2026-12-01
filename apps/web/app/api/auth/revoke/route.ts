@@ -4,6 +4,7 @@ import {
   isGuardExtensionApiAccessOk,
 } from "@/src/lib/auth/requireExtensionClient";
 import { PROPHOVER_EXTENSION_KEY_HEADER } from "@/src/lib/auth/types/requireExtensionClient";
+import { withRateLimit } from "@/src/lib/rateLimit";
 
 const revokeCorsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,7 +15,11 @@ const revokeCorsHeaders = {
 export const OPTIONS = async (): Promise<Response> =>
   new Response(null, { status: 204, headers: revokeCorsHeaders });
 
-export const POST = async (request: Request): Promise<Response> => {
+export const POST = async (request: Request): Promise<Response> =>
+  withRateLimit({
+    request,
+    responseHeaders: revokeCorsHeaders,
+    handler: async () => {
   const auth = await guardExtensionApiAccess({
     authorizationHeader: request.headers.get("authorization"),
     prophoverKeyHeader: request.headers.get(PROPHOVER_EXTENSION_KEY_HEADER),
@@ -40,4 +45,5 @@ export const POST = async (request: Request): Promise<Response> => {
     status: result.status,
     headers: revokeCorsHeaders,
   });
-};
+    },
+  });
