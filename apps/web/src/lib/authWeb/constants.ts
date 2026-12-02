@@ -15,5 +15,11 @@ export const HANDOFF_STATE_MAX_LENGTH = 128;
 
 export const WRONG_CREDENTIALS_UI_ERROR = "Wrong email or password.";
 
+export const SIGN_IN_NETWORK_UI_ERROR =
+  "Could not reach the server. Start the API (e.g. docker compose up) and try again.";
+
+export const SIGN_IN_UNEXPECTED_UI_ERROR =
+  "Sign-in failed. Try again in a moment.";
+
 export const EXTENSION_UNREACHABLE_NOTE =
   "We could not reach the PropHover extension. You can close this tab and return to betsson.lt; if sign-in still fails in the extension, try again from the extension’s Sign in button.";

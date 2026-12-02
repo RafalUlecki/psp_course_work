@@ -5,7 +5,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
-import { LOGIN_API_PATH, WRONG_CREDENTIALS_UI_ERROR } from "@/src/lib/authWeb/constants";
+import {
+  LOGIN_API_PATH,
+  SIGN_IN_NETWORK_UI_ERROR,
+  SIGN_IN_UNEXPECTED_UI_ERROR,
+  WRONG_CREDENTIALS_UI_ERROR,
+} from "@/src/lib/authWeb/constants";
 import { getSignInRedirectTarget } from "@/src/lib/authWeb/getSignInRedirectTarget";
 import { postWebLogin } from "@/src/lib/authWeb/postWebLogin";
 import { signInFormSchema } from "@/src/lib/authWeb/signInFormSchema";
@@ -35,6 +40,7 @@ export const SignInPage = (): ReactElement => {
     [searchParams],
   );
   const [wrongCredentials, setWrongCredentials] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     const redirectTarget = getSignInRedirectTarget({
@@ -54,6 +60,7 @@ export const SignInPage = (): ReactElement => {
     },
     onSubmit: async ({ value }) => {
       setWrongCredentials(false);
+      setSubmitError(null);
       const parsed = signInFormSchema.safeParse(value);
 
       if (!parsed.success) {
@@ -70,6 +77,10 @@ export const SignInPage = (): ReactElement => {
       if (!login.ok) {
         if (login.kind === "invalid_credentials") {
           setWrongCredentials(true);
+        } else if (login.kind === "network") {
+          setSubmitError(SIGN_IN_NETWORK_UI_ERROR);
+        } else {
+          setSubmitError(SIGN_IN_UNEXPECTED_UI_ERROR);
         }
         return;
       }
@@ -197,6 +208,13 @@ export const SignInPage = (): ReactElement => {
           <InlineErrorRow data-prophover-auth-error="">
             <ErrorIcon>!</ErrorIcon>
             <span>{WRONG_CREDENTIALS_UI_ERROR}</span>
+          </InlineErrorRow>
+        ) : null}
+
+        {submitError !== null ? (
+          <InlineErrorRow data-prophover-auth-error="">
+            <ErrorIcon>!</ErrorIcon>
+            <span>{submitError}</span>
           </InlineErrorRow>
         ) : null}
 

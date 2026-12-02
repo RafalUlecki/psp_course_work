@@ -18,3 +18,6 @@ export const HIT_RATE_CARD_SIGN_IN_PROMPT = "Sign in to see hit rates";
 export const HIT_RATE_CARD_SESSION_EXPIRED_TITLE =
   "Session expired, sign in again";
 export const HIT_RATE_CARD_TOKEN_TTL_HINT = "Tokens last 14 days.";
+
+export const SIGN_IN_LAUNCH_FAILED_HINT =
+  "Could not open sign-in. Reload the extension, then try again.";

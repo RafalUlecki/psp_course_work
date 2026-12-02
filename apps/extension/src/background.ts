@@ -212,7 +212,13 @@ const startSignInFlow = (): void => {
     extensionId: chrome.runtime.id,
   });
 
-  void chrome.tabs.create({ url });
+  chrome.tabs.create({ url }, () => {
+    const lastError = chrome.runtime.lastError;
+
+    if (lastError !== undefined) {
+      console.error("[PropHover] open sign-in tab:", lastError.message);
+    }
+  });
 };
 
 const signOutFlow = async (): Promise<void> => {
