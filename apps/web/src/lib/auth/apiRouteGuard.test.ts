@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { EXTENSION_API_ROUTES } from "./extensionApiRoutes";
 import { isPublicApiRoute, PUBLIC_API_ROUTES } from "./publicApiRoutes";
 
 const apiRoot = path.resolve(
@@ -46,10 +47,26 @@ describe("API route auth guard", () => {
           return false;
         }
         const source = readFileSync(file, "utf8");
-        return !source.includes("requireAuth");
+        return (
+          !source.includes("requireAuth") && !source.includes("guardExtensionApiAccess")
+        );
       })
       .map(toApiPath);
 
     assert.deepEqual(unguarded, []);
+  });
+
+  it("should require guardExtensionApiAccess on every extension API route", () => {
+    const missing = EXTENSION_API_ROUTES.filter((pathname) => {
+      const relative = pathname.replace(/^\/api\//, "");
+      const file = path.join(apiRoot, relative, "route.ts");
+      if (!existsSync(file)) {
+        return false;
+      }
+      const source = readFileSync(file, "utf8");
+      return !source.includes("guardExtensionApiAccess");
+    });
+
+    assert.deepEqual(missing, []);
   });
 });

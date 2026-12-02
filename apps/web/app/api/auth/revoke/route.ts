@@ -1,11 +1,15 @@
 import { handleAuthRevokeRequest } from "@/src/lib/auth/handleAuthRevokeRequest";
-import { isRequireAuthOk, requireAuth } from "@/src/lib/auth/requireAuth";
+import {
+  guardExtensionApiAccess,
+  isGuardExtensionApiAccessOk,
+} from "@/src/lib/auth/requireExtensionClient";
+import { PROPHOVER_EXTENSION_KEY_HEADER } from "@/src/lib/auth/types/requireExtensionClient";
 import { withRateLimit } from "@/src/lib/rateLimit";
 
 const revokeCorsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Authorization, Content-Type",
+  "Access-Control-Allow-Headers": `Authorization, Content-Type, ${PROPHOVER_EXTENSION_KEY_HEADER}`,
 };
 
 export const OPTIONS = async (): Promise<Response> =>
@@ -16,14 +20,16 @@ export const POST = async (request: Request): Promise<Response> =>
     request,
     responseHeaders: revokeCorsHeaders,
     handler: async () => {
-  const auth = await requireAuth({
+  const auth = await guardExtensionApiAccess({
     authorizationHeader: request.headers.get("authorization"),
+    prophoverKeyHeader: request.headers.get(PROPHOVER_EXTENSION_KEY_HEADER),
+    originHeader: request.headers.get("origin"),
     now: new Date(),
     method: request.method,
     pathname: new URL(request.url).pathname,
   });
 
-  if (!isRequireAuthOk(auth)) {
+  if (!isGuardExtensionApiAccessOk(auth)) {
     return Response.json(auth.body, {
       status: auth.status,
       headers: revokeCorsHeaders,

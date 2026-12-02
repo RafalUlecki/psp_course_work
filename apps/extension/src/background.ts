@@ -45,6 +45,8 @@ const API_BASE =
 const WEB_APP_BASE =
   import.meta.env.VITE_WEB_APP_BASE || API_BASE;
 const CONFIGURED_WEB_ORIGIN = resolveWebOriginFromBase(WEB_APP_BASE);
+const EXTENSION_API_KEY = import.meta.env.VITE_EXTENSION_API_KEY ?? "";
+const PROPHOVER_EXTENSION_KEY_HEADER = "X-PropHover-Key";
 
 const pendingAuthStates = createPendingAuthStateStore();
 
@@ -65,6 +67,10 @@ const buildAuthorizedHeaders = (
 
   if (token !== null) {
     next.set("Authorization", `Bearer ${token}`);
+  }
+
+  if (EXTENSION_API_KEY.length > 0) {
+    next.set(PROPHOVER_EXTENSION_KEY_HEADER, EXTENSION_API_KEY);
   }
 
   return next;

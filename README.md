@@ -54,6 +54,16 @@ Compose ir web konteineris skaito **šaknies** `.env` (pavyzdys committed: `.env
 | `AUTH_TOKEN_TTL_DAYS` | Prisijungimo žetono galiojimas dienomis. Trūksta → 14. Ne skaičius arba `< 1` → startas nutrūksta |
 | `AUTH_REQUIRED` | Ar privatūs `/api` maršrutai reikalauja Bearer žetono (numatytai `true`). `POST /api/auth/login` visada viešas |
 | `NEXT_PUBLIC_API_BASE_URL` | Viešas API URL naršyklei |
+| `EXTENSION_API_KEY` | Numatyta `X-PropHover-Key` reikšmė plėtinio API užklausoms (**gynybos gylis**; Bearer žetonas vis tiek privalomas) |
+| `EXTENSION_ALLOWED_ORIGINS` | Kableliais atskirti leidžiami `Origin` (pvz. `chrome-extension://<id>` iš `chrome://extensions`) |
+
+### Plėtinio API raktas ir sukimas (PH-60)
+
+`EXTENSION_API_KEY` ir plėtinio `VITE_EXTENSION_API_KEY` turi sutapti. Chrome iš service worker `fetch` pats nustato `Origin` (`chrome-extension://<id>`); tą ID įrašyk į `EXTENSION_ALLOWED_ORIGINS` (kelis ID atskirk kableliais — dev unpacked ir prod). Tai **tik papildoma apsauga**: raktas yra plėtinio bundle, o ne naršyklės kliento užklausose `Origin` galima suklastoti — backend vis tiek reikalauja galiojančio vartotojo žetono.
+
+**Raktą sukti:** pakeisk `EXTENSION_API_KEY` šaknies `.env` / `apps/web/.env`, atitinkamai `VITE_EXTENSION_API_KEY` `apps/extension/.env`, perstatyk plėtinį (`npm run build --prefix apps/extension`), perkrauk unpacked plėtinį Chrome, tada `docker compose up --build` arba paleisk web iš naujo.
+
+`manifest.src.json` neturi fiksuoto `key` lauko — unpacked plėtinio ID kiekvienam developeriui skiriasi, todėl ID imk iš **chrome://extensions** (Details).
 
 ### Chrome plėtinys (vis tiek atskirai)
 
@@ -67,7 +77,7 @@ npm run build --prefix apps/extension
 
 Chrome → `chrome://extensions` → **Load unpacked** → `apps/extension/dist`.  
 Pasirink **Client A** arba **B**: PropHover → Details → Extension options.  
-`apps/extension/.env` — palik `VITE_HIT_RATE_API_BASE="http://localhost:3000"`.
+`apps/extension/.env` — `VITE_HIT_RATE_API_BASE="http://localhost:3000"` ir `VITE_EXTENSION_API_KEY` (tas pats kaip serverio `EXTENSION_API_KEY`).
 
 ---
 
@@ -96,7 +106,7 @@ cp apps/extension/.env.example apps/extension/.env
 
 `postgresql://prophover:prophover@localhost:5432/prophover`
 
-`apps/extension/.env` — palik `VITE_HIT_RATE_API_BASE="http://localhost:3000"`.
+`apps/extension/.env` — `VITE_HIT_RATE_API_BASE="http://localhost:3000"` ir `VITE_EXTENSION_API_KEY` (tas pats kaip serverio `EXTENSION_API_KEY`).
 
 **3. Priklausomybės**
 
