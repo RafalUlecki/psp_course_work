@@ -1,5 +1,10 @@
 import { useForm, useStore } from "@tanstack/react-form";
-import { type PointerEvent, type ReactElement, type SyntheticEvent } from "react";
+import {
+  useState,
+  type PointerEvent,
+  type ReactElement,
+  type SyntheticEvent,
+} from "react";
 
 import {
   HIT_RATE_CARD_ERROR_TEXT,
@@ -14,6 +19,7 @@ import {
   HIT_RATE_CARD_SESSION_EXPIRED_TITLE,
   HIT_RATE_CARD_SIGN_IN_PROMPT,
   HIT_RATE_CARD_TOKEN_TTL_HINT,
+  SIGN_IN_LAUNCH_FAILED_HINT,
 } from "../../auth/constants";
 import { requestStartSignIn } from "../../auth/requestAuthRuntime";
 import { useAuthSession } from "../../settings/useAuthSession";
@@ -70,6 +76,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
 
   const { player, playerId, stat, line: propLine, opponentCodes } = prop;
   const auth = useAuthSession();
+  const [signInLaunchFailed, setSignInLaunchFailed] = useState(false);
   const lineSlider = resolveLineSliderBounds({ fixtureLine: propLine });
   const { min: lineMin, max: lineMax, step: lineStep } = lineSlider;
 
@@ -179,13 +186,23 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                 {HIT_RATE_CARD_TOKEN_TTL_HINT}
               </HelperText>
             ) : null}
+            {signInLaunchFailed ? (
+              <HelperText data-prophover-sign-in-error="">
+                {SIGN_IN_LAUNCH_FAILED_HINT}
+              </HelperText>
+            ) : null}
             <SignInButton
               type="button"
               data-prophover-sign-in=""
               onClick={(event) => {
                 event.preventDefault();
                 stop(event);
-                requestStartSignIn();
+                setSignInLaunchFailed(false);
+                void requestStartSignIn().then((ok) => {
+                  if (!ok) {
+                    setSignInLaunchFailed(true);
+                  }
+                });
               }}
             >
               Sign in

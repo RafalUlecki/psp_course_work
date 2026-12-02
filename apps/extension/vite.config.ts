@@ -21,6 +21,26 @@ const resolveHostedOrigin = (
   return `${origin}/*`;
 };
 
+const hostPermissionPatterns = (
+  apiBase: string,
+  webAppBase: string,
+): string[] => {
+  const patterns = new Set<string>([
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*",
+  ]);
+
+  for (const base of [apiBase, webAppBase]) {
+    try {
+      patterns.add(`${new URL(base).origin}/*`);
+    } catch {
+      // ignore invalid env URL
+    }
+  }
+
+  return [...patterns];
+};
+
 const writeManifestPlugin = (apiBase: string, webAppBase: string): Plugin => ({
   name: "write-extension-manifest",
   closeBundle() {
@@ -44,8 +64,13 @@ const writeManifestPlugin = (apiBase: string, webAppBase: string): Plugin => ({
     );
 
     manifest.host_permissions = [
-      "http://localhost:3000/*",
-      hostedApiMatch,
+      ...new Set([
+        ...hostPermissionPatterns(apiBase, webAppBase),
+        ...(hostedApiMatch.startsWith("http") &&
+        !hostedApiMatch.includes("YOUR_HOSTED")
+          ? [hostedApiMatch]
+          : []),
+      ]),
     ];
     manifest.externally_connectable.matches = [
       "http://localhost:*/*",
@@ -66,6 +91,7 @@ const writeManifestPlugin = (apiBase: string, webAppBase: string): Plugin => ({
 const bundleBackgroundPlugin = (
   apiBase: string,
   webAppBase: string,
+  extensionApiKey: string,
 ): Plugin => ({
   name: "bundle-background",
   closeBundle() {
@@ -78,6 +104,7 @@ const bundleBackgroundPlugin = (
       define: {
         "import.meta.env.VITE_HIT_RATE_API_BASE": JSON.stringify(apiBase),
         "import.meta.env.VITE_WEB_APP_BASE": JSON.stringify(webAppBase),
+        "import.meta.env.VITE_EXTENSION_API_KEY": JSON.stringify(extensionApiKey),
       },
     });
   },
@@ -104,12 +131,13 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, "VITE_");
   const apiBase = env.VITE_HIT_RATE_API_BASE || "http://localhost:3000";
   const webAppBase = env.VITE_WEB_APP_BASE || apiBase;
+  const extensionApiKey = env.VITE_EXTENSION_API_KEY ?? "";
   const devOptions = mode !== "production";
 
   return {
     plugins: [
       react(),
-      bundleBackgroundPlugin(apiBase, webAppBase),
+      bundleBackgroundPlugin(apiBase, webAppBase, extensionApiKey),
       bundleOptionsPlugin(devOptions),
       writeManifestPlugin(apiBase, webAppBase),
     ],
