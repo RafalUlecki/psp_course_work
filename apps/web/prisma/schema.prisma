@@ -55,6 +55,7 @@ model User {
   client         Client          @relation(fields: [clientId], references: [id], onDelete: Cascade)
   authTokens     AuthToken[]
   watchlistItems WatchlistItem[]
+  predictionLogs PredictionLog[]
 
   @@index([clientId])
   @@map("users")
@@ -107,4 +108,27 @@ model GameLog {
   @@unique([playerId, source, sourceGameId])
   @@index([playerId, gameDate])
   @@map("game_logs")
+}
+
+model PredictionLog {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  playerId    Int       @map("player_id")
+  stat        String
+  line        Float
+  lastN       Int       @map("last_n")
+  opponent    String?
+  venue       Venue?
+  hitRate     Float     @map("hit_rate")
+  n           Int
+  shownAt     DateTime  @default(now()) @map("shown_at")
+  shownDate   DateTime  @map("shown_date") @db.Date
+  settledAt   DateTime? @map("settled_at")
+  actualValue Float?    @map("actual_value")
+  outcomeOver Boolean?  @map("outcome_over")
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, playerId, stat, line, shownDate])
+  @@index([userId, shownDate])
+  @@map("prediction_logs")
 }

@@ -4,6 +4,10 @@ import {
 } from "@/src/lib/auth/requireExtensionClient";
 import { PROPHOVER_EXTENSION_KEY_HEADER } from "@/src/lib/auth/types/requireExtensionClient";
 import { handleHitRateRequest } from "@/src/lib/hitRate/handleHitRateRequest";
+import {
+  logShownPrediction,
+  shouldLogHitRatePrediction,
+} from "@/src/lib/predictionLog/logShownPrediction";
 import { withRateLimit } from "@/src/lib/rateLimit";
 
 const hitRateCorsHeaders = {
@@ -41,6 +45,19 @@ export const GET = async (request: Request): Promise<Response> =>
     searchParams: url.searchParams,
     auth,
   });
+
+  if (
+    result.status === 200 &&
+    result.body.n > 0 &&
+    !auth.skipped &&
+    shouldLogHitRatePrediction(url.searchParams)
+  ) {
+    void logShownPrediction({
+      userId: auth.userId,
+      body: result.body,
+      shownAt: new Date(),
+    });
+  }
 
   return Response.json(result.body, {
     status: result.status,

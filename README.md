@@ -291,6 +291,18 @@ Daugiau apie DB/CSV: [apps/web/README.md](apps/web/README.md), [apps/web/data/RE
 
 ---
 
+## Prediction log (našumas 1/2)
+
+Kiekvieną kartą, kai autentifikuotas vartotojas gauna sėkmingą `GET /api/hit-rate` atsaką su `n > 0`, serveris **upsert** į `prediction_logs`: kas buvo parodyta kortelėje (žaidėjas, stat, linija, filtrai, hit rate, `n`) ir kada (UTC `shown_at` + **Europe/Vilnius** kalendorinė `shown_date`). Vienas įrašas per (vartotoją, žaidėją, stat, liniją, Vilniaus dieną) — pakartotinis hover tą pačią dieną naujos eilutės nekuria. Vartotojo raktas — **`user_id`** iš Bearer žetono (ne tenant `client_id`), kad Postgres unikalumo indeksas būtų ne NULL ir tikrai deduplikuotų. Ateityje PH-55 užpildys `settled_at` / `actual_value` / `outcome_over`. Užrašymo klaida **nekeičia** hit-rate atsakymo. Testams / dev: `?log=0` praleidžia logą.
+
+### Kaip testuoti
+
+1. `docker compose up --build` (arba lokalus Postgres + `cd apps/web && npm run db:migrate && npm run seed:demo`).
+2. Prisijunk plėtiniu arba web, hover tą patį prop **3 kartus**, tada pakeisk liniją vieną kartą.
+3. Postgres: `SELECT * FROM prediction_logs;` — turėtų būti **2 eilutės** (ta pati linija dedupe, kita linija — nauja).
+
+---
+
 ## Testai ir lint
 
 ```bash
