@@ -25,6 +25,7 @@ import {
   buildPlayerNameMap,
   toPlayersJson,
 } from "../src/lib/players/playerNameMap";
+import { seedDemoPredictionLogs } from "./seedDemoPredictionLogs";
 import { seedDevUsers } from "./seedDevUsers";
 import { seedDevWatchlistItems } from "./seedDevWatchlistItems";
 import { seedTestClients } from "./seedTestClients";
@@ -324,6 +325,7 @@ const printSummary = (props: {
   updated: number;
   removedNonKaggle: number;
   wrotePlayersJson: boolean;
+  demoPredictions: number;
 }): void => {
   const {
     seededAll,
@@ -332,6 +334,7 @@ const printSummary = (props: {
     updated,
     removedNonKaggle,
     wrotePlayersJson,
+    demoPredictions,
   } = props;
   console.log(`CSV: ${DEMO_CSV_PATH}`);
   if (seededAll) {
@@ -362,6 +365,9 @@ const printSummary = (props: {
   console.log("Dev passwords: see README (hash only is stored in the database).");
   console.log(
     "Watchlists are per user (admin-a and admin-b each get a demo star if that player was seeded).",
+  );
+  console.log(
+    `Demo prediction_logs (unsettled, run npm run settle): ${demoPredictions}`,
   );
 };
 
@@ -399,6 +405,7 @@ const main = async (): Promise<void> => {
   await seedTestClients({ db: prisma });
   await seedDevUsers({ db: prisma });
   await seedDevWatchlistItems({ db: prisma, playerIds });
+  const demoPredictions = await seedDemoPredictionLogs({ db: prisma });
 
   printSummary({
     seededAll,
@@ -407,6 +414,7 @@ const main = async (): Promise<void> => {
     updated,
     removedNonKaggle,
     wrotePlayersJson,
+    demoPredictions,
   });
 };
 

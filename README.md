@@ -293,13 +293,39 @@ Daugiau apie DB/CSV: [apps/web/README.md](apps/web/README.md), [apps/web/data/RE
 
 ## Prediction log (našumas 1/2)
 
-Kiekvieną kartą, kai autentifikuotas vartotojas gauna sėkmingą `GET /api/hit-rate` atsaką su `n > 0`, serveris **upsert** į `prediction_logs`: kas buvo parodyta kortelėje (žaidėjas, stat, linija, filtrai, hit rate, `n`) ir kada (UTC `shown_at` + **Europe/Vilnius** kalendorinė `shown_date`). Vienas įrašas per (vartotoją, žaidėją, stat, liniją, Vilniaus dieną) — pakartotinis hover tą pačią dieną naujos eilutės nekuria. Vartotojo raktas — **`user_id`** iš Bearer žetono (ne tenant `client_id`), kad Postgres unikalumo indeksas būtų ne NULL ir tikrai deduplikuotų. Ateityje PH-55 užpildys `settled_at` / `actual_value` / `outcome_over`. Užrašymo klaida **nekeičia** hit-rate atsakymo. Testams / dev: `?log=0` praleidžia logą.
+Kiekvieną kartą, kai autentifikuotas vartotojas gauna sėkmingą `GET /api/hit-rate` atsaką su `n > 0`, serveris **upsert** į `prediction_logs`: kas buvo parodyta kortelėje (žaidėjas, stat, linija, filtrai, hit rate, `n`) ir kada (UTC `shown_at` + **Europe/Vilnius** kalendorinė `shown_date`). Vienas įrašas per (vartotoją, žaidėją, stat, liniją, Vilniaus dieną) — pakartotinis hover tą pačią dieną naujos eilutės nekuria. Vartotojo raktas — **`user_id`** iš Bearer žetono (ne tenant `client_id`), kad Postgres unikalumo indeksas būtų ne NULL ir tikrai deduplikuotų. PH-55 užpildo `settled_at` / `actual_value` / `outcome_over` per `npm run settle` (žr. žemiau). Užrašymo klaida **nekeičia** hit-rate atsakymo. Testams / dev: `?log=0` praleidžia logą.
 
 ### Kaip testuoti
 
 1. `docker compose up --build` (arba lokalus Postgres + `cd apps/web && npm run db:migrate && npm run seed:demo`).
 2. Prisijunk plėtiniu arba web, hover tą patį prop **3 kartus**, tada pakeisk liniją vieną kartą.
 3. Postgres: `SELECT * FROM prediction_logs;` — turėtų būti **2 eilutės** (ta pati linija dedupe, kita linija — nauja).
+
+---
+
+## Našumas 2/2: accuracy (PH-55)
+
+### Apibrėžimai
+
+- **Prognozė „over“** — kai parodytas `hitRate >= 0.5`, kitaip „under“.
+- **Rezultatas** — tikras statas tos dienos rungtynėse; **over**, kai `isHit(actualValue, line)` (stat > line), kaip hit-rate API.
+- **Settlement** — `npm run settle` kiekvienam dar neįskaitytam `prediction_logs` įrašui randa **pirmas** to žaidėjo rungtynes `game_logs` lentelėje su `game_date >= shown_date` ir `game_date <= shown_date + 3` dienos; jei nėra — lieka unsettled (pvz. žaidėjas nežaidė).
+- **Accuracy** = `correct / settled`, kur `correct` — skaičius settled įrašų, kuriems `(hitRate >= 0.5) == outcome_over`.
+- **Brier score** = vidurkis \((hitRate - outcome)^2\), kur `outcome` yra 1 (over) arba 0 (under); **mažesnis — geriau**.
+- **Kalibracijos bucket'ai** — `shown hitRate` 0.1 pločio intervalai `[0.0–0.1, …, 0.9–1.0]`; kiekvienam: `count`, `shownAvg`, `actualOverRate` (over dažnis tarp settled toje grupėje).
+
+Datų filtras `GET /api/accuracy?from&to` ir puslapis `/accuracy` taiko **shown_date** (inkliuzyviai).
+
+### Kaip testuoti (lokaliai)
+
+```bash
+cd apps/web
+npm run db:migrate
+npm run seed:demo
+npm run settle
+npm run dev
+# naršyklėje: http://localhost:3000/accuracy
+```
 
 ---
 

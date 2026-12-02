@@ -4,12 +4,15 @@ import type {
 } from "./types/publicApiRoutes";
 
 export const LOGIN_API_PATH = "/api/auth/login";
+export const ACCURACY_API_PATH = "/api/accuracy";
 
 /**
  * Paths that skip the Bearer-token check.
- * Login is the only public route; every other API route requires a token.
  */
-export const PUBLIC_API_ROUTES: readonly string[] = [LOGIN_API_PATH];
+export const PUBLIC_API_ROUTES: readonly string[] = [
+  LOGIN_API_PATH,
+  ACCURACY_API_PATH,
+];
 
 export const isPublicApiRoute = (props: IsPublicApiRouteProps): boolean => {
   const { pathname, publicRoutes = PUBLIC_API_ROUTES } = props;
