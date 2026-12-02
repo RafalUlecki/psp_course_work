@@ -28,6 +28,7 @@ const extensionRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 interface ExtensionManifest {
   content_scripts: { matches: string[] }[];
+  icons: Record<"16" | "32" | "48" | "128", string>;
 }
 
 const readManifest = (): ExtensionManifest =>
@@ -327,5 +328,15 @@ describe("manifest", () => {
     assert.deepEqual(readManifest().content_scripts[0]?.matches, [
       "https://www.betsson.lt/*",
     ]);
+  });
+
+  it("should reference bundled extension icons under icons/", () => {
+    const icons = readManifest().icons;
+    assert.deepEqual(icons, {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png",
+    });
   });
 });
