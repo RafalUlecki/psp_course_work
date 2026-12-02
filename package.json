@@ -1,6 +1,11 @@
 {
   "name": "psp_course_work",
   "private": true,
+  "exports": {
+    "./shared/design/tokens": "./shared/design/tokens.ts",
+    "./shared/design/theme": "./shared/design/theme.ts",
+    "./shared/design/resolveHitRateThresholdFill": "./shared/design/resolveHitRateThresholdFill.ts"
+  },
   "scripts": {
     "start": "concurrently -n web,ext -c cyan,magenta \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/extension\""
   },

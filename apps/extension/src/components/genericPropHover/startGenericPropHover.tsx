@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRoot } from "react-dom/client";
-import { StyleSheetManager } from "styled-components";
+import { prophoverTheme } from "psp_course_work/shared/design/theme";
+import { StyleSheetManager, ThemeProvider } from "styled-components";
 
 import { createOverlayMount } from "./createOverlayMount";
 import { GenericPropHoverRoot } from "./GenericPropHoverRoot";
@@ -13,7 +14,9 @@ export const startGenericPropHover = (): void => {
   createRoot(mountElement).render(
     <QueryClientProvider client={queryClient}>
       <StyleSheetManager target={styleTarget}>
-        <GenericPropHoverRoot overlayHost={overlayHost} />
+        <ThemeProvider theme={prophoverTheme}>
+          <GenericPropHoverRoot overlayHost={overlayHost} />
+        </ThemeProvider>
       </StyleSheetManager>
     </QueryClientProvider>,
   );

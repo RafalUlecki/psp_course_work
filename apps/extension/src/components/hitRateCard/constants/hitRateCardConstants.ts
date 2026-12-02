@@ -28,5 +28,4 @@ export const HIT_RATE_LINE_RANGE = 10;
 export const HIT_RATE_LINE_MIN = 0.5;
 export const HIT_RATE_LINE_DEBOUNCE_MS = 200;
 
-export const HIT_RATE_CARD_LOADING_TEXT = "Loading…";
-export const HIT_RATE_CARD_ERROR_TEXT = "error";
+export const HIT_RATE_CARD_ERROR_TEXT = "Could not load hit rate";

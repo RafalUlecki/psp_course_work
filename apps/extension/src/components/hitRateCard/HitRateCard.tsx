@@ -1,6 +1,9 @@
 import { useForm, useStore } from "@tanstack/react-form";
+import { resolveHitRateThresholdFill } from "psp_course_work/shared/design/resolveHitRateThresholdFill";
+import { designTokens } from "psp_course_work/shared/design/tokens";
 import {
   useState,
+  type CSSProperties,
   type PointerEvent,
   type ReactElement,
   type SyntheticEvent,
@@ -8,7 +11,6 @@ import {
 
 import {
   HIT_RATE_CARD_ERROR_TEXT,
-  HIT_RATE_CARD_LOADING_TEXT,
   HIT_RATE_LAST_N_OPTIONS,
   HIT_RATE_LINE_DEBOUNCE_MS,
   HIT_RATE_VENUE_FILTER_OPTIONS,
@@ -24,6 +26,7 @@ import {
 import { requestStartSignIn } from "../../auth/requestAuthRuntime";
 import { useAuthSession } from "../../settings/useAuthSession";
 import { WatchlistStar } from "../watchlist/WatchlistStar";
+import { PropHoverMascotFlat } from "./components/PropHoverMascotFlat";
 import { useHitRateQuery } from "./requests/useHitRateQuery";
 import type { HitRateCardProps } from "./types/hitRateCard";
 import {
@@ -35,21 +38,36 @@ import { resolveHitRateCardSummary } from "./utils/resolveHitRateCardSummary";
 import { useDebouncedValue } from "./utils/useDebouncedValue";
 import {
   CardAnchor,
-  FilterLabel,
-  FiltersRow,
-  HelperText,
+  ErrorIcon,
+  ErrorRow,
+  FilterHeading,
+  FilterSection,
+  HeaderStack,
+  HitRateBadge,
   HitRateCardGlobalStyle,
+  HitRateHeroRow,
+  HitRateMeta,
+  HitsFraction,
+  HelperText,
   LineControl,
   LineSlider,
   LineValue,
   Panel,
-  PlayerContext,
+  PlayerName,
+  PropMeta,
   SignInButton,
   SignInPanel,
-  Summary,
-  SummaryRow,
+  SignInPlayerMeta,
+  SignInTitle,
+  SkeletonBlock,
+  SkeletonHero,
+  SkeletonMetaColumn,
+  StateMessage,
   ToggleButton,
   ToggleRow,
+  TopRow,
+  VisuallyHidden,
+  WindowLabel,
 } from "./hitRateCardStyles";
 
 type HitRateCardViewStatus =
@@ -62,6 +80,15 @@ type HitRateCardViewStatus =
 
 const stop = (event: SyntheticEvent): void => {
   event.stopPropagation();
+};
+
+const resolveHitRatePercent = (
+  hitRate: number | null | undefined,
+): number | null => {
+  if (hitRate === null || hitRate === undefined) {
+    return null;
+  }
+  return Math.round(hitRate * 100);
 };
 
 export const HitRateCard = (props: HitRateCardProps): ReactElement => {
@@ -115,7 +142,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
     !query.isFetching;
 
   let viewStatus: HitRateCardViewStatus = "loading";
-  let summaryText = HIT_RATE_CARD_LOADING_TEXT;
+  let summaryText = "Loading";
 
   if (!auth.signedIn) {
     viewStatus = auth.sessionExpired ? "session-expired" : "signed-out";
@@ -155,7 +182,83 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
     }
   };
 
-  const playerContext = `${player} · ${stat} over ${formatLineValue(propLine)}`;
+  const hitRatePercent = resolveHitRatePercent(query.data?.hitRate);
+  const thresholdFill = resolveHitRateThresholdFill(hitRatePercent);
+
+  const sliderFillPercent =
+    lineMax > lineMin
+      ? ((line - lineMin) / (lineMax - lineMin)) * 100
+      : 0;
+
+  const sliderStyle = {
+    "--ph-slider-fill": `${sliderFillPercent}%`,
+  } as CSSProperties;
+
+  const renderHero = (): ReactElement => {
+    if (viewStatus === "loading") {
+      return (
+        <SkeletonHero data-prophover-summary="" data-prophover-state={viewStatus}>
+          <VisuallyHidden>{summaryText}</VisuallyHidden>
+          <SkeletonBlock $height="56px" $width="88px" />
+          <SkeletonMetaColumn>
+            <SkeletonBlock $height="14px" $width="64px" />
+            <SkeletonBlock $height="12px" $width="96px" />
+          </SkeletonMetaColumn>
+        </SkeletonHero>
+      );
+    }
+
+    if (viewStatus === "error") {
+      return (
+        <ErrorRow data-prophover-summary="" data-prophover-state={viewStatus}>
+          <ErrorIcon aria-hidden="true">!</ErrorIcon>
+          <StateMessage>{HIT_RATE_CARD_ERROR_TEXT}</StateMessage>
+        </ErrorRow>
+      );
+    }
+
+    if (viewStatus === "empty") {
+      return (
+        <HitRateHeroRow data-prophover-summary="" data-prophover-state={viewStatus}>
+          <VisuallyHidden>{summaryText}</VisuallyHidden>
+          <HitRateBadge $fill="muted" aria-hidden="true">
+            —
+          </HitRateBadge>
+          <HitRateMeta>
+            <StateMessage>Not enough data</StateMessage>
+            <WindowLabel>Last {lastN} games</WindowLabel>
+          </HitRateMeta>
+        </HitRateHeroRow>
+      );
+    }
+
+    if (viewStatus === "data" && query.data) {
+      const percentLabel =
+        hitRatePercent === null ? "—" : `${hitRatePercent}%`;
+
+      return (
+        <HitRateHeroRow data-prophover-summary="" data-prophover-state={viewStatus}>
+          <VisuallyHidden>{summaryText}</VisuallyHidden>
+          <HitRateBadge $fill={thresholdFill} aria-hidden="true">
+            {percentLabel}
+          </HitRateBadge>
+          <HitRateMeta>
+            <HitsFraction>
+              {query.data.hits}/{query.data.n}
+            </HitsFraction>
+            <WindowLabel>Last {lastN} games</WindowLabel>
+          </HitRateMeta>
+        </HitRateHeroRow>
+      );
+    }
+
+    return (
+      <SkeletonHero data-prophover-summary="" data-prophover-state="loading">
+        <VisuallyHidden>{summaryText}</VisuallyHidden>
+        <SkeletonBlock $height="56px" $width="88px" />
+      </SkeletonHero>
+    );
+  };
 
   return (
     <CardAnchor style={{ top: anchorTop, left: anchorLeft }}>
@@ -163,6 +266,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
       <Panel
         data-prophover-card=""
         data-prophover-client-id={clientIdForData}
+        $isError={viewStatus === "error"}
         onClick={stop}
         onMouseDown={stop}
         onMouseUp={stop}
@@ -171,16 +275,16 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
       >
         {!auth.signedIn ? (
           <SignInPanel data-prophover-sign-in-panel="">
-            <PlayerContext data-prophover-player-context="">
-              {playerContext}
-            </PlayerContext>
-            <Summary
+            <PropHoverMascotFlat sizePx={designTokens.mascotSignInPx} />
+            <SignInTitle
               data-prophover-summary=""
               data-prophover-state={viewStatus}
-              $viewStatus={viewStatus}
             >
               {summaryText}
-            </Summary>
+            </SignInTitle>
+            <SignInPlayerMeta data-prophover-player-context="">
+              {player} · {stat} over {formatLineValue(propLine)}
+            </SignInPlayerMeta>
             {auth.sessionExpired ? (
               <HelperText data-prophover-token-ttl-hint="">
                 {HIT_RATE_CARD_TOKEN_TTL_HINT}
@@ -210,37 +314,40 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
           </SignInPanel>
         ) : (
           <>
-            <SummaryRow>
-              <Summary
-                data-prophover-summary=""
-                data-prophover-state={viewStatus}
-                $viewStatus={viewStatus}
-              >
-                {summaryText}
-              </Summary>
+            <TopRow>
+              <HeaderStack>
+                <PlayerName data-prophover-player-context="">{player}</PlayerName>
+                <PropMeta>
+                  {stat} · over {formatLineValue(propLine)}
+                </PropMeta>
+              </HeaderStack>
               <WatchlistStar
                 playerId={playerId}
                 watchlistEnabled={auth.signedIn}
               />
-            </SummaryRow>
-            <ToggleRow data-prophover-last-n-toggle="">
-              {HIT_RATE_LAST_N_OPTIONS.map((value) => (
-                <ToggleButton
-                  key={value}
-                  type="button"
-                  data-prophover-last-n={value}
-                  $selected={lastN === value}
-                  aria-pressed={lastN === value}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    stop(event);
-                    form.setFieldValue("lastN", value);
-                  }}
-                >
-                  Last {value}
-                </ToggleButton>
-              ))}
-            </ToggleRow>
+            </TopRow>
+            {renderHero()}
+            <FilterSection>
+              <FilterHeading>Window</FilterHeading>
+              <ToggleRow data-prophover-last-n-toggle="">
+                {HIT_RATE_LAST_N_OPTIONS.map((value) => (
+                  <ToggleButton
+                    key={value}
+                    type="button"
+                    data-prophover-last-n={value}
+                    $selected={lastN === value}
+                    aria-pressed={lastN === value}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      stop(event);
+                      form.setFieldValue("lastN", value);
+                    }}
+                  >
+                    Last {value}
+                  </ToggleButton>
+                ))}
+              </ToggleRow>
+            </FilterSection>
             <form.Field name="line">
               {(field) => (
                 <LineControl data-prophover-line-control="">
@@ -252,6 +359,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                     max={lineMax}
                     step={lineStep}
                     value={field.state.value}
+                    style={sliderStyle}
                     onPointerDown={(event) => {
                       stop(event);
                       onLineSliderActiveChange(true);
@@ -288,11 +396,11 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                 </LineControl>
               )}
             </form.Field>
-            <FiltersRow data-prophover-filters="">
-              <form.Field name="opponent">
-                {(field) => (
-                  <FilterLabel>
-                    Opponent
+            <div data-prophover-filters="">
+              <FilterSection>
+                <FilterHeading>Opponent</FilterHeading>
+                <form.Field name="opponent">
+                  {(field) => (
                     <ToggleRow data-prophover-opponent-toggle="">
                       {opponentOptions.map((option) => (
                         <ToggleButton
@@ -311,13 +419,13 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                         </ToggleButton>
                       ))}
                     </ToggleRow>
-                  </FilterLabel>
-                )}
-              </form.Field>
-              <form.Field name="venue">
-                {(field) => (
-                  <FilterLabel>
-                    Venue
+                  )}
+                </form.Field>
+              </FilterSection>
+              <FilterSection>
+                <FilterHeading>Venue</FilterHeading>
+                <form.Field name="venue">
+                  {(field) => (
                     <ToggleRow data-prophover-venue-toggle="">
                       {HIT_RATE_VENUE_FILTER_OPTIONS.map((option) => (
                         <ToggleButton
@@ -336,10 +444,10 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                         </ToggleButton>
                       ))}
                     </ToggleRow>
-                  </FilterLabel>
-                )}
-              </form.Field>
-            </FiltersRow>
+                  )}
+                </form.Field>
+              </FilterSection>
+            </div>
           </>
         )}
       </Panel>

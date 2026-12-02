@@ -1,0 +1,49 @@
+import { designTokens } from "./tokens";
+
+export interface ProphoverTheme {
+  background: string;
+  foreground: string;
+  muted: string;
+  mutedForeground: string;
+  border: string;
+  primary: string;
+  success: string;
+  destructive: string;
+  star: string;
+  starHover: string;
+  paper: string;
+  radius: string;
+  radiusPill: string;
+  shadowCard: string;
+  fontSans: string;
+  fontMono: string;
+  cardWidth: string;
+  spacingXs: string;
+  spacingSm: string;
+  spacingMd: string;
+  spacingLg: string;
+}
+
+export const prophoverTheme: ProphoverTheme = {
+  background: designTokens.colors.background,
+  foreground: designTokens.colors.foreground,
+  muted: designTokens.colors.muted,
+  mutedForeground: designTokens.colors.mutedForeground,
+  border: designTokens.colors.border,
+  primary: designTokens.colors.primary,
+  success: designTokens.colors.success,
+  destructive: designTokens.colors.destructive,
+  star: designTokens.colors.star,
+  starHover: designTokens.colors.starHover,
+  paper: designTokens.colors.paper,
+  radius: designTokens.radius.card,
+  radiusPill: designTokens.radius.pill,
+  shadowCard: designTokens.shadow.card,
+  fontSans: designTokens.typography.fontSans,
+  fontMono: designTokens.typography.fontMono,
+  cardWidth: `${designTokens.cardWidthPx}px`,
+  spacingXs: designTokens.spacing.xs,
+  spacingSm: designTokens.spacing.sm,
+  spacingMd: designTokens.spacing.md,
+  spacingLg: designTokens.spacing.lg,
+};
