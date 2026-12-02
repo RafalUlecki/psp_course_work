@@ -1,46 +1,55 @@
 # Hoverate brand assets
 
-Static SVG mascot, wordmark lockups, and favicon source for PropHover (product brand name **Hoverate** in artwork only). User-facing app copy still says PropHover until rename is approved.
+Brand artwork for PropHover uses the product brand name **Hoverate** in logos only; user-facing app copy remains **PropHover** until rename is approved.
 
-## Files
+## Primary mark
 
 | Path | Purpose |
 |------|---------|
-| `mascot.svg` | Full-color mascot (Ink fill) for Paper backgrounds |
-| `mascot-small.svg` | Mascot without headband `%` (very small sizes) |
-| `mascot-keyline.svg` | White keyline halo for Ink/dark backgrounds |
-| `favicon-16.svg` | Pixel 16×16 favicon source |
-| `lockups/*.svg` | Horizontal, stacked, icon-only, wordmark-only, app tile — each on Paper and Ink |
+| `mascot-3d.png` | **Primary** 3D mascot master (641×847, transparent) |
+| `mascot-3d-512.png` | 3D mascot export at 512×512 (app stores, large raster uses) |
+| `lockups/*.svg` | Lockups embed the 3D master as base64 PNG + outlined **Hoverate** wordmark |
 
-Chrome extension toolbar icons live in `apps/extension/public/icons/` (built into `dist/icons/`).
+## Flat / secondary (SVG)
+
+Use for **≤16 px**, favicon, and single-colour vector contexts where the 3D render is too small:
+
+| Path | Purpose |
+|------|---------|
+| `mascot.svg` | Flat Ink mascot for Paper backgrounds |
+| `mascot-small.svg` | Flat mascot without headband `%` |
+| `mascot-keyline.svg` | Flat keyline halo for dark/Ink backgrounds |
+| `favicon-16.svg` | Pixel 16×16 favicon source |
+
+## Extension icons
+
+`apps/extension/public/icons/` → `dist/icons/` after `npm run build --prefix apps/extension`.
+
+| File | Art |
+|------|-----|
+| `icon16.png`, `icon16k.png` | Flat pixel art (toolbar 16 px; `icon16k` optional on dark UI, not in manifest) |
+| `icon32.png`, `icon48.png`, `icon128.png` | Approved **3D** renders at native sizes |
 
 ## Colors
 
-- **Ink** `#0B0B0C` — primary dark
-- **Paper** `#FFFFFF` — primary light
+- **Ink** `#0B0B0C`
+- **Paper** `#FFFFFF`
 
 ## Usage rules
 
 1. **Do not** stretch, squash, or change aspect ratio; scale uniformly only.
-2. **Do not** rotate the logo or mascot (headband angle is part of the art).
-3. **Do not** recolor, add gradients, glows, shadows, or outlines beyond approved keyline art.
-4. On **Ink** backgrounds, use `mascot-keyline.svg` (or lockups labeled `-ink`), not the flat Ink-only mascot without keyline.
-5. **Minimum size:** mascot 24 px tall on screen; wordmark cap height ≥ 12 px.
-6. **Clear space:** padding around the mark ≥ 0.2 × mascot height (built into lockup SVG viewBoxes).
+2. **Do not** rotate the logo or mascot.
+3. **Do not** recolor or add unapproved effects on the 3D render (lockups on Ink add a built-in soft white glow for separation only).
+4. On **Ink** backgrounds, prefer 3D lockups labeled `-ink` (subtle white glow) or flat `mascot-keyline.svg` where vector is required.
+5. **Minimum size:** 3D mascot ≥24 px tall; wordmark cap height ≥12 px; at 16 px use flat `icon16` / `favicon-16.svg`.
+6. **Clear space:** ≥0.2 × mascot height (built into lockup viewBoxes).
 
-## Regenerating outlines (optional)
+## Regenerating lockups (optional, VM-only)
 
-Lockups and the mascot `%` glyph are outlined paths (Space Grotesk Bold, JetBrains Mono ExtraBold). To rebuild from fonts in a dev VM:
-
-```bash
-pip install fonttools
-# Download OFL fonts, then run a local generator (not committed) if you change proportions.
-```
-
-Committed SVG/PNG outputs are the source of truth for the repo.
+Outlined wordmark uses Space Grotesk Bold (−3% tracking) via `fonttools`. 3D lockups re-embed `mascot-3d.png` as base64; committed outputs are source of truth — no generator script in repo.
 
 ## Misuse
 
-- No mascot on Ink without keyline.
-- No unofficial lockups mixing wrong background/contrast pairs.
-- Do not embed web fonts in SVG; all type is outlined.
+- No unofficial lockups or recoloured 3D art.
+- No flat Ink mascot on Ink without keyline.
+- Do not embed web fonts in SVG; wordmark paths are outlined only.
