@@ -25,7 +25,12 @@ describe("validateExternalAuthMessage", () => {
       nowMs: nowMs + 1,
     });
 
-    assert.deepEqual(result, { ok: true, token: "token-value" });
+    assert.deepEqual(result, {
+      ok: true,
+      token: "token-value",
+      refreshToken: null,
+      accessExpiresAt: null,
+    });
   });
 
   it("should ignore a message when the origin is not allowed", () => {

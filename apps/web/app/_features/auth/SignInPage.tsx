@@ -4,7 +4,10 @@ import { useForm } from "@tanstack/react-form";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 
+import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browserAuthAccessExpiresHandoffStorage";
+import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
+import { isExtensionAuthFlow } from "@/src/lib/authWeb/isExtensionAuthFlow";
 import {
   LOGIN_API_PATH,
   SIGN_IN_NETWORK_UI_ERROR,
@@ -89,6 +92,13 @@ export const SignInPage = (): ReactElement => {
       }
 
       browserAuthTokenStorage.writeToken(login.token);
+
+      if (isExtensionAuthFlow(flowSearchParams.get("ext"))) {
+        browserAuthRefreshHandoffStorage.writeRefreshToken(login.refreshToken);
+        browserAuthAccessExpiresHandoffStorage.writeAccessExpiresAt(
+          login.accessExpiresAt,
+        );
+      }
 
       router.replace(
         resolvePostLoginPath({ searchParams: flowSearchParams }),

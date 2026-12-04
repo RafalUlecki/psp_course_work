@@ -4,6 +4,9 @@ export const AUTH_SIGN_IN_PATH = "/auth/sign-in";
 export const AUTH_SUCCESS_PATH = "/auth/success";
 
 export const AUTH_TOKEN_STORAGE_KEY = "prophoverAuthToken";
+export const AUTH_REFRESH_HANDOFF_STORAGE_KEY = "prophoverAuthRefreshHandoff";
+export const AUTH_ACCESS_EXPIRES_HANDOFF_STORAGE_KEY =
+  "prophoverAuthAccessExpiresHandoff";
 
 export const PROPHOVER_AUTH_TOKEN_MESSAGE_TYPE = "prophover:auth-token";
 

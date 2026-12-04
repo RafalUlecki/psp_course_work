@@ -11,6 +11,8 @@ interface ResolveAuthHandoffProps {
   extIdFromQuery: string | null;
   fallbackExtensionId: string | undefined;
   token: string;
+  refreshToken: string | null;
+  accessExpiresAt: string | null;
   chromeRuntime: ChromeRuntime | null;
 }
 
@@ -28,6 +30,8 @@ export const resolveAuthHandoff = (
     extIdFromQuery,
     fallbackExtensionId,
     token,
+    refreshToken,
+    accessExpiresAt,
     chromeRuntime,
   } = props;
 
@@ -56,6 +60,8 @@ export const resolveAuthHandoff = (
     extensionId,
     state: stateValue,
     token,
+    refreshToken,
+    accessExpiresAt,
     chromeRuntime,
   }).then((handoff) => ({ attempted: true, handoff }));
 };

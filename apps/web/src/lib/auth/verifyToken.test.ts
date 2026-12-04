@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 
 import { TEST_CLIENT_A_ID } from "../clients/constants";
 import { MS_PER_DAY } from "./constants";
+import { createAuthTokenPair } from "./createAuthTokenPair";
 import { createToken } from "./createToken";
 import { createMemoryAuthTokenStore } from "./memoryAuthTokenStore";
 import { hashToken } from "./tokenSecret";
@@ -101,6 +102,26 @@ describe("verifyToken", () => {
     const { store, rawToken } = await createClientToken();
     const result = await verifyToken(
       { authorizationHeader: bearer(rawToken), now: AFTER_DAY_14 },
+      store,
+    );
+
+    assert.equal(result.ok, false);
+  });
+
+  it("should fail when the bearer value is a refresh token", async () => {
+    const store = createMemoryAuthTokenStore();
+    const pair = await createAuthTokenPair(
+      {
+        userId: TEST_USER_A_ID,
+        clientId: TEST_CLIENT_A_ID,
+        now: CREATED_AT,
+        accessTtlMinutes: 15,
+        refreshTtlDays: 30,
+      },
+      store,
+    );
+    const result = await verifyToken(
+      { authorizationHeader: bearer(pair.refreshToken), now: CREATED_AT },
       store,
     );
 

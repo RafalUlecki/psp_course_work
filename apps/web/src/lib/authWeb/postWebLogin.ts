@@ -8,6 +8,8 @@ import type {
 
 interface LoginJsonBody {
   token?: string;
+  refreshToken?: string;
+  accessExpiresAt?: string;
   error?: string;
 }
 
@@ -51,9 +53,20 @@ export const postWebLogin = async (
     return { ok: false, kind: "invalid_credentials" };
   }
 
-  if (response.status !== 200 || parsed === null || typeof parsed.token !== "string") {
+  if (
+    response.status !== 200 ||
+    parsed === null ||
+    typeof parsed.token !== "string" ||
+    typeof parsed.refreshToken !== "string" ||
+    typeof parsed.accessExpiresAt !== "string"
+  ) {
     return { ok: false, kind: "unexpected" };
   }
 
-  return { ok: true, token: parsed.token };
+  return {
+    ok: true,
+    token: parsed.token,
+    refreshToken: parsed.refreshToken,
+    accessExpiresAt: parsed.accessExpiresAt,
+  };
 };

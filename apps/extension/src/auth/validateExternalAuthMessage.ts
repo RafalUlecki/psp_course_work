@@ -11,7 +11,12 @@ export interface ValidateExternalAuthMessageProps {
 }
 
 export type ValidateExternalAuthMessageResult =
-  | { ok: true; token: string }
+  | {
+      ok: true;
+      token: string;
+      refreshToken: string | null;
+      accessExpiresAt: string | null;
+    }
   | { ok: false };
 
 export const validateExternalAuthMessage = (
@@ -43,5 +48,10 @@ export const validateExternalAuthMessage = (
     return { ok: false };
   }
 
-  return { ok: true, token: parsed.token };
+  return {
+    ok: true,
+    token: parsed.token,
+    refreshToken: parsed.refreshToken,
+    accessExpiresAt: parsed.accessExpiresAt,
+  };
 };

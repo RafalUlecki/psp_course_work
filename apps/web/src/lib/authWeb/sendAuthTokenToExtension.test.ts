@@ -12,6 +12,8 @@ describe("sendAuthTokenToExtension", () => {
       extensionId: "not-valid",
       state: "state-1",
       token: "secret-token",
+      refreshToken: null,
+      accessExpiresAt: null,
       chromeRuntime: null,
     });
 
@@ -23,6 +25,8 @@ describe("sendAuthTokenToExtension", () => {
       extensionId: VALID_EXT_ID,
       state: "state-1",
       token: "secret-token",
+      refreshToken: null,
+      accessExpiresAt: null,
       chromeRuntime: null,
     });
 
@@ -40,6 +44,8 @@ describe("sendAuthTokenToExtension", () => {
       extensionId: VALID_EXT_ID,
       state: "state-1",
       token: "secret-token",
+      refreshToken: "refresh-secret",
+      accessExpiresAt: "2026-01-01T00:15:00.000Z",
       chromeRuntime,
     });
 

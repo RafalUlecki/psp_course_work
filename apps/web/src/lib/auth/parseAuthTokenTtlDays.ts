@@ -41,7 +41,3 @@ export const getAuthTokenTtlDays = (): number => {
 
   return parsed.days;
 };
-
-export const assertAuthEnv = (): void => {
-  getAuthTokenTtlDays();
-};

@@ -8,6 +8,8 @@ export interface PostWebLoginProps {
 export interface PostWebLoginSuccess {
   ok: true;
   token: string;
+  refreshToken: string;
+  accessExpiresAt: string;
 }
 
 export interface PostWebLoginFailure {
