@@ -10,7 +10,11 @@ import type {
   HitRateHttpResult,
   HitRateRequest,
 } from "./types/api";
-import type { GameLogLoader, GetHitRateProps } from "./types/getHitRate";
+import type {
+  GameLogLoader,
+  GetHitRateProps,
+  LastUpdatedAtLoader,
+} from "./types/getHitRate";
 
 interface ToHitRateGamesProps {
   games: PlayerGame[];
@@ -36,9 +40,12 @@ const echoFilters = (request: HitRateRequest): HitRateFilters => ({
   ...(request.venue !== undefined ? { venue: request.venue } : {}),
 });
 
+const nullLastUpdatedAtLoader: LastUpdatedAtLoader = async () => null;
+
 export const getHitRate = async (
   props: GetHitRateProps,
   loadGameLogs: GameLogLoader = getGameLogsByPlayerId,
+  loadLastUpdatedAt: LastUpdatedAtLoader = nullLastUpdatedAtLoader,
 ): Promise<HitRateHttpResult> => {
   const { searchParams } = props;
   const parsed = parseHitRateQuery({ searchParams });
@@ -48,11 +55,16 @@ export const getHitRate = async (
   }
 
   const { request } = parsed;
-  const games = filterGames(await loadGameLogs(request.playerId), {
-    lastN: request.lastN ?? 10,
-    opponent: request.opponent,
-    venue: request.venue,
-  });
+  const [games, lastUpdatedAt] = await Promise.all([
+    loadGameLogs(request.playerId).then((loaded) =>
+      filterGames(loaded, {
+        lastN: request.lastN ?? 10,
+        opponent: request.opponent,
+        venue: request.venue,
+      }),
+    ),
+    loadLastUpdatedAt(),
+  ]);
   const computed = computeHitRate(games, request.line, request.stat);
 
   return {
@@ -66,6 +78,7 @@ export const getHitRate = async (
       hits: computed === null ? 0 : computed.hits,
       n: computed === null ? 0 : computed.n,
       games: toHitRateGames({ games, stat: request.stat }),
+      lastUpdatedAt,
     },
   };
 };

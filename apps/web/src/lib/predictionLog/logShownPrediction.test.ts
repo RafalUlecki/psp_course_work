@@ -16,6 +16,7 @@ const sampleBody = (
   hits: 7,
   n: 10,
   games: [],
+  lastUpdatedAt: null,
   ...overrides,
 });
 

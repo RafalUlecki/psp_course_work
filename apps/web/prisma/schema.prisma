@@ -17,6 +17,11 @@ enum UserRole {
   member
 }
 
+enum DataRefreshRunStatus {
+  ok
+  failed
+}
+
 model Player {
   id             Int             @id
   name           String          @unique
@@ -108,6 +113,18 @@ model GameLog {
   @@unique([playerId, source, sourceGameId])
   @@index([playerId, gameDate])
   @@map("game_logs")
+}
+
+model DataRefreshRun {
+  id             Int                  @id @default(autoincrement())
+  startedAt      DateTime             @map("started_at")
+  finishedAt     DateTime             @map("finished_at")
+  status         DataRefreshRunStatus
+  gamesInserted  Int                  @map("games_inserted")
+  error          String?
+
+  @@index([status, finishedAt])
+  @@map("data_refresh_runs")
 }
 
 model PredictionLog {

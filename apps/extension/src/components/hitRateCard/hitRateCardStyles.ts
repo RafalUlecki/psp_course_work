@@ -1,5 +1,6 @@
 import styled, { createGlobalStyle, css, keyframes } from "styled-components";
 
+import { designTokens } from "psp_course_work/shared/design/tokens";
 import type { HitRateThresholdFill } from "psp_course_work/shared/design/resolveHitRateThresholdFill";
 
 export const HitRateCardGlobalStyle = createGlobalStyle`
@@ -505,4 +506,29 @@ export const GameLogSkeletonRow = styled.div`
   &:last-child {
     border-bottom: none;
   }
+`;
+
+const lastUpdatedFooterTypography = css`
+  font-family: ${(props) => props.theme.fontMono};
+  font-size: ${designTokens.typography.lastUpdatedFooter.size};
+  font-weight: ${designTokens.typography.lastUpdatedFooter.weight};
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+`;
+
+export const LastUpdatedFooter = styled.div`
+  ${lastUpdatedFooterTypography}
+  margin-top: ${(props) => props.theme.spacingXs};
+  color: ${(props) => props.theme.graphite};
+`;
+
+export const LastUpdatedStalePill = styled.div`
+  ${lastUpdatedFooterTypography}
+  align-self: flex-start;
+  margin-top: ${(props) => props.theme.spacingXs};
+  padding: 4px 8px;
+  border-radius: ${(props) => props.theme.radiusPill};
+  border: 1px solid ${(props) => props.theme.staleWarningBorder};
+  background: ${(props) => props.theme.staleWarningFill};
+  color: ${(props) => props.theme.foreground};
 `;

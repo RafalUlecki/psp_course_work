@@ -33,6 +33,8 @@ export interface HitRateSuccessResponse {
   hits: number;
   n: number;
   games: HitRateGame[];
+  /** ISO finish time of the latest successful data refresh, or null when unknown. */
+  lastUpdatedAt: string | null;
 }
 
 export interface HitRateErrorResponse {

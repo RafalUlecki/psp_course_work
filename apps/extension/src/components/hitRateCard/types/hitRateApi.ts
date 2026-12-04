@@ -15,4 +15,5 @@ export interface HitRateSuccessResponse {
   hits: number;
   n: number;
   games: HitRateGame[];
+  lastUpdatedAt: string | null;
 }

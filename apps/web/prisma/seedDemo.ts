@@ -21,6 +21,7 @@ import {
 } from "../src/lib/demoSeed/selectDemoPlayers";
 import type { DemoPlayer } from "../src/lib/demoSeed/types/demoPlayer";
 import type { PlayerStatisticsRow } from "../src/lib/demoSeed/types/playerStatisticsRow";
+import { recordRefreshRun } from "../src/lib/dataRefreshRuns/recordRefreshRun";
 import {
   buildPlayerNameMap,
   toPlayersJson,
@@ -397,10 +398,20 @@ const main = async (): Promise<void> => {
   const selectedRows = rowsForPlayerIds({ rows, playerIds });
 
   await upsertPlayers(players);
+  const refreshStartedAt = new Date();
   const { inserted, updated, removedNonKaggle } = await upsertGameLogs({
     rows: selectedRows,
     playerIds,
   });
+  await recordRefreshRun(
+    {
+      startedAt: refreshStartedAt,
+      finishedAt: new Date(),
+      status: "ok",
+      gamesInserted: inserted,
+    },
+    prisma,
+  );
   const wrotePlayersJson = writePlayersJson(players);
   await seedTestClients({ db: prisma });
   await seedDevUsers({ db: prisma });
