@@ -143,7 +143,7 @@ export const ComparePage = (): ReactElement => {
       <ComparePageFrame>
       <CompareTitle data-prophover-compare-title="">Compare players</CompareTitle>
       <CompareSubtitle>
-        Side-by-side hit rates for the same prop line on PropHover.
+        Side-by-side hit rates for the same prop line on Hoverate.
       </CompareSubtitle>
 
       <FilterForm

@@ -23,7 +23,7 @@ export const AuthPageFrame = (props: AuthPageFrameProps): ReactElement => {
       <AuthNav>
         <AuthNavLockup>
           <AuthChromeLockupIcon />
-          PropHover
+          Hoverate
         </AuthNavLockup>
       </AuthNav>
       <AuthMain>

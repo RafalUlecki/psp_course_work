@@ -1,4 +1,4 @@
-export const PROPHOVER_DISPLAY_NAME = "PropHover";
+export const PROPHOVER_DISPLAY_NAME = "Hoverate";
 
 export const SHARE_CARD_WIDTH_PX = 400;
 export const SHARE_CARD_RADIUS_PX = 20;

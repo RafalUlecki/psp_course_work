@@ -18,12 +18,12 @@ const sampleModel = (
 });
 
 describe("formatShareSummaryText", () => {
-  it("should include player stat line percent and PropHover when model is valid", () => {
+  it("should include player stat line percent and Hoverate when model is valid", () => {
     const text = formatShareSummaryText(sampleModel());
 
     assert.equal(
       text,
-      "LeBron James · PTS over 24.5 · 70% (7/10, last 10) · PropHover",
+      "LeBron James · PTS over 24.5 · 70% (7/10, last 10) · Hoverate",
     );
   });
 
@@ -32,7 +32,7 @@ describe("formatShareSummaryText", () => {
 
     assert.equal(
       text,
-      "LeBron James · PTS over 24.5 · —% (7/10, last 10) · PropHover",
+      "LeBron James · PTS over 24.5 · —% (7/10, last 10) · Hoverate",
     );
   });
 });

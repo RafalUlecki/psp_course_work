@@ -1,4 +1,4 @@
-# PropHover — architektūros dokumentas (PSP III etapas)
+# Hoverate — architektūros dokumentas (PSP III etapas)
 
 Šis dokumentas atitinka Moodle šabloną *III-uzduoties-architekturos-dokumento-sablonas* ir fiksuoja **galutinės sistemos** sprendimus su nuorodomis į repozitoriją. I etapo projektavimo dokumentas: [PropHover-projektavimo-dokumetas.md](../PropHover-projektavimo-dokumetas.md).
 
@@ -8,7 +8,7 @@
 
 | Aspektas | Aprašymas (galutinė sistema) |
 | -------- | ---------------------------- |
-| **Paskirtis** | **PropHover** — Chrome MV3 plėtinys ir Next.js API: ant [betsson.lt](https://betsson.lt) NBA props eilutės užvedus pelę rodoma **hit rate** (kiek rungtynių statistika buvo **virš** linijos) pagal filtrus ir slankiklį. Rungtynių žurnalai — Postgres; skaičiavimas serveryje. Žr. [README.md](../README.md). |
+| **Paskirtis** | **Hoverate** — Chrome MV3 plėtinys ir Next.js API: ant [betsson.lt](https://betsson.lt) NBA props eilutės užvedus pelę rodoma **hit rate** (kiek rungtynių statistika buvo **virš** linijos) pagal filtrus ir slankiklį. Rungtynių žurnalai — Postgres; skaičiavimas serveryje. Žr. [README.md](../README.md). |
 | **Naudotojai** | Žmonės, kurie tiria NBA statymų eilutes (props): užveda pelę, skaito %, naudoja filtrus; prisijungę gali kurti **asmeninį** watchlist. I etape: [PropHover-projektavimo-dokumetas.md §1](../PropHover-projektavimo-dokumetas.md). |
 | **Apimtis (III etapas)** | betsson.lt generinis eilučių detektorius ([apps/extension/src/lib/genericProp/detectPropRows.ts](../apps/extension/src/lib/genericProp/detectPropRows.ts)); hit-rate API su tenantais **A/B**, rolėmis **admin/member** ir kliento nustatymais ([apps/web/src/lib/hitRate/](../apps/web/src/lib/hitRate/), [apps/web/src/lib/clientSettings/](../apps/web/src/lib/clientSettings/)); Bearer autentifikacija web + plėtinys ([docs/auth-extension-handoff.md](auth-extension-handoff.md)); vienos komandos Compose paleidimas ([docker-compose.yml](../docker-compose.yml)). |
 | **Ne apimtyje** | Kitos sporto šakos, automatinis pelningų linijų ieškojimas, socialinis srautas — kaip I etape: [PropHover-projektavimo-dokumetas.md §2](../PropHover-projektavimo-dokumetas.md). |
@@ -213,7 +213,7 @@ I etapo projektavimas: [PropHover-projektavimo-dokumetas.md](../PropHover-projek
 | **Docker Compose viena komanda** (PH-65) | Pakartojamas „visa sistema“ paleidimas gynimui ir PH-66 | `docker compose up --build` — [docker-compose.yml](../docker-compose.yml), [README.md § Visa sistema konteineriuose](../README.md) |
 | **Našumo testas ir fiksuoti rezultatai** (PH-66) | I etapo hipotezė (&lt; 300 ms) → įrodymas su pakartojamu skriptu | `npm run perf` — [apps/web/scripts/runPerf.ts](../apps/web/scripts/runPerf.ts); **p50 4,11 ms** — [docs/performance/hit-rate-response-time.md](performance/hit-rate-response-time.md) |
 
-Vartotojui matomas pavadinimas lieka **PropHover** (vidiniai identifikatoriai nepakeisti).
+Vartotojui matomas pavadinimas yra **Hoverate** (vidiniai identifikatoriai, pvz. `data-prophover-*`, lieka nepakeisti).
 
 ---
 

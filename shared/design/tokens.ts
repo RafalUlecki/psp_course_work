@@ -1,4 +1,4 @@
-/** PropHover / Hoverate brand tokens (guide p.14). Hex is source of truth. */
+/** Hoverate brand tokens (guide p.14). Hex is source of truth. */
 export const designTokens = {
   colors: {
     background: "#FFFFFF",

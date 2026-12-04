@@ -1,7 +1,7 @@
 export const LANDING_HERO_HEADLINE = "Hover any line. See the hit rate.";
 
 export const LANDING_HERO_SUBLINE =
-  "PropHover shows how often a player clears the points line — right on betsson.lt.";
+  "Hoverate shows how often a player clears the points line — right on betsson.lt.";
 
 export const LANDING_SCOPE_LINE = "Today: NBA points props on betsson.lt";
 
@@ -13,11 +13,11 @@ export interface LandingHowItWorksStep {
 export const LANDING_HOW_IT_WORKS_STEPS: LandingHowItWorksStep[] = [
   {
     title: "Open player points on betsson.lt",
-    body: "Browse an NBA event and find the player points market PropHover supports today.",
+    body: "Browse an NBA event and find the player points market Hoverate supports today.",
   },
   {
     title: "Hover any prop line",
-    body: "Move your pointer over a points line. PropHover reads the player and sportsbook line.",
+    body: "Move your pointer over a points line. Hoverate reads the player and sportsbook line.",
   },
   {
     title: "Read the hit rate",
