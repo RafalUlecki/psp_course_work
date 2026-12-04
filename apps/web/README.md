@@ -77,6 +77,10 @@ npm run seed:demo
 
 That seeds **every** player in the CSV into Postgres and writes the full name→id map to `apps/extension/data/players.json`. Optional filter: `npm run seed:demo -- --players "Luka Doncic,Austin Reaves"`. Idempotent. After re-seeding, rebuild and **reload the Chrome extension**. Source, licence, and columns: [`data/README.md`](data/README.md).
 
+### Live ESPN import (PH-39)
+
+`npm run import` pulls **final** NBA box scores from ESPN (default window: last two UTC days) and upserts `game_logs` with `source=espn`. Cron/hosting notes: [`docs/ops/game-log-import-cron.md`](../../docs/ops/game-log-import-cron.md).
+
 The same command upserts test **Client A** (`A`) and **Client B** (`B`), client settings (`defaultLastN=10` for both), four dev users (admin + member for each client), and per-user watchlists (Jokic on **admin-a** and **admin-b** when that player is seeded). Passwords are stored hashed (`crypto.scrypt`, per-user salt). Credentials and a curl walkthrough are in the [root README](../../README.md#demo).
 
 Watchlist is **personal per user**. **GET / POST / DELETE** are allowed for both `admin` and `member`, scoped by the session `userId` and `clientId`. Another user's item id (same client or another client) returns 403 and leaves that user's data unchanged. A solo person is a client with one admin user. `GET /api/client/watchlists` lists every user's watchlist in the caller's client (`userId`, `email`, `role`, `items: [{ id, playerId }]`) for **admin**; `GET /api/client/watchlists/trending` returns `[{ playerId, count }]` (count desc, then playerId asc; optional `?limit`, default 10, max 50). **member** gets 403 on both. Watchlist requires a user session (401 if auth is skipped). Identity comes only from the verified token; `X-Client-Id` is ignored (token A + `X-Client-Id: B` still returns A's watchlist).
