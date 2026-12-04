@@ -1,5 +1,6 @@
 import { DEFAULT_CLIENT_LAST_N } from "../clientSettings/constants";
 import { prismaClientSettingsStore } from "../clientSettings/prismaClientSettingsStore";
+import { prismaLastUpdatedAtReader } from "../dataRefreshRuns/prismaDataRefreshRunStore";
 import type { ClientSettingsStore } from "../clientSettings/types/clientSettingsStore";
 import { getGameLogsByPlayerId } from "../gameLogs/getGameLogsByPlayerId";
 import { getHitRate } from "./getHitRate";
@@ -37,15 +38,19 @@ const searchParamsWithClientLastN = async (
   return resolved;
 };
 
+const loadLastUpdatedAtFromDb = (): Promise<string | null> =>
+  prismaLastUpdatedAtReader.getLastSuccessfulRefreshFinishedAt();
+
 export const handleHitRateRequest = async (
   props: HandleHitRateRequestProps,
   loadGameLogs: GameLogLoader = getGameLogsByPlayerId,
   settingsStore: ClientSettingsStore = prismaClientSettingsStore,
+  loadLastUpdatedAt = loadLastUpdatedAtFromDb,
 ): Promise<HitRateHttpResult> => {
   const { searchParams, auth } = props;
 
   if (auth.skipped) {
-    return getHitRate({ searchParams }, loadGameLogs);
+    return getHitRate({ searchParams }, loadGameLogs, loadLastUpdatedAt);
   }
 
   return getHitRate(
@@ -56,5 +61,6 @@ export const handleHitRateRequest = async (
       ),
     },
     loadGameLogs,
+    loadLastUpdatedAt,
   );
 };

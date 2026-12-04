@@ -14,6 +14,11 @@ export const designTokens = {
     star: "hsl(45 93% 47%)",
     starHover: "hsl(45 93% 40%)",
     paper: "#FFFFFF",
+    /** Footer / secondary mono labels (brand guide Graphite). */
+    graphite: "#52525B",
+    /** Stale-data warning pill (brand guide p.19). */
+    staleWarningFill: "#FFF1C2",
+    staleWarningBorder: "#E5C35A",
   },
   radius: {
     card: "12px",
@@ -53,6 +58,10 @@ export const designTokens = {
     },
     bodySm: {
       size: "12px",
+      weight: 500,
+    },
+    lastUpdatedFooter: {
+      size: "11.5px",
       weight: 500,
     },
   },

@@ -30,6 +30,7 @@ import {
   HitRateGameLogSection,
   type HitRateGameLogViewStatus,
 } from "./components/HitRateGameLogSection";
+import { HitRateLastUpdatedFooter } from "./components/HitRateLastUpdatedFooter";
 import { PropHoverMascotFlat } from "./components/PropHoverMascotFlat";
 import { useHitRateQuery } from "./requests/useHitRateQuery";
 import type { HitRateCardProps } from "./types/hitRateCard";
@@ -470,6 +471,11 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                 </form.Field>
               </FilterSection>
             </div>
+            {query.data?.lastUpdatedAt ? (
+              <HitRateLastUpdatedFooter
+                lastUpdatedAt={query.data.lastUpdatedAt}
+              />
+            ) : null}
           </>
         )}
       </Panel>

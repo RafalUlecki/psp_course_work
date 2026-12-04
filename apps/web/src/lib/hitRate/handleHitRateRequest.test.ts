@@ -32,6 +32,8 @@ const hitRateParamsWithoutLastN = new URLSearchParams({
 
 const loadFixtureGames: GameLogLoader = async () => sampleHitRateGames;
 
+const nullLastUpdatedAt = async (): Promise<string | null> => null;
+
 const skippedAuth: RequireAuthSkipped = { ok: true, skipped: true };
 
 const authFor = (
@@ -61,6 +63,7 @@ const hitRateN = async (
     { searchParams, auth: authFor(clientId, "admin") },
     loadFixtureGames,
     store,
+    nullLastUpdatedAt,
   );
 
   return result.status === 200 ? result.body.n : null;
@@ -71,10 +74,13 @@ describe("handleHitRateRequest", () => {
     const handled = await handleHitRateRequest(
       { searchParams: requiredParams, auth: skippedAuth },
       loadFixtureGames,
+      undefined,
+      nullLastUpdatedAt,
     );
     const direct = await getHitRate(
       { searchParams: requiredParams },
       loadFixtureGames,
+      nullLastUpdatedAt,
     );
 
     assert.deepEqual(handled, direct);
@@ -114,5 +120,20 @@ describe("handleHitRateRequest", () => {
     const after = await hitRateN(TEST_CLIENT_B_ID, store);
 
     assert.deepEqual({ before, after }, { before: 10, after: 10 });
+  });
+
+  it("should return lastUpdatedAt from the loader when the request succeeds", async () => {
+    const lastUpdatedAt = "2026-12-04T12:00:00.000Z";
+    const result = await handleHitRateRequest(
+      { searchParams: requiredParams, auth: skippedAuth },
+      loadFixtureGames,
+      undefined,
+      async () => lastUpdatedAt,
+    );
+
+    assert.equal(
+      result.status === 200 ? result.body.lastUpdatedAt : null,
+      lastUpdatedAt,
+    );
   });
 });

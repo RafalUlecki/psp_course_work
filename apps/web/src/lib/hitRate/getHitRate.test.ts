@@ -296,4 +296,18 @@ describe("getHitRate", () => {
       INVALID_VENUE_ERROR,
     );
   });
+
+  it("should return lastUpdatedAt from the loader when the request succeeds", async () => {
+    const lastUpdatedAt = "2026-12-04T12:00:00.000Z";
+    const result = await getHitRate(
+      { searchParams: toSearchParams(requiredQuery) },
+      loadFixtureGames,
+      async () => lastUpdatedAt,
+    );
+
+    assert.equal(
+      result.status === 200 ? result.body.lastUpdatedAt : null,
+      lastUpdatedAt,
+    );
+  });
 });

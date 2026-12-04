@@ -13,6 +13,9 @@ export interface ProphoverTheme {
   star: string;
   starHover: string;
   paper: string;
+  graphite: string;
+  staleWarningFill: string;
+  staleWarningBorder: string;
   radius: string;
   radiusPill: string;
   shadowCard: string;
@@ -39,6 +42,9 @@ export const prophoverTheme: ProphoverTheme = {
   star: designTokens.colors.star,
   starHover: designTokens.colors.starHover,
   paper: designTokens.colors.paper,
+  graphite: designTokens.colors.graphite,
+  staleWarningFill: designTokens.colors.staleWarningFill,
+  staleWarningBorder: designTokens.colors.staleWarningBorder,
   radius: designTokens.radius.card,
   radiusPill: designTokens.radius.pill,
   shadowCard: designTokens.shadow.card,
