@@ -6,6 +6,7 @@ export interface ProphoverTheme {
   muted: string;
   mutedForeground: string;
   border: string;
+  gameLogRowDivider: string;
   primary: string;
   success: string;
   destructive: string;
@@ -30,6 +31,7 @@ export const prophoverTheme: ProphoverTheme = {
   muted: designTokens.colors.muted,
   mutedForeground: designTokens.colors.mutedForeground,
   border: designTokens.colors.border,
+  gameLogRowDivider: designTokens.colors.gameLogRowDivider,
   primary: designTokens.colors.primary,
   success: designTokens.colors.success,
   destructive: designTokens.colors.destructive,
