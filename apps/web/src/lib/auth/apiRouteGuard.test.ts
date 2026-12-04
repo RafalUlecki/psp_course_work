@@ -39,6 +39,7 @@ describe("API route auth guard", () => {
     assert.deepEqual(PUBLIC_API_ROUTES, [
       "/api/auth/login",
       "/api/accuracy",
+      "/api/compare",
     ]);
   });
 
