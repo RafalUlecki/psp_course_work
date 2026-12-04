@@ -29,6 +29,8 @@ export const designTokens = {
   typography: {
     fontSans:
       'Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    fontDisplay:
+      '"Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     fontMono:
       '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     playerName: {

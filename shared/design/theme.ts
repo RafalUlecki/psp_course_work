@@ -16,6 +16,7 @@ export interface ProphoverTheme {
   radiusPill: string;
   shadowCard: string;
   fontSans: string;
+  fontDisplay: string;
   fontMono: string;
   cardWidth: string;
   spacingXs: string;
@@ -40,6 +41,7 @@ export const prophoverTheme: ProphoverTheme = {
   radiusPill: designTokens.radius.pill,
   shadowCard: designTokens.shadow.card,
   fontSans: designTokens.typography.fontSans,
+  fontDisplay: designTokens.typography.fontDisplay,
   fontMono: designTokens.typography.fontMono,
   cardWidth: `${designTokens.cardWidthPx}px`,
   spacingXs: designTokens.spacing.xs,
