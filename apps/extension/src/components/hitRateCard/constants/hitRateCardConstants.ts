@@ -29,3 +29,5 @@ export const HIT_RATE_LINE_MIN = 0.5;
 export const HIT_RATE_LINE_DEBOUNCE_MS = 200;
 
 export const HIT_RATE_CARD_ERROR_TEXT = "Could not load hit rate";
+
+export const HIT_RATE_GAME_LOG_EMPTY_TEXT = "No games match these filters.";

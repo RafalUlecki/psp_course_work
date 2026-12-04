@@ -6,6 +6,8 @@ export const designTokens = {
     muted: "#F4F4F5",
     mutedForeground: "#52525B",
     border: "#E4E4E7",
+    /** Game log row separators (brand guide p.15). */
+    gameLogRowDivider: "#EDEDF0",
     primary: "#0B0B0C",
     success: "#C6FF3D",
     destructive: "#FF4D4F",

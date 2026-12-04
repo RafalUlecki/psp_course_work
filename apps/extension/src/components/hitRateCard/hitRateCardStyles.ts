@@ -401,3 +401,108 @@ export const SkeletonMetaColumn = styled.div`
   flex-direction: column;
   gap: 6px;
 `;
+
+export const GameLogSection = styled.section`
+  display: flex;
+  flex-direction: column;
+  gap: ${(props) => props.theme.spacingSm};
+  min-height: 0;
+`;
+
+export const GameLogHeader = styled.div`
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: ${(props) => props.theme.spacingSm};
+  font-family: ${(props) => props.theme.fontMono};
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: ${(props) => props.theme.mutedForeground};
+`;
+
+export const GameLogList = styled.div`
+  display: flex;
+  flex-direction: column;
+  max-height: 168px;
+  overflow-y: auto;
+  margin: 0 calc(-1 * ${(props) => props.theme.spacingXs});
+  padding: 0 ${(props) => props.theme.spacingXs};
+`;
+
+export const GameLogRow = styled.div`
+  display: grid;
+  grid-template-columns: 44px 1fr auto 10px;
+  align-items: center;
+  gap: ${(props) => props.theme.spacingSm};
+  padding: 6px 0;
+  border-bottom: 1px dashed ${(props) => props.theme.gameLogRowDivider};
+
+  &:last-child {
+    border-bottom: none;
+  }
+`;
+
+export const GameLogDate = styled.span`
+  font-family: ${(props) => props.theme.fontMono};
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: ${(props) => props.theme.mutedForeground};
+`;
+
+export const GameLogOpponent = styled.span`
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: ${(props) => props.theme.mutedForeground};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+export const GameLogValue = styled.span`
+  font-family: ${(props) => props.theme.fontMono};
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: ${(props) => props.theme.foreground};
+`;
+
+interface GameLogHitMarkerProps {
+  $isHit: boolean;
+}
+
+export const GameLogHitMarker = styled.span<GameLogHitMarkerProps>`
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: ${(props) =>
+    props.$isHit ? props.theme.success : props.theme.destructive};
+`;
+
+export const GameLogEmpty = styled.p`
+  margin: 0;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: ${(props) => props.theme.mutedForeground};
+`;
+
+export const GameLogSkeletonRow = styled.div`
+  display: grid;
+  grid-template-columns: 44px 1fr auto 10px;
+  gap: ${(props) => props.theme.spacingSm};
+  padding: 8px 0;
+  border-bottom: 1px dashed ${(props) => props.theme.gameLogRowDivider};
+
+  &:last-child {
+    border-bottom: none;
+  }
+`;

@@ -1,3 +1,12 @@
+export type HitRateGameVenue = "home" | "away";
+
+export interface HitRateGame {
+  gameDate: string;
+  opponent: string;
+  venue: HitRateGameVenue;
+  value: number;
+}
+
 export interface HitRateSuccessResponse {
   playerId: number;
   stat: string;
@@ -5,4 +14,5 @@ export interface HitRateSuccessResponse {
   hitRate: number | null;
   hits: number;
   n: number;
+  games: HitRateGame[];
 }

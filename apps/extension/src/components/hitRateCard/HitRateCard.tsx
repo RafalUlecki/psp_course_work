@@ -26,6 +26,10 @@ import {
 import { requestStartSignIn } from "../../auth/requestAuthRuntime";
 import { useAuthSession } from "../../settings/useAuthSession";
 import { WatchlistStar } from "../watchlist/WatchlistStar";
+import {
+  HitRateGameLogSection,
+  type HitRateGameLogViewStatus,
+} from "./components/HitRateGameLogSection";
 import { PropHoverMascotFlat } from "./components/PropHoverMascotFlat";
 import { useHitRateQuery } from "./requests/useHitRateQuery";
 import type { HitRateCardProps } from "./types/hitRateCard";
@@ -185,6 +189,18 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
   const hitRatePercent = resolveHitRatePercent(query.data?.hitRate);
   const thresholdFill = resolveHitRateThresholdFill(hitRatePercent);
 
+  let gameLogViewStatus: HitRateGameLogViewStatus = "loading";
+
+  if (!auth.signedIn || viewStatus === "error") {
+    gameLogViewStatus = "hidden";
+  } else if (viewStatus === "loading") {
+    gameLogViewStatus = "loading";
+  } else if (viewStatus === "empty") {
+    gameLogViewStatus = "empty";
+  } else if (viewStatus === "data") {
+    gameLogViewStatus = "data";
+  }
+
   const sliderFillPercent =
     lineMax > lineMin
       ? ((line - lineMin) / (lineMax - lineMin)) * 100
@@ -327,6 +343,12 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
               />
             </TopRow>
             {renderHero()}
+            <HitRateGameLogSection
+              stat={stat}
+              line={line}
+              games={query.data?.games}
+              viewStatus={gameLogViewStatus}
+            />
             <FilterSection>
               <FilterHeading>Window</FilterHeading>
               <ToggleRow data-prophover-last-n-toggle="">
