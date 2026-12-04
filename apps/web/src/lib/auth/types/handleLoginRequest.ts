@@ -7,6 +7,8 @@ export interface HandleLoginRequestProps {
 
 export interface LoginSuccessResponse {
   token: string;
+  refreshToken: string;
+  accessExpiresAt: string;
 }
 
 export interface LoginSuccessHttpResult {

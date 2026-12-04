@@ -22,5 +22,15 @@ export const createMemoryAuthTokenStore = (): AuthTokenStore => {
       token.revokedAt = revokedAt;
       return true;
     },
+    revokeByFamilyId: async (familyId, revokedAt) => {
+      let count = 0;
+      for (const token of tokens) {
+        if (token.familyId === familyId && token.revokedAt === null) {
+          token.revokedAt = revokedAt;
+          count += 1;
+        }
+      }
+      return count;
+    },
   };
 };

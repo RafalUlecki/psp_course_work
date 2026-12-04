@@ -25,6 +25,8 @@ export const createToken = async (
     userId,
     clientId,
     tokenHash: hashToken(rawToken),
+    kind: null,
+    familyId: null,
     createdAt,
     expiresAt,
     revokedAt: null,

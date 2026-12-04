@@ -26,6 +26,8 @@ describe("parseExternalAuthMessage", () => {
       type: AUTH_TOKEN_MESSAGE_TYPE,
       token: "token-value",
       state: "state-value",
+      refreshToken: null,
+      accessExpiresAt: null,
     });
   });
 });

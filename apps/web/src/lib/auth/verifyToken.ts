@@ -1,3 +1,4 @@
+import { AUTH_TOKEN_KIND_REFRESH } from "./constants";
 import { parseAuthorizationHeader } from "./parseAuthorizationHeader";
 import { hashToken } from "./tokenSecret";
 import type { AuthTokenStore } from "./types/authTokenStore";
@@ -21,6 +22,10 @@ export const verifyToken = async (
   const record = await store.findByTokenHash(tokenHash);
 
   if (record === null) {
+    return { ok: false };
+  }
+
+  if (record.kind === AUTH_TOKEN_KIND_REFRESH) {
     return { ok: false };
   }
 

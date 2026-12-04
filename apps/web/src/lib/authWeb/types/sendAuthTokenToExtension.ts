@@ -4,6 +4,8 @@ export interface SendAuthTokenToExtensionProps {
   extensionId: string;
   state: string;
   token: string;
+  refreshToken: string | null;
+  accessExpiresAt: string | null;
   chromeRuntime: ChromeRuntime | null;
 }
 

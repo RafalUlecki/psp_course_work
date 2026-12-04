@@ -1,4 +1,4 @@
-import { createToken } from "./createToken";
+import { createAuthTokenPair } from "./createAuthTokenPair";
 import { INVALID_CREDENTIALS_ERROR } from "./errors";
 import { parseLoginBody } from "./parseLoginBody";
 import { hashPassword, verifyPassword } from "./passwordHash";
@@ -51,7 +51,7 @@ export const handleLoginRequest = async (
     return invalidCredentialsResult();
   }
 
-  const token = await createToken(
+  const pair = await createAuthTokenPair(
     {
       userId: user.id,
       clientId: user.clientId,
@@ -60,5 +60,12 @@ export const handleLoginRequest = async (
     tokenStore,
   );
 
-  return { status: 200, body: { token } };
+  return {
+    status: 200,
+    body: {
+      token: pair.accessToken,
+      refreshToken: pair.refreshToken,
+      accessExpiresAt: pair.accessExpiresAt.toISOString(),
+    },
+  };
 };

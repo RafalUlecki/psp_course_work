@@ -2,6 +2,8 @@ export interface PropHoverAuthTokenMessage {
   type: "prophover:auth-token";
   token: string;
   state: string;
+  refreshToken: string | null;
+  accessExpiresAt: string | null;
 }
 
 export interface PropHoverAuthTokenAck {

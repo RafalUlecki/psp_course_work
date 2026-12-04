@@ -14,7 +14,8 @@ const isSuccessfulAck = (
 export const sendAuthTokenToExtension = (
   props: SendAuthTokenToExtensionProps,
 ): Promise<SendAuthTokenToExtensionResult> => {
-  const { extensionId, state, token, chromeRuntime } = props;
+  const { extensionId, state, token, refreshToken, accessExpiresAt, chromeRuntime } =
+    props;
 
   if (!isValidChromeExtensionId(extensionId)) {
     return Promise.resolve({ ok: false, reason: "invalid_extension_id" });
@@ -31,7 +32,13 @@ export const sendAuthTokenToExtension = (
   return new Promise((resolve) => {
     chromeRuntime.sendMessage(
       extensionId,
-      { type: PROPHOVER_AUTH_TOKEN_MESSAGE_TYPE, token, state },
+      {
+        type: PROPHOVER_AUTH_TOKEN_MESSAGE_TYPE,
+        token,
+        state,
+        refreshToken,
+        accessExpiresAt,
+      },
       (response: ChromeRuntimeSendMessageResponse) => {
         if (chromeRuntime.lastError !== undefined) {
           resolve({ ok: false, reason: "no_response" });

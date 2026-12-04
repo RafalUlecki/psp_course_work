@@ -4,6 +4,7 @@ import type {
 } from "./types/publicApiRoutes";
 
 export const LOGIN_API_PATH = "/api/auth/login";
+export const REFRESH_API_PATH = "/api/auth/refresh";
 export const ACCURACY_API_PATH = "/api/accuracy";
 export const COMPARE_API_PATH = "/api/compare";
 
@@ -12,6 +13,7 @@ export const COMPARE_API_PATH = "/api/compare";
  */
 export const PUBLIC_API_ROUTES: readonly string[] = [
   LOGIN_API_PATH,
+  REFRESH_API_PATH,
   ACCURACY_API_PATH,
   COMPARE_API_PATH,
 ];

@@ -21,10 +21,22 @@ describe("postWebLogin", () => {
       password: "password-admin-a",
       loginPath: "/api/auth/login",
       fetchImpl: async () =>
-        validExtensionLessLogin(200, JSON.stringify({ token: "abc123" })),
+        validExtensionLessLogin(
+          200,
+          JSON.stringify({
+            token: "abc123",
+            refreshToken: "refresh-abc",
+            accessExpiresAt: "2026-01-01T00:15:00.000Z",
+          }),
+        ),
     });
 
-    assert.deepEqual(result, { ok: true, token: "abc123" });
+    assert.deepEqual(result, {
+      ok: true,
+      token: "abc123",
+      refreshToken: "refresh-abc",
+      accessExpiresAt: "2026-01-01T00:15:00.000Z",
+    });
   });
 
   it("should return invalid_credentials when the API responds with 401", async () => {

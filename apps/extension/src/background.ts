@@ -1,4 +1,5 @@
 import {
+  ACCESS_TOKEN_REFRESH_BUFFER_MS,
   AUTH_ME_API_PATH,
   AUTH_REVOKE_API_PATH,
   FETCH_PROFILE_MESSAGE,
@@ -9,9 +10,13 @@ import {
   clearAuthSessionExpired,
   clearAuthToken,
   markAuthSessionExpired,
+  readAccessExpiresAt,
   readAuthToken,
-  writeAuthToken,
+  readRefreshToken,
+  writeAuthSession,
 } from "./auth/authTokenStorage";
+import { ensureFreshAccessToken } from "./auth/ensureFreshAccessToken";
+import { refreshAuthSession } from "./auth/refreshAuthSession";
 import { buildSignInUrl } from "./auth/buildSignInUrl";
 import { parseMeProfile } from "./auth/parseMeProfile";
 import {
@@ -76,13 +81,59 @@ const buildAuthorizedHeaders = (
   return next;
 };
 
+const rotateAuthSession = async (): Promise<boolean> => {
+  const refreshToken = await readRefreshToken();
+
+  if (refreshToken === null) {
+    return false;
+  }
+
+  const refreshed = await refreshAuthSession({
+    apiBase: API_BASE,
+    extensionApiKey: EXTENSION_API_KEY,
+    refreshToken,
+    fetchImpl: fetch,
+  });
+
+  if (!refreshed.ok) {
+    return false;
+  }
+
+  await writeAuthSession({
+    accessToken: refreshed.accessToken,
+    refreshToken: refreshed.refreshToken,
+    accessExpiresAt: refreshed.accessExpiresAt,
+  });
+
+  return true;
+};
+
 const apiFetch = async (
   url: string,
   init?: RequestInit,
+  allowRefreshRetry = true,
 ): Promise<Response> => {
+  await ensureFreshAccessToken({
+    nowMs: Date.now(),
+    readRefreshToken,
+    readAccessExpiresAt,
+    refreshSession: rotateAuthSession,
+    bufferMs: ACCESS_TOKEN_REFRESH_BUFFER_MS,
+  });
+
   const token = await readAuthToken();
   const headers = buildAuthorizedHeaders(token, init?.headers);
-  const response = await fetch(url, { ...init, headers });
+  let response = await fetch(url, { ...init, headers });
+
+  if (isUnauthorizedResponse(response) && allowRefreshRetry && token !== null) {
+    const refreshed = await rotateAuthSession();
+
+    if (refreshed) {
+      const retryToken = await readAuthToken();
+      const retryHeaders = buildAuthorizedHeaders(retryToken, init?.headers);
+      response = await fetch(url, { ...init, headers: retryHeaders });
+    }
+  }
 
   if (isUnauthorizedResponse(response)) {
     await handleUnauthorizedResponse({
@@ -240,7 +291,11 @@ chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => 
     return;
   }
 
-  void writeAuthToken(validated.token).then(() => {
+  void writeAuthSession({
+    accessToken: validated.token,
+    refreshToken: validated.refreshToken,
+    accessExpiresAt: validated.accessExpiresAt,
+  }).then(() => {
     sendResponse({ ok: true });
   });
 

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 
+import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browserAuthAccessExpiresHandoffStorage";
+import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import { AUTH_SIGN_IN_PATH, EXTENSION_UNREACHABLE_NOTE } from "@/src/lib/authWeb/constants";
 import { resolveAuthHandoff } from "@/src/lib/authWeb/resolveAuthHandoff";
@@ -63,8 +65,13 @@ export const AuthSuccessPage = (): ReactElement => {
       extIdFromQuery: extId,
       fallbackExtensionId: process.env.NEXT_PUBLIC_EXTENSION_ID,
       token,
+      refreshToken: browserAuthRefreshHandoffStorage.readRefreshToken(),
+      accessExpiresAt:
+        browserAuthAccessExpiresHandoffStorage.readAccessExpiresAt(),
       chromeRuntime: getBrowserChromeRuntime(),
     }).then((result) => {
+      browserAuthRefreshHandoffStorage.clearRefreshToken();
+      browserAuthAccessExpiresHandoffStorage.clearAccessExpiresAt();
       setHandoffResult(result);
     });
   }, [ext, extId, router, searchParams, state]);

@@ -16,7 +16,13 @@ export const handleAuthRevokeRequest = async (
     return unauthorizedResult();
   }
 
-  await store.revokeByTokenHash(auth.tokenHash, now);
+  const record = await store.findByTokenHash(auth.tokenHash);
+
+  if (record?.familyId !== null && record?.familyId !== undefined) {
+    await store.revokeByFamilyId(record.familyId, now);
+  } else {
+    await store.revokeByTokenHash(auth.tokenHash, now);
+  }
 
   return { status: 200, body: { revoked: true } };
 };

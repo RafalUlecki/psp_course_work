@@ -23,9 +23,21 @@ export const parseExternalAuthMessage = (
     return null;
   }
 
+  const refreshToken =
+    typeof message.refreshToken === "string" && message.refreshToken.length > 0
+      ? message.refreshToken
+      : null;
+  const accessExpiresAt =
+    typeof message.accessExpiresAt === "string" &&
+    message.accessExpiresAt.length > 0
+      ? message.accessExpiresAt
+      : null;
+
   return {
     type: AUTH_TOKEN_MESSAGE_TYPE,
     token: message.token,
     state: message.state,
+    refreshToken,
+    accessExpiresAt,
   };
 };
