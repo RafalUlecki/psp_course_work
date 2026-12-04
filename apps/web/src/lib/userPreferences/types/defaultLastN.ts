@@ -1,0 +1,1 @@
+export type { DefaultLastN } from "../../clientSettings/types/defaultLastN";

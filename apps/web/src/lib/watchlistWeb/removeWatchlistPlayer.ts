@@ -1,0 +1,26 @@
+import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
+import { WATCHLIST_API_PATH } from "./constants";
+
+interface RemoveWatchlistPlayerProps {
+  playerId: number;
+}
+
+export type RemoveWatchlistPlayerResult =
+  | { ok: true }
+  | { ok: false; status: number };
+
+export const removeWatchlistPlayer = async (
+  props: RemoveWatchlistPlayerProps,
+): Promise<RemoveWatchlistPlayerResult> => {
+  const params = new URLSearchParams({ playerId: String(props.playerId) });
+  const response = await fetchWithAuthToken({
+    input: `${WATCHLIST_API_PATH}?${params.toString()}`,
+    init: { method: "DELETE" },
+  });
+
+  if (!response.ok) {
+    return { ok: false, status: response.status };
+  }
+
+  return { ok: true };
+};

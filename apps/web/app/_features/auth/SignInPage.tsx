@@ -12,6 +12,7 @@ import {
   WRONG_CREDENTIALS_UI_ERROR,
 } from "@/src/lib/authWeb/constants";
 import { getSignInRedirectTarget } from "@/src/lib/authWeb/getSignInRedirectTarget";
+import { resolvePostLoginPath } from "@/src/lib/authWeb/resolvePostLoginPath";
 import { postWebLogin } from "@/src/lib/authWeb/postWebLogin";
 import { signInFormSchema } from "@/src/lib/authWeb/signInFormSchema";
 
@@ -48,9 +49,11 @@ export const SignInPage = (): ReactElement => {
       searchParams: flowSearchParams,
     });
 
-    if (redirectTarget !== null) {
-      router.replace(redirectTarget);
+    if (redirectTarget === null) {
+      return;
     }
+
+    router.replace(resolvePostLoginPath({ searchParams: flowSearchParams }));
   }, [flowSearchParams, router]);
 
   const form = useForm({
@@ -87,14 +90,9 @@ export const SignInPage = (): ReactElement => {
 
       browserAuthTokenStorage.writeToken(login.token);
 
-      const redirectTarget = getSignInRedirectTarget({
-        hasStoredToken: true,
-        searchParams: flowSearchParams,
-      });
-
-      if (redirectTarget !== null) {
-        router.replace(redirectTarget);
-      }
+      router.replace(
+        resolvePostLoginPath({ searchParams: flowSearchParams }),
+      );
     },
   });
 

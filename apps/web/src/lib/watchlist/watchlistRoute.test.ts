@@ -9,7 +9,7 @@ const TEST_KEY = "route-test-extension-api-key";
 const TEST_ORIGIN = "chrome-extension://cccccccccccccccccccccccccccccccc";
 
 describe("GET /api/watchlist", () => {
-  it("should return 401 when extension headers are missing even with X-Client-Id A", async () => {
+  it("should return 401 when extension headers and Bearer token are missing", async () => {
     const previousKey = process.env.EXTENSION_API_KEY;
     const previousOrigins = process.env.EXTENSION_ALLOWED_ORIGINS;
     process.env.EXTENSION_API_KEY = TEST_KEY;
