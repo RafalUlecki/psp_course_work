@@ -2,6 +2,13 @@
 
 import type { ReactElement } from "react";
 
+import {
+  MARKETING_NAV_COMPARE_HREF,
+  MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF,
+  MARKETING_NAV_SIGN_IN_HREF,
+  MARKETING_NAV_WATCHLIST_HREF,
+} from "@/src/lib/marketingWeb/marketingNavLinks";
+
 import { AuthChromeLockupIcon } from "../auth/components/AuthChromeLockupIcon";
 import {
   MarketingNavAnchor,
@@ -19,7 +26,7 @@ interface MarketingNavProps {
 }
 
 export const MarketingNav = (props: MarketingNavProps): ReactElement => {
-  const { howItWorksHref = "/#how-it-works" } = props;
+  const { howItWorksHref = MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } = props;
 
   return (
     <MarketingNavBar data-prophover-marketing-nav="">
@@ -38,12 +45,26 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
             </MarketingNavAnchor>
           </MarketingNavItem>
           <MarketingNavItem>
-            <MarketingNavLink href="/compare" data-prophover-marketing-compare="">
+            <MarketingNavLink
+              href={MARKETING_NAV_COMPARE_HREF}
+              data-prophover-marketing-compare=""
+            >
               Compare
             </MarketingNavLink>
           </MarketingNavItem>
           <MarketingNavItem>
-            <MarketingNavCta href="/auth/sign-in" data-prophover-marketing-sign-in="">
+            <MarketingNavLink
+              href={MARKETING_NAV_WATCHLIST_HREF}
+              data-prophover-marketing-watchlist=""
+            >
+              Watchlist
+            </MarketingNavLink>
+          </MarketingNavItem>
+          <MarketingNavItem>
+            <MarketingNavCta
+              href={MARKETING_NAV_SIGN_IN_HREF}
+              data-prophover-marketing-sign-in=""
+            >
               Sign in
             </MarketingNavCta>
           </MarketingNavItem>

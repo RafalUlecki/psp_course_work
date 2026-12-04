@@ -8,6 +8,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactElement } from "re
 import type { ZodError } from "zod";
 
 import { AUTH_TOKEN_STORAGE_KEY } from "@/src/lib/authWeb/constants";
+import { MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } from "@/src/lib/marketingWeb/marketingNavLinks";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import { buildSignInPathWithReturn } from "@/src/lib/authWeb/buildSignInPathWithReturn";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
@@ -23,6 +24,7 @@ import { WATCHLIST_PATH } from "@/src/lib/watchlistWeb/constants";
 import { fetchWatchlist } from "@/src/lib/watchlistWeb/fetchWatchlist";
 import { removeWatchlistPlayer } from "@/src/lib/watchlistWeb/removeWatchlistPlayer";
 
+import { MarketingNav } from "../marketing/MarketingNav";
 import {
   EmptyCopy,
   EmptyState,
@@ -218,7 +220,9 @@ export const WatchlistPage = (): ReactElement => {
   const loading = authReady && watchlistQuery.isFetching && items.length === 0;
 
   return (
-    <WatchlistPageFrame>
+    <>
+      <MarketingNav howItWorksHref={MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF} />
+      <WatchlistPageFrame>
       <WatchlistTitle data-prophover-watchlist-title="">
         Watchlist
       </WatchlistTitle>
@@ -335,6 +339,7 @@ export const WatchlistPage = (): ReactElement => {
         <Link href="/compare">Open compare</Link> or sign in on betsson.lt to
         manage stars from the hover card.
       </WatchlistSubtitle>
-    </WatchlistPageFrame>
+      </WatchlistPageFrame>
+    </>
   );
 };
