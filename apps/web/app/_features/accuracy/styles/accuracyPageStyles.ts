@@ -4,13 +4,8 @@ export const AccuracyPageFrame = styled.main`
   max-width: 960px;
   margin: 0 auto;
   padding: 2rem 1.25rem 3rem;
-  font-family:
-    system-ui,
-    -apple-system,
-    Segoe UI,
-    Roboto,
-    sans-serif;
-  color: #0f172a;
+  font-family: ${(props) => props.theme.fontSans};
+  color: ${(props) => props.theme.foreground};
 `;
 
 export const AccuracyTitle = styled.h1`

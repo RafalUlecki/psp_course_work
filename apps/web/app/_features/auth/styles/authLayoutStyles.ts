@@ -23,6 +23,7 @@ export const AuthNavLockup = styled.div`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-family: ${(props) => props.theme.fontDisplay};
   font-weight: 700;
   font-size: 1.125rem;
   letter-spacing: -0.02em;
@@ -46,6 +47,7 @@ export const AuthColumn = styled.div`
 
 export const AuthTitle = styled.h1`
   margin: 0;
+  font-family: ${(props) => props.theme.fontDisplay};
   font-size: 30px;
   font-weight: 700;
   line-height: 1.2;
