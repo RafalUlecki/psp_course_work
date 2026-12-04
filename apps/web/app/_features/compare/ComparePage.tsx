@@ -13,6 +13,7 @@ import { fetchCompare } from "@/src/lib/compareWeb/fetchCompare";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
 import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
 
+import { MarketingNav } from "../marketing/MarketingNav";
 import { ComparePlayerCard } from "./ComparePlayerCard";
 import {
   ApplyButton,
@@ -137,7 +138,9 @@ export const ComparePage = (): ReactElement => {
   );
 
   return (
-    <ComparePageFrame>
+    <>
+      <MarketingNav howItWorksHref="/#how-it-works" />
+      <ComparePageFrame>
       <CompareTitle data-prophover-compare-title="">Compare players</CompareTitle>
       <CompareSubtitle>
         Side-by-side hit rates for the same prop line on PropHover.
@@ -308,6 +311,7 @@ export const ComparePage = (): ReactElement => {
           />
         </CardsRow>
       ) : null}
-    </ComparePageFrame>
+      </ComparePageFrame>
+    </>
   );
 };

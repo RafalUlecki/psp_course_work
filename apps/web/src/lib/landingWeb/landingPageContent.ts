@@ -1,0 +1,59 @@
+export const LANDING_HERO_HEADLINE = "Hover any line. See the hit rate.";
+
+export const LANDING_HERO_SUBLINE =
+  "PropHover shows how often a player clears the points line — right on betsson.lt.";
+
+export const LANDING_SCOPE_LINE = "Today: NBA points props on betsson.lt";
+
+export interface LandingHowItWorksStep {
+  title: string;
+  body: string;
+}
+
+export const LANDING_HOW_IT_WORKS_STEPS: LandingHowItWorksStep[] = [
+  {
+    title: "Open player points on betsson.lt",
+    body: "Browse an NBA event and find the player points market PropHover supports today.",
+  },
+  {
+    title: "Hover any prop line",
+    body: "Move your pointer over a points line. PropHover reads the player and sportsbook line.",
+  },
+  {
+    title: "Read the hit rate",
+    body: "See the percentage, hit count, and recent games for your line before you place a bet.",
+  },
+];
+
+export type LandingDemoGameOutcome = "hit" | "miss";
+
+export interface LandingDemoHitRateCardModel {
+  playerName: string;
+  propLabel: string;
+  hitRatePercent: number;
+  hits: number;
+  n: number;
+  lastN: number;
+  gameOutcomes: LandingDemoGameOutcome[];
+}
+
+export const LANDING_DEMO_HIT_RATE_CARD: LandingDemoHitRateCardModel = {
+  playerName: "Nikola Jokic",
+  propLabel: "PTS · over 24.5",
+  hitRatePercent: 70,
+  hits: 7,
+  n: 10,
+  lastN: 10,
+  gameOutcomes: [
+    "hit",
+    "hit",
+    "hit",
+    "miss",
+    "hit",
+    "hit",
+    "miss",
+    "hit",
+    "hit",
+    "miss",
+  ],
+};
