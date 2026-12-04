@@ -5,6 +5,7 @@ import type {
 
 export const LOGIN_API_PATH = "/api/auth/login";
 export const ACCURACY_API_PATH = "/api/accuracy";
+export const COMPARE_API_PATH = "/api/compare";
 
 /**
  * Paths that skip the Bearer-token check.
@@ -12,6 +13,7 @@ export const ACCURACY_API_PATH = "/api/accuracy";
 export const PUBLIC_API_ROUTES: readonly string[] = [
   LOGIN_API_PATH,
   ACCURACY_API_PATH,
+  COMPARE_API_PATH,
 ];
 
 export const isPublicApiRoute = (props: IsPublicApiRouteProps): boolean => {
