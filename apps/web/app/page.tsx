@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
-const HomePage = (): ReactElement => {
-  return <main />;
-};
+import { LandingPage } from "./_features/landing/LandingPage";
+
+const HomePage = (): ReactElement => <LandingPage />;
 
 export default HomePage;
