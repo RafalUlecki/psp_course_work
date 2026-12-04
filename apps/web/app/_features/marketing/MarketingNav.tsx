@@ -33,7 +33,7 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
       <MarketingNavInner aria-label="Primary">
         <MarketingNavLockup href="/" data-prophover-marketing-lockup="">
           <AuthChromeLockupIcon />
-          PropHover
+          Hoverate
         </MarketingNavLockup>
         <MarketingNavLinks>
           <MarketingNavItem>

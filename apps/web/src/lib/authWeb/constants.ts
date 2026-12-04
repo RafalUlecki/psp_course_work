@@ -25,4 +25,4 @@ export const SIGN_IN_UNEXPECTED_UI_ERROR =
   "Sign-in failed. Try again in a moment.";
 
 export const EXTENSION_UNREACHABLE_NOTE =
-  "We could not reach the PropHover extension. You can close this tab and return to betsson.lt; if sign-in still fails in the extension, try again from the extension’s Sign in button.";
+  "We could not reach the Hoverate extension. You can close this tab and return to betsson.lt; if sign-in still fails in the extension, try again from the extension’s Sign in button.";

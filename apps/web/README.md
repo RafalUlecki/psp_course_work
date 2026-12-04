@@ -1,6 +1,6 @@
-# PropHover web app
+# Hoverate web app
 
-Next.js App Router + TypeScript app for the PropHover course project. The product surface is the JSON API (`/api/hit-rate`, `/api/watchlist`) used by the Chrome extension. Cold-start, sample data, and the numbered demo (hover, 400s, clients A/B, tests) are in the [root README](../../README.md).
+Next.js App Router + TypeScript app for the Hoverate course project. The product surface is the JSON API (`/api/hit-rate`, `/api/watchlist`) used by the Chrome extension. Cold-start, sample data, and the numbered demo (hover, 400s, clients A/B, tests) are in the [root README](../../README.md).
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The document title is **PropHover**; the home page is empty on purpose. To run the API **and** rebuild the extension together, use `npm start` from the repo root instead.
+Open [http://localhost:3000](http://localhost:3000). The document title is **Hoverate**; the home page is empty on purpose. To run the API **and** rebuild the extension together, use `npm start` from the repo root instead.
 
 ```bash
 npm test

@@ -227,7 +227,7 @@ export const WatchlistPage = (): ReactElement => {
         Watchlist
       </WatchlistTitle>
       <WatchlistSubtitle>
-        Your starred players on PropHover — personal to your account.
+        Your starred players on Hoverate — personal to your account.
       </WatchlistSubtitle>
 
       <PreferencesCard data-prophover-user-default-last-n="">
@@ -292,7 +292,7 @@ export const WatchlistPage = (): ReactElement => {
         <EmptyState data-prophover-watchlist-empty="">
           <EmptyTitle>No starred players yet</EmptyTitle>
           <EmptyCopy>
-            Star players on betsson.lt with the PropHover extension. They will
+            Star players on betsson.lt with the Hoverate extension. They will
             show up here for quick compare and remove — hit rates stay on the
             hover card only.
           </EmptyCopy>

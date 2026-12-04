@@ -33,3 +33,7 @@ test("should align demo hit strip length with n when landing demo card model is 
 test("should keep hero copy on betsson.lt when landingPageContent is defined", () => {
   assert.match(LANDING_HERO_SUBLINE, /betsson\.lt/);
 });
+
+test("should use Hoverate in hero subline when landingPageContent is defined", () => {
+  assert.match(LANDING_HERO_SUBLINE, /Hoverate/);
+});

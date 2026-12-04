@@ -1,4 +1,4 @@
-# PropHover extension
+# Hoverate extension
 
 Chrome Manifest V3 content script for `https://www.betsson.lt/*`. Full prerequisites, env example, migrate/seed, `npm start`, sample data, and the numbered demo are in the [root README](../../README.md).
 
@@ -47,7 +47,7 @@ Configure `VITE_WEB_APP_BASE` and `VITE_HIT_RATE_API_BASE` in `.env` (defaults t
 
 4. Chrome → `chrome://extensions` → Load unpacked → `apps/extension/dist`.
 
-5. Open PropHover **Extension options** to sign in, or use **Sign in** on the hover card when signed out.
+5. Open Hoverate **Extension options** to sign in, or use **Sign in** on the hover card when signed out.
 
 6. Open a Betsson NBA event, market **Žaidėjo pelnyti taškai**, hover a seeded player.
 

@@ -114,7 +114,7 @@ export const SignInPage = (): ReactElement => {
       <PropHoverMascot />
       <AuthTitle>Sign in</AuthTitle>
       <AuthHelperText>
-        Use your PropHover account to sign in on betsson.lt.
+        Use your Hoverate account to sign in on betsson.lt.
       </AuthHelperText>
       <AuthForm
         data-prophover-sign-in-form=""

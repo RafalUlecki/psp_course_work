@@ -1,4 +1,4 @@
-# PropHover
+# Hoverate
 
 **Brand assets (mascot, Hoverate lockups, extension icons):** [assets/brand/README.md](assets/brand/README.md)
 **PSP III architektūros dokumentas:** [docs/architekturos-dokumentas.md](docs/architekturos-dokumentas.md) — sistema, SaaS, diagrama, pokyčiai nuo I etapo. **Full demo rehearsal (English):** [docs/smoke-checklist.md](docs/smoke-checklist.md). **Kartoti našumo testą:** `docker compose up --build`, tada `cd apps/web && npm run perf` (rezultatai: [docs/performance/hit-rate-response-time.md](docs/performance/hit-rate-response-time.md)). **Paleisti visą backendą viena komanda:** `cp .env.example .env && docker compose up --build` (žr. skyrių [Visa sistema konteineriuose](#visa-sistema-konteineriuose-viena-komanda)).
@@ -77,7 +77,7 @@ npm run build --prefix apps/extension
 ```
 
 Chrome → `chrome://extensions` → **Load unpacked** → `apps/extension/dist`.  
-Pasirink **Client A** arba **B**: PropHover → Details → Extension options.  
+Pasirink **Client A** arba **B**: Hoverate → Details → Extension options.  
 `apps/extension/.env` — `VITE_HIT_RATE_API_BASE="http://localhost:3000"` ir `VITE_EXTENSION_API_KEY` (tas pats kaip serverio `EXTENSION_API_KEY`).
 
 ---
@@ -142,7 +142,7 @@ npm run build
 ```
 
 Chrome → `chrome://extensions` → **Load unpacked** → `apps/extension/dist`.  
-Pasirink **Client A** arba **B**: PropHover → Details → Extension options.
+Pasirink **Client A** arba **B**: Hoverate → Details → Extension options.
 
 Po kiekvieno `seed:demo` ar plėtinio build — **perkrauk plėtinį** Chrome.
 

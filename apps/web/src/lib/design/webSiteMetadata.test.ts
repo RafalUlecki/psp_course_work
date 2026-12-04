@@ -3,10 +3,10 @@ import test from "node:test";
 
 import { webSiteMetadata } from "./webSiteMetadata";
 
-test('should use PropHover as the default title when webSiteMetadata is defined', () => {
+test('should use Hoverate as the default title when webSiteMetadata is defined', () => {
   const serialized = JSON.stringify(webSiteMetadata.title);
 
-  assert.match(serialized, /PropHover/);
+  assert.match(serialized, /Hoverate/);
 });
 
 test("should reference svg and ico tab icons when webSiteMetadata is defined", () => {

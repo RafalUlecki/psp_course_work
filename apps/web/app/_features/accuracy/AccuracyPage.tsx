@@ -114,7 +114,7 @@ export const AccuracyPage = (): ReactElement => {
   return (
     <AccuracyPageFrame>
       <AccuracyTitle data-prophover-accuracy-title="">
-        PropHover accuracy
+        Hoverate accuracy
       </AccuracyTitle>
       <AccuracySubtitle>
         How well shown hit rates match real game outcomes (settled predictions

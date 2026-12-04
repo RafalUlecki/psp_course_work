@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 export const webSiteMetadata: Metadata = {
   title: {
-    default: "PropHover",
-    template: "%s | PropHover",
+    default: "Hoverate",
+    template: "%s | Hoverate",
   },
   description:
     "NBA player prop hit rates from historical game logs — web dashboard and browser extension.",
-  applicationName: "PropHover",
+  applicationName: "Hoverate",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

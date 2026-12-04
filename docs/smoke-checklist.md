@@ -1,4 +1,4 @@
-# PropHover — end-to-end demo smoke checklist
+# Hoverate — end-to-end demo smoke checklist
 
 Rehearse the full course defense demo from a clean machine. Each step is a checkbox with exact commands and what you should see.
 
@@ -42,7 +42,7 @@ Edit `.env`:
 |----------|-------------|
 | `DATABASE_URL` | Keep Compose default (`host.docker.internal`) unless you switch to hostname `postgres` |
 | `EXTENSION_API_KEY` | Shared secret (e.g. `dev-extension-api-key-change-me`) |
-| `EXTENSION_ALLOWED_ORIGINS` | After loading the extension (step 2), set to `chrome-extension://<your-32-char-id>` from `chrome://extensions` → PropHover → **ID** (Details). No `key` in `manifest.src.json`, so the ID is **per machine**. |
+| `EXTENSION_ALLOWED_ORIGINS` | After loading the extension (step 2), set to `chrome-extension://<your-32-char-id>` from `chrome://extensions` → Hoverate → **ID** (Details). No `key` in `manifest.src.json`, so the ID is **per machine**. |
 
 **Expected:** `.env` exists; keys match what you will put in `apps/extension/.env`.
 
@@ -84,7 +84,7 @@ npm install --prefix apps/extension
 cd apps/web && npm run db:migrate && npm run seed:demo && npm run dev
 ```
 
-**Expected:** API at [http://localhost:3000](http://localhost:3000); title **PropHover**.
+**Expected:** API at [http://localhost:3000](http://localhost:3000); title **Hoverate**.
 
 ### 1.6 After setting extension ID in `.env` **MUST-PASS**
 
@@ -116,11 +116,11 @@ Chrome → `chrome://extensions` → **Developer mode** → **Load unpacked** �
 
 Copy the extension **ID** into root `.env` `EXTENSION_ALLOWED_ORIGINS` if not done yet, restart web (§1.6).
 
-**Expected:** PropHover enabled; host permission `http://localhost:3000/*`.
+**Expected:** Hoverate enabled; host permission `http://localhost:3000/*`.
 
 ### 2.3 Reload after env or build changes **MUST-PASS**
 
-Chrome → PropHover → **Reload** (after any `npm run build --prefix apps/extension`, `seed:demo`, or `VITE_*` change).
+Chrome → Hoverate → **Reload** (after any `npm run build --prefix apps/extension`, `seed:demo`, or `VITE_*` change).
 
 **Expected:** Service worker restarts without errors.
 
@@ -130,7 +130,7 @@ Chrome → PropHover → **Reload** (after any `npm run build --prefix apps/exte
 
 ### 3.1 Open options or card sign-in **MUST-PASS**
 
-- **Option A:** PropHover → **Details** → **Extension options** → sign in flow, or  
+- **Option A:** Hoverate → **Details** → **Extension options** → sign in flow, or  
 - **Option B:** On betsson (step 4), hover a prop while signed out → **Sign in**.
 
 **Expected:** New tab opens  

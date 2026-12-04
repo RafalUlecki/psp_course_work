@@ -1,6 +1,6 @@
 # Hoverate brand assets
 
-Brand artwork for PropHover uses the product brand name **Hoverate** in logos only; user-facing app copy remains **PropHover** until rename is approved.
+Brand artwork uses the product brand name **Hoverate** in logos and user-facing app copy.
 
 ## Primary mark
 
