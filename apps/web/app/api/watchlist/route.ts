@@ -1,7 +1,5 @@
-import {
-  guardExtensionApiAccess,
-  isGuardExtensionApiAccessOk,
-} from "@/src/lib/auth/requireExtensionClient";
+import { isGuardExtensionApiAccessOk } from "@/src/lib/auth/requireExtensionClient";
+import { guardWatchlistApiAccess } from "@/src/lib/watchlist/guardWatchlistApiAccess";
 import { PROPHOVER_EXTENSION_KEY_HEADER } from "@/src/lib/auth/types/requireExtensionClient";
 import { withRateLimit } from "@/src/lib/rateLimit";
 import { handleWatchlistRequest } from "@/src/lib/watchlist/handleWatchlistRequest";
@@ -18,7 +16,7 @@ const jsonResult = async (request: Request): Promise<Response> =>
     responseHeaders: watchlistCorsHeaders,
     handler: async () => {
   const url = new URL(request.url);
-  const auth = await guardExtensionApiAccess({
+  const auth = await guardWatchlistApiAccess({
     authorizationHeader: request.headers.get("authorization"),
     prophoverKeyHeader: request.headers.get(PROPHOVER_EXTENSION_KEY_HEADER),
     originHeader: request.headers.get("origin"),

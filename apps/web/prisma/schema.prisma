@@ -47,18 +47,27 @@ model ClientSettings {
 }
 
 model User {
-  id             String          @id @default(uuid())
-  email          String          @unique
-  passwordHash   String          @map("password_hash")
-  clientId       String          @map("client_id")
+  id             String           @id @default(uuid())
+  email          String           @unique
+  passwordHash   String           @map("password_hash")
+  clientId       String           @map("client_id")
   role           UserRole
-  client         Client          @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  client         Client           @relation(fields: [clientId], references: [id], onDelete: Cascade)
   authTokens     AuthToken[]
   watchlistItems WatchlistItem[]
   predictionLogs PredictionLog[]
+  preferences    UserPreferences?
 
   @@index([clientId])
   @@map("users")
+}
+
+model UserPreferences {
+  userId       String @id @map("user_id")
+  defaultLastN Int    @map("default_last_n")
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
 }
 
 model AuthToken {

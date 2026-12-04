@@ -51,9 +51,11 @@ describe("API route auth guard", () => {
           return false;
         }
         const source = readFileSync(file, "utf8");
-        return (
-          !source.includes("requireAuth") && !source.includes("guardExtensionApiAccess")
-        );
+        const guarded =
+          source.includes("requireAuth") ||
+          source.includes("guardExtensionApiAccess") ||
+          source.includes("guardWatchlistApiAccess");
+        return !guarded;
       })
       .map(toApiPath);
 
@@ -61,6 +63,9 @@ describe("API route auth guard", () => {
   });
 
   it("should require guardExtensionApiAccess on every extension API route", () => {
+    const watchlistUsesWebGuard = (source: string): boolean =>
+      source.includes("guardWatchlistApiAccess");
+
     const missing = EXTENSION_API_ROUTES.filter((pathname) => {
       const relative = pathname.replace(/^\/api\//, "");
       const file = path.join(apiRoot, relative, "route.ts");
@@ -68,6 +73,9 @@ describe("API route auth guard", () => {
         return false;
       }
       const source = readFileSync(file, "utf8");
+      if (watchlistUsesWebGuard(source)) {
+        return false;
+      }
       return !source.includes("guardExtensionApiAccess");
     });
 
