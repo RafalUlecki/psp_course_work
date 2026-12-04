@@ -9,6 +9,7 @@ out/
 build/
 
 # misc
+.cache/
 .DS_Store
 *.pem
 npm-debug.log*

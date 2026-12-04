@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "id": "401810179",
+      "date": "2025-12-04T00:00Z",
+      "competitions": [
+        {
+          "status": {
+            "type": {
+              "name": "STATUS_FINAL",
+              "completed": true
+            }
+          },
+          "competitors": [
+            {
+              "homeAway": "home",
+              "team": { "abbreviation": "CLE" }
+            },
+            {
+              "homeAway": "away",
+              "team": { "abbreviation": "POR" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "401810999",
+      "date": "2025-12-04T02:00Z",
+      "competitions": [
+        {
+          "status": {
+            "type": {
+              "name": "STATUS_IN_PROGRESS",
+              "completed": false
+            }
+          },
+          "competitors": []
+        }
+      ]
+    }
+  ]
+}
