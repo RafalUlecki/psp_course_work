@@ -1,3 +1,4 @@
+import { badRequestJson, jsonHttpError, jsonHttpOk } from "../http/jsonHttpResult";
 import { AUTH_TOKEN_KIND_REFRESH } from "./constants";
 import { createAuthTokenPair } from "./createAuthTokenPair";
 import { INVALID_REFRESH_TOKEN_ERROR } from "./errors";
@@ -10,10 +11,8 @@ import type {
   RefreshHttpResult,
 } from "./types/handleRefreshRequest";
 
-const invalidRefreshResult = (): RefreshHttpResult => ({
-  status: 401,
-  body: { error: INVALID_REFRESH_TOKEN_ERROR },
-});
+const invalidRefreshResult = (): RefreshHttpResult =>
+  jsonHttpError(401, INVALID_REFRESH_TOKEN_ERROR);
 
 export const handleRefreshRequest = async (
   props: HandleRefreshRequestProps,
@@ -23,7 +22,7 @@ export const handleRefreshRequest = async (
   const parsed = parseRefreshBody({ bodyText });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const tokenHash = hashToken(parsed.refreshToken);
@@ -58,12 +57,9 @@ export const handleRefreshRequest = async (
     store,
   );
 
-  return {
-    status: 200,
-    body: {
-      token: pair.accessToken,
-      refreshToken: pair.refreshToken,
-      accessExpiresAt: pair.accessExpiresAt.toISOString(),
-    },
-  };
+  return jsonHttpOk(200, {
+    token: pair.accessToken,
+    refreshToken: pair.refreshToken,
+    accessExpiresAt: pair.accessExpiresAt.toISOString(),
+  });
 };

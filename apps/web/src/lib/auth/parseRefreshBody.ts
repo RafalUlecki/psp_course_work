@@ -1,6 +1,8 @@
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import {
   INVALID_JSON_BODY_ERROR,
-  INVALID_REFRESH_BODY_ERROR,
   MISSING_REFRESH_TOKEN_ERROR,
 } from "./errors";
 import type {
@@ -13,21 +15,15 @@ export const parseRefreshBody = (
 ): ParseRefreshBodyResult => {
   const { bodyText } = props;
 
-  let parsed: { refreshToken?: string };
+  const parsed = parseJsonObject<{ refreshToken?: string }>(bodyText);
 
-  try {
-    const value: { refreshToken?: string } = JSON.parse(bodyText);
-    if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      return { ok: false, error: INVALID_REFRESH_BODY_ERROR };
-    }
-    parsed = value;
-  } catch {
-    return { ok: false, error: INVALID_JSON_BODY_ERROR };
+  if (parsed === null) {
+    return okFailure(INVALID_JSON_BODY_ERROR);
   }
 
   if (typeof parsed.refreshToken !== "string" || parsed.refreshToken.length === 0) {
-    return { ok: false, error: MISSING_REFRESH_TOKEN_ERROR };
+    return okFailure(MISSING_REFRESH_TOKEN_ERROR);
   }
 
-  return { ok: true, refreshToken: parsed.refreshToken };
+  return okSuccess({ refreshToken: parsed.refreshToken });
 };

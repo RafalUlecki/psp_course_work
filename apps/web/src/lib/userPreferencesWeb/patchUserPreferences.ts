@@ -1,4 +1,5 @@
 import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
+import { fetchDataErr, fetchDataOk } from "psp_course_work/shared/result/fetchDataResult";
 
 import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
 import type { DefaultLastN } from "psp_course_work/shared/clientSettings/defaultLastN";
@@ -26,9 +27,9 @@ export const patchUserPreferences = async (
   });
 
   if (!response.ok) {
-    return { ok: false, status: response.status };
+    return fetchDataErr(response.status);
   }
 
   const data = (await response.json()) as UserPreferencesDto;
-  return { ok: true, data };
+  return fetchDataOk(data);
 };

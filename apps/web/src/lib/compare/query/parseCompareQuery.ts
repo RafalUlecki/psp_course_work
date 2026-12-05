@@ -1,46 +1,28 @@
-import { z } from "zod";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 
 import {
   CompareQueryParam,
   type NormalizedCompareQuery,
 } from "./compareQueryParam";
 import { compareQuerySchema } from "./compareQuerySchema";
+import { normalizeSearchParam } from "../../hitRate/query/normalizeSearchParam";
 import type {
   ParseCompareQueryProps,
   ParseCompareQueryResult,
 } from "./types/parseCompareQuery";
+import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
 
-const normalizeQueryParam = (
-  searchParams: URLSearchParams,
-  key: CompareQueryParam,
-): string | undefined => {
-  const value = searchParams.get(key);
-
-  if (value === null) {
-    return undefined;
-  }
-
-  const trimmed = value.trim();
-
-  if (trimmed === "") {
-    return undefined;
-  }
-
-  return trimmed;
-};
+const INVALID_COMPARE_QUERY_FALLBACK = "Invalid request.";
 
 const normalizedCompareQueryFromSearchParams = (
   searchParams: URLSearchParams,
 ): NormalizedCompareQuery => ({
-  playerIdA: normalizeQueryParam(searchParams, CompareQueryParam.playerIdA),
-  playerIdB: normalizeQueryParam(searchParams, CompareQueryParam.playerIdB),
-  stat: normalizeQueryParam(searchParams, CompareQueryParam.stat),
-  line: normalizeQueryParam(searchParams, CompareQueryParam.line),
-  lastN: normalizeQueryParam(searchParams, CompareQueryParam.lastN),
+  playerIdA: normalizeSearchParam(searchParams, CompareQueryParam.playerIdA),
+  playerIdB: normalizeSearchParam(searchParams, CompareQueryParam.playerIdB),
+  stat: normalizeSearchParam(searchParams, CompareQueryParam.stat),
+  line: normalizeSearchParam(searchParams, CompareQueryParam.line),
+  lastN: normalizeSearchParam(searchParams, CompareQueryParam.lastN),
 });
-
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? "Invalid request.";
 
 export const parseCompareQuery = (
   props: ParseCompareQueryProps,
@@ -50,8 +32,10 @@ export const parseCompareQuery = (
   const parsed = compareQuerySchema.safeParse(query);
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_COMPARE_QUERY_FALLBACK),
+    );
   }
 
-  return { ok: true, request: parsed.data };
+  return okSuccess({ request: parsed.data });
 };

@@ -23,6 +23,7 @@ import { getSignInRedirectTarget } from "@/src/lib/authWeb/getSignInRedirectTarg
 import { resolvePostLoginPath } from "@/src/lib/authWeb/resolvePostLoginPath";
 import { postWebLogin } from "@/src/lib/authWeb/postWebLogin";
 import { signInFormSchema } from "@/src/lib/authWeb/signInFormSchema";
+import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
 
 import { AuthPageFrame } from "./components/AuthPageFrame";
 import { PropHoverMascot } from "./components/PropHoverMascot";
@@ -41,9 +42,6 @@ import {
   SubmitButtonWrap,
   TextInput,
 } from "./styles/authLayoutStyles";
-
-const firstSchemaError = (issues: { message: string }[]): string =>
-  issues[0]?.message ?? "Invalid value.";
 
 const buildAuthPathWithQuery = (props: {
   pathname: string;
@@ -168,7 +166,7 @@ export const SignInPage = (): ReactElement => {
               const parsed = signInFormSchema.shape.email.safeParse(value);
               return parsed.success
                 ? undefined
-                : firstSchemaError(parsed.error.issues);
+                : formFieldErrorMessage(parsed.error.issues);
             },
           }}
         >
@@ -211,7 +209,7 @@ export const SignInPage = (): ReactElement => {
               const parsed = signInFormSchema.shape.password.safeParse(value);
               return parsed.success
                 ? undefined
-                : firstSchemaError(parsed.error.issues);
+                : formFieldErrorMessage(parsed.error.issues);
             },
           }}
         >

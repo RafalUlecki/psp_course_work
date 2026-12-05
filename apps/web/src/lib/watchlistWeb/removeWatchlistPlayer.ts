@@ -1,3 +1,6 @@
+import { fetchDataErr } from "psp_course_work/shared/result/fetchDataResult";
+import { okSuccessEmpty } from "psp_course_work/shared/result/okResult";
+
 import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
 import { WATCHLIST_API_PATH } from "psp_course_work/shared/api/paths";
 
@@ -19,8 +22,8 @@ export const removeWatchlistPlayer = async (
   });
 
   if (!response.ok) {
-    return { ok: false, status: response.status };
+    return fetchDataErr(response.status);
   }
 
-  return { ok: true };
+  return okSuccessEmpty();
 };

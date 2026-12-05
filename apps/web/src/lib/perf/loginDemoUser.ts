@@ -6,7 +6,7 @@ import {
   PERF_LOGIN_PATH,
 } from "./constants";
 import { LOGIN_BODY_INVALID_ERROR, LOGIN_FAILED_ERROR } from "./errors";
-import { parseJsonObject } from "./parseJsonObject";
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
 import type { LoginDemoUserProps, LoginDemoUserResult } from "./types/loginDemoUser";
 
 interface LoginJson {

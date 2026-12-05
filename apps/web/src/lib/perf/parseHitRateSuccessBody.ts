@@ -1,4 +1,4 @@
-import { parseJsonObject } from "./parseJsonObject";
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
 
 interface HitRateJson {
   n?: number;

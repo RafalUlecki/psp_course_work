@@ -1,3 +1,5 @@
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
+
 import { extensionClientHeaderRecord } from "./buildExtensionApiHeaders";
 import { AUTH_REFRESH_API_PATH } from "psp_course_work/shared/api/paths";
 import type {
@@ -10,18 +12,6 @@ interface RefreshJsonBody {
   refreshToken?: string;
   accessExpiresAt?: string;
 }
-
-const parseRefreshJson = (text: string): RefreshJsonBody | null => {
-  try {
-    const value: RefreshJsonBody = JSON.parse(text);
-    if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-};
 
 export const refreshAuthSession = async (
   props: RefreshAuthSessionProps,
@@ -48,7 +38,7 @@ export const refreshAuthSession = async (
     return { ok: false };
   }
 
-  const parsed = parseRefreshJson(await response.text());
+  const parsed = parseJsonObject<RefreshJsonBody>(await response.text());
 
   if (
     parsed === null ||

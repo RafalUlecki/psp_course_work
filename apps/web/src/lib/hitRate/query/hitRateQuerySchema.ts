@@ -1,15 +1,12 @@
 import { GAME_VENUES } from "psp_course_work/shared/gameLogs/venue";
 import { z } from "zod";
 
-import {
-  INVALID_PLAYER_ID_ERROR,
-  INVALID_VENUE_ERROR,
-  MISSING_PLAYER_ID_ERROR,
-} from "./errors";
+import { INVALID_VENUE_ERROR, MISSING_PLAYER_ID_ERROR } from "./errors";
 import type { HitRateRequest } from "../types/api";
 import {
   lastNSearchParamSchema,
   lineSearchParamSchema,
+  playerIdSearchParamSchema,
 } from "./sharedSearchParamSchemas";
 import { statSearchParamSchema } from "./statSearchParamSchema";
 
@@ -17,15 +14,8 @@ const venueSearchParamSchema = z
   .enum(GAME_VENUES, { error: INVALID_VENUE_ERROR })
   .optional();
 
-const playerIdSearchParamSchema = z
-  .string({ error: MISSING_PLAYER_ID_ERROR })
-  .refine((value) => Number.isInteger(Number(value)), {
-    message: INVALID_PLAYER_ID_ERROR,
-  })
-  .transform((value) => Number(value));
-
 const hitRateQueryObjectSchema = z.object({
-  playerId: playerIdSearchParamSchema,
+  playerId: playerIdSearchParamSchema(MISSING_PLAYER_ID_ERROR),
   stat: statSearchParamSchema,
   line: lineSearchParamSchema,
   lastN: lastNSearchParamSchema,

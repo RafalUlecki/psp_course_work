@@ -1,3 +1,4 @@
+import { badRequestJson, jsonHttpOk } from "../http/jsonHttpResult";
 import { getGameLogsByPlayerId } from "../gameLogs/getGameLogsByPlayerId";
 import type { PlayerGame } from "../gameLogs/types/playerGame";
 import { computeHitRate } from "./computeHitRate";
@@ -51,7 +52,7 @@ export const getHitRate = async (
   const parsed = parseHitRateQuery({ searchParams });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const { request } = parsed;
@@ -67,18 +68,15 @@ export const getHitRate = async (
   ]);
   const computed = computeHitRate(games, request.line, request.stat);
 
-  return {
-    status: 200,
-    body: {
-      playerId: request.playerId,
-      stat: request.stat,
-      line: request.line,
-      filters: echoFilters(request),
-      hitRate: computed === null ? null : computed.hitRate,
-      hits: computed === null ? 0 : computed.hits,
-      n: computed === null ? 0 : computed.n,
-      games: toHitRateGames({ games, stat: request.stat }),
-      lastUpdatedAt,
-    },
-  };
+  return jsonHttpOk(200, {
+    playerId: request.playerId,
+    stat: request.stat,
+    line: request.line,
+    filters: echoFilters(request),
+    hitRate: computed === null ? null : computed.hitRate,
+    hits: computed === null ? 0 : computed.hits,
+    n: computed === null ? 0 : computed.n,
+    games: toHitRateGames({ games, stat: request.stat }),
+    lastUpdatedAt,
+  });
 };

@@ -4,6 +4,7 @@ import {
 } from "../auth/requireAdminSession";
 import { prismaWatchlistStore } from "../watchlist/prismaWatchlistStore";
 import type { WatchlistStore } from "../watchlist/types/watchlistStore";
+import { badRequestJson } from "../http/jsonHttpResult";
 import { parseTrendingLimit } from "./parseTrendingLimit";
 import { rankTrendingPlayers } from "./rankTrendingPlayers";
 import type {
@@ -24,7 +25,7 @@ export const handleTrendingWatchlistsRequest = async (
 
   const parsedLimit = parseTrendingLimit({ searchParams });
   if (!parsedLimit.ok) {
-    return { status: 400, body: { error: parsedLimit.error } };
+    return badRequestJson(parsedLimit.error);
   }
 
   const rows = await watchlistStore.countPlayersByClientId(admin.clientId);

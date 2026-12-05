@@ -1,5 +1,7 @@
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 import { z } from "zod";
 
+import { firstZodErrorMessage } from "../zod/firstZodIssueMessage";
 import { DEFAULT_TRENDING_LIMIT, MAX_TRENDING_LIMIT } from "./constants";
 import { INVALID_TRENDING_LIMIT_ERROR } from "./errors";
 import type {
@@ -13,9 +15,6 @@ const trendingLimitSchema = z.coerce
   .min(1, INVALID_TRENDING_LIMIT_ERROR)
   .max(MAX_TRENDING_LIMIT, INVALID_TRENDING_LIMIT_ERROR);
 
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? INVALID_TRENDING_LIMIT_ERROR;
-
 export const parseTrendingLimit = (
   props: ParseTrendingLimitProps,
 ): ParseTrendingLimitResult => {
@@ -23,14 +22,16 @@ export const parseTrendingLimit = (
   const raw = searchParams.get("limit");
 
   if (raw === null || raw.trim() === "") {
-    return { ok: true, limit: DEFAULT_TRENDING_LIMIT };
+    return okSuccess({ limit: DEFAULT_TRENDING_LIMIT });
   }
 
   const parsed = trendingLimitSchema.safeParse(raw.trim());
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_TRENDING_LIMIT_ERROR),
+    );
   }
 
-  return { ok: true, limit: parsed.data };
+  return okSuccess({ limit: parsed.data });
 };

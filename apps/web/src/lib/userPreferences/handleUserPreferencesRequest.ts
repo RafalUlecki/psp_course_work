@@ -1,4 +1,5 @@
 import { unauthorizedResult } from "../auth/unauthorizedResult";
+import { badRequestJson } from "../http/jsonHttpResult";
 import { parseClientSettingsBody } from "../clientSettings/parseClientSettingsBody";
 import { DEFAULT_USER_LAST_N } from "./constants";
 import { METHOD_NOT_ALLOWED_ERROR } from "./errors";
@@ -51,7 +52,7 @@ const patchForSession = async (
   const parsed = parseClientSettingsBody({ bodyText });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const row = await store.upsertByUserId(auth.userId, parsed.defaultLastN);

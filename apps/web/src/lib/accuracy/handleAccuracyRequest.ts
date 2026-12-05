@@ -1,3 +1,4 @@
+import { badRequestJson, jsonHttpOk } from "../http/jsonHttpResult";
 import { computeAccuracyMetrics } from "./computeAccuracy";
 import { prismaAccuracyReader } from "./prismaAccuracyReader";
 import { parseAccuracyQuery } from "./query/parseAccuracyQuery";
@@ -24,7 +25,7 @@ export const handleAccuracyRequest = async (
   const parsed = parseAccuracyQuery({ searchParams });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const activeReader = reader ?? defaultReader;
@@ -33,5 +34,5 @@ export const handleAccuracyRequest = async (
     toDate: parsed.range.toDate,
   });
 
-  return { status: 200, body: computeAccuracyMetrics(rows) };
+  return jsonHttpOk(200, computeAccuracyMetrics(rows));
 };

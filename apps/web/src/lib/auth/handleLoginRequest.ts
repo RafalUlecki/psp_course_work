@@ -1,3 +1,4 @@
+import { badRequestJson, jsonHttpError, jsonHttpOk } from "../http/jsonHttpResult";
 import { createAuthTokenPair } from "./createAuthTokenPair";
 import { INVALID_CREDENTIALS_ERROR } from "./errors";
 import { parseLoginBody } from "./parseLoginBody";
@@ -11,10 +12,8 @@ import type {
 } from "./types/handleLoginRequest";
 import type { UserStore } from "./types/userStore";
 
-const invalidCredentialsResult = (): LoginHttpResult => ({
-  status: 401,
-  body: { error: INVALID_CREDENTIALS_ERROR },
-});
+const invalidCredentialsResult = (): LoginHttpResult =>
+  jsonHttpError(401, INVALID_CREDENTIALS_ERROR);
 
 let dummyPasswordHashPromise: Promise<string> | null = null;
 
@@ -36,7 +35,7 @@ export const handleLoginRequest = async (
   const parsed = parseLoginBody({ bodyText });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const user = await userStore.findByEmail(parsed.email);
@@ -60,12 +59,9 @@ export const handleLoginRequest = async (
     tokenStore,
   );
 
-  return {
-    status: 200,
-    body: {
-      token: pair.accessToken,
-      refreshToken: pair.refreshToken,
-      accessExpiresAt: pair.accessExpiresAt.toISOString(),
-    },
-  };
+  return jsonHttpOk(200, {
+    token: pair.accessToken,
+    refreshToken: pair.refreshToken,
+    accessExpiresAt: pair.accessExpiresAt.toISOString(),
+  });
 };

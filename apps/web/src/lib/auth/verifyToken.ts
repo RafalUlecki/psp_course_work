@@ -1,3 +1,5 @@
+import { okFailureBare, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import { AUTH_TOKEN_KIND_REFRESH } from "./constants";
 import { parseAuthorizationHeader } from "./parseAuthorizationHeader";
 import { hashToken } from "./tokenSecret";
@@ -15,32 +17,31 @@ export const verifyToken = async (
   const parsed = parseAuthorizationHeader({ authorizationHeader });
 
   if (!parsed.ok) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   const tokenHash = hashToken(parsed.rawToken);
   const record = await store.findByTokenHash(tokenHash);
 
   if (record === null) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   if (record.kind === AUTH_TOKEN_KIND_REFRESH) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   if (record.revokedAt !== null) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   if (now.getTime() >= record.expiresAt.getTime()) {
-    return { ok: false };
+    return okFailureBare();
   }
 
-  return {
-    ok: true,
+  return okSuccess({
     userId: record.userId,
     clientId: record.clientId,
     tokenHash: record.tokenHash,
-  };
+  });
 };

@@ -1,7 +1,7 @@
+import { jsonHttpError } from "../http/jsonHttpResult";
+
 import { UNAUTHORIZED_ERROR } from "./errors";
 import type { UnauthorizedHttpResult } from "./types/unauthorizedResult";
 
-export const unauthorizedResult = (): UnauthorizedHttpResult => ({
-  status: 401,
-  body: { error: UNAUTHORIZED_ERROR },
-});
+export const unauthorizedResult = (): UnauthorizedHttpResult =>
+  jsonHttpError(401, UNAUTHORIZED_ERROR);

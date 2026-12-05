@@ -1,5 +1,7 @@
-import { z } from "zod";
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 
+import { firstZodErrorMessage } from "../zod/firstZodIssueMessage";
 import { defaultLastNSchema } from "./defaultLastNSchema";
 import {
   INVALID_DEFAULT_LAST_N_ERROR,
@@ -16,23 +18,6 @@ interface JsonClientSettingsBody {
   clientId?: string | number | boolean | null;
 }
 
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? INVALID_DEFAULT_LAST_N_ERROR;
-
-const parseJsonClientSettingsBody = (
-  text: string,
-): JsonClientSettingsBody | null => {
-  try {
-    const value: JsonClientSettingsBody = JSON.parse(text);
-    if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-};
-
 export const parseClientSettingsBody = (
   props: ParseClientSettingsBodyProps,
 ): ParseClientSettingsBodyResult => {
@@ -40,27 +25,29 @@ export const parseClientSettingsBody = (
   const trimmed = bodyText.trim();
 
   if (trimmed === "") {
-    return { ok: false, error: MISSING_DEFAULT_LAST_N_ERROR };
+    return okFailure(MISSING_DEFAULT_LAST_N_ERROR);
   }
 
-  const parsedJson = parseJsonClientSettingsBody(trimmed);
+  const parsedJson = parseJsonObject<JsonClientSettingsBody>(trimmed);
 
   if (parsedJson === null) {
-    return { ok: false, error: INVALID_JSON_BODY_ERROR };
+    return okFailure(INVALID_JSON_BODY_ERROR);
   }
 
   if (
     parsedJson.defaultLastN === undefined ||
     parsedJson.defaultLastN === null
   ) {
-    return { ok: false, error: MISSING_DEFAULT_LAST_N_ERROR };
+    return okFailure(MISSING_DEFAULT_LAST_N_ERROR);
   }
 
   const parsed = defaultLastNSchema.safeParse(parsedJson.defaultLastN);
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_DEFAULT_LAST_N_ERROR),
+    );
   }
 
-  return { ok: true, defaultLastN: parsed.data };
+  return okSuccess({ defaultLastN: parsed.data });
 };

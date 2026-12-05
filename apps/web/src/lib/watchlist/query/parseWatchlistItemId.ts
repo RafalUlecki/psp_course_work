@@ -1,5 +1,7 @@
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 import { z } from "zod";
 
+import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
 import {
   INVALID_WATCHLIST_ITEM_ID_ERROR,
   MISSING_WATCHLIST_ITEM_ID_ERROR,
@@ -14,9 +16,6 @@ const itemIdNumberSchema = z.coerce
   .int(INVALID_WATCHLIST_ITEM_ID_ERROR)
   .positive(INVALID_WATCHLIST_ITEM_ID_ERROR);
 
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? INVALID_WATCHLIST_ITEM_ID_ERROR;
-
 export const parseWatchlistItemIdQuery = (
   props: ParseWatchlistItemIdQueryProps,
 ): ParseWatchlistItemIdResult => {
@@ -24,14 +23,16 @@ export const parseWatchlistItemIdQuery = (
   const raw = searchParams.get("id");
 
   if (raw === null || raw.trim() === "") {
-    return { ok: false, error: MISSING_WATCHLIST_ITEM_ID_ERROR };
+    return okFailure(MISSING_WATCHLIST_ITEM_ID_ERROR);
   }
 
   const parsed = itemIdNumberSchema.safeParse(raw.trim());
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_WATCHLIST_ITEM_ID_ERROR),
+    );
   }
 
-  return { ok: true, id: parsed.data };
+  return okSuccess({ id: parsed.data });
 };

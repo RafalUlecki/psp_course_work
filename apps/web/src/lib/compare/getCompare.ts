@@ -1,3 +1,4 @@
+import { badRequestJson, jsonHttpOk } from "../http/jsonHttpResult";
 import { HitRateQueryParam } from "../hitRate/query/hitRateQueryParam";
 import { getGameLogsByPlayerId } from "../gameLogs/getGameLogsByPlayerId";
 import { getHitRate } from "../hitRate/getHitRate";
@@ -82,7 +83,7 @@ export const getCompare = async (
   const parsed = parseCompareQuery({ searchParams });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const { request } = parsed;
@@ -105,14 +106,11 @@ export const getCompare = async (
     }),
   ]);
 
-  return {
-    status: 200,
-    body: {
-      stat: request.stat,
-      line: request.line,
-      filters: echoFilters(request),
-      playerA,
-      playerB,
-    },
-  };
+  return jsonHttpOk(200, {
+    stat: request.stat,
+    line: request.line,
+    filters: echoFilters(request),
+    playerA,
+    playerB,
+  });
 };

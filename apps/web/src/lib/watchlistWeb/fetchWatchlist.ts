@@ -1,3 +1,5 @@
+import { fetchDataErr, fetchDataOk } from "psp_course_work/shared/result/fetchDataResult";
+
 import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
 import { WATCHLIST_API_PATH } from "psp_course_work/shared/api/paths";
 import type { WatchlistListBody } from "./types/watchlistApi";
@@ -13,9 +15,9 @@ export const fetchWatchlist = async (): Promise<FetchWatchlistResult> => {
   });
 
   if (!response.ok) {
-    return { ok: false, status: response.status };
+    return fetchDataErr(response.status);
   }
 
   const data = (await response.json()) as WatchlistListBody;
-  return { ok: true, data };
+  return fetchDataOk(data);
 };

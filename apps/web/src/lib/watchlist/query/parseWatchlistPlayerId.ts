@@ -1,5 +1,8 @@
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 import { z } from "zod";
 
+import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
 import {
   INVALID_JSON_BODY_ERROR,
   INVALID_PLAYER_ID_ERROR,
@@ -16,36 +19,23 @@ const playerIdNumberSchema = z.coerce
   .int(INVALID_PLAYER_ID_ERROR)
   .positive(INVALID_PLAYER_ID_ERROR);
 
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? INVALID_PLAYER_ID_ERROR;
-
 const toPlayerIdResult = (
   playerIdRaw: string | number,
 ): ParseWatchlistPlayerIdResult => {
   const parsed = playerIdNumberSchema.safeParse(playerIdRaw);
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_PLAYER_ID_ERROR),
+    );
   }
 
-  return { ok: true, playerId: parsed.data };
+  return okSuccess({ playerId: parsed.data });
 };
 
 interface JsonPlayerIdBody {
   playerId?: string | number | boolean | null;
 }
-
-const parseJsonPlayerIdBody = (text: string): JsonPlayerIdBody | null => {
-  try {
-    const value: JsonPlayerIdBody = JSON.parse(text);
-    if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-};
 
 export const parseWatchlistPlayerIdBody = (
   props: ParseWatchlistPlayerIdBodyProps,
@@ -54,24 +44,24 @@ export const parseWatchlistPlayerIdBody = (
   const trimmed = bodyText.trim();
 
   if (trimmed === "") {
-    return { ok: false, error: MISSING_PLAYER_ID_ERROR };
+    return okFailure(MISSING_PLAYER_ID_ERROR);
   }
 
-  const parsedJson = parseJsonPlayerIdBody(trimmed);
+  const parsedJson = parseJsonObject<JsonPlayerIdBody>(trimmed);
 
   if (parsedJson === null) {
-    return { ok: false, error: INVALID_JSON_BODY_ERROR };
+    return okFailure(INVALID_JSON_BODY_ERROR);
   }
 
   if (parsedJson.playerId === undefined || parsedJson.playerId === null) {
-    return { ok: false, error: MISSING_PLAYER_ID_ERROR };
+    return okFailure(MISSING_PLAYER_ID_ERROR);
   }
 
   if (
     typeof parsedJson.playerId !== "string" &&
     typeof parsedJson.playerId !== "number"
   ) {
-    return { ok: false, error: INVALID_PLAYER_ID_ERROR };
+    return okFailure(INVALID_PLAYER_ID_ERROR);
   }
 
   return toPlayerIdResult(parsedJson.playerId);
@@ -84,7 +74,7 @@ export const parseWatchlistPlayerIdQuery = (
   const raw = searchParams.get("playerId");
 
   if (raw === null || raw.trim() === "") {
-    return { ok: false, error: MISSING_PLAYER_ID_ERROR };
+    return okFailure(MISSING_PLAYER_ID_ERROR);
   }
 
   return toPlayerIdResult(raw.trim());

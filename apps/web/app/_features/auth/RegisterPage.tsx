@@ -23,6 +23,7 @@ import { isExtensionAuthFlow } from "@/src/lib/authWeb/isExtensionAuthFlow";
 import { postWebRegister } from "@/src/lib/authWeb/postWebRegister";
 import { registerFormSchema } from "@/src/lib/authWeb/registerFormSchema";
 import { resolvePostLoginPath } from "@/src/lib/authWeb/resolvePostLoginPath";
+import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
 
 import { AuthPageFrame } from "./components/AuthPageFrame";
 import { PropHoverMascot } from "./components/PropHoverMascot";
@@ -41,9 +42,6 @@ import {
   SubmitButtonWrap,
   TextInput,
 } from "./styles/authLayoutStyles";
-
-const firstSchemaError = (issues: { message: string }[]): string =>
-  issues[0]?.message ?? "Invalid value.";
 
 const buildAuthPathWithQuery = (props: {
   pathname: string;
@@ -171,7 +169,7 @@ export const RegisterPage = (): ReactElement => {
               const parsed = registerFormSchema.shape.email.safeParse(value);
               return parsed.success
                 ? undefined
-                : firstSchemaError(parsed.error.issues);
+                : formFieldErrorMessage(parsed.error.issues);
             },
           }}
         >
@@ -214,7 +212,7 @@ export const RegisterPage = (): ReactElement => {
               const parsed = registerFormSchema.shape.password.safeParse(value);
               return parsed.success
                 ? undefined
-                : firstSchemaError(parsed.error.issues);
+                : formFieldErrorMessage(parsed.error.issues);
             },
           }}
         >

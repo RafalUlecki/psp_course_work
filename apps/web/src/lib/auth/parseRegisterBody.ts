@@ -1,5 +1,8 @@
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 import { z } from "zod";
 
+import { firstZodErrorMessage } from "../zod/firstZodIssueMessage";
 import {
   INVALID_EMAIL_ERROR,
   INVALID_JSON_BODY_ERROR,
@@ -32,21 +35,6 @@ interface JsonRegisterBody {
   password?: string | number | boolean | null;
 }
 
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? INVALID_REGISTER_BODY_ERROR;
-
-const parseJsonRegisterBody = (text: string): JsonRegisterBody | null => {
-  try {
-    const value: JsonRegisterBody = JSON.parse(text);
-    if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-};
-
 export const parseRegisterBody = (
   props: ParseRegisterBodyProps,
 ): ParseRegisterBodyResult => {
@@ -54,24 +42,25 @@ export const parseRegisterBody = (
   const trimmed = bodyText.trim();
 
   if (trimmed === "") {
-    return { ok: false, error: INVALID_REGISTER_BODY_ERROR };
+    return okFailure(INVALID_REGISTER_BODY_ERROR);
   }
 
-  const parsedJson = parseJsonRegisterBody(trimmed);
+  const parsedJson = parseJsonObject<JsonRegisterBody>(trimmed);
 
   if (parsedJson === null) {
-    return { ok: false, error: INVALID_JSON_BODY_ERROR };
+    return okFailure(INVALID_JSON_BODY_ERROR);
   }
 
   const parsed = registerBodySchema.safeParse(parsedJson);
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_REGISTER_BODY_ERROR),
+    );
   }
 
-  return {
-    ok: true,
+  return okSuccess({
     email: parsed.data.email,
     password: parsed.data.password,
-  };
+  });
 };

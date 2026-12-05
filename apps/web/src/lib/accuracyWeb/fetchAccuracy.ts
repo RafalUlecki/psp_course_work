@@ -1,3 +1,9 @@
+import {
+  fetchBadResponseFailure,
+  fetchNetworkFailure,
+} from "psp_course_work/shared/result/fetchKindResult";
+import { fetchDataOk } from "psp_course_work/shared/result/fetchDataResult";
+
 import type { AccuracyResponse } from "../accuracy/types/api";
 
 export type FetchAccuracyResult =
@@ -21,13 +27,13 @@ export const fetchAccuracy = async (
   try {
     response = await fetchImpl(`/api/accuracy?${query.toString()}`);
   } catch {
-    return { ok: false, kind: "network" };
+    return fetchNetworkFailure();
   }
 
   if (!response.ok) {
-    return { ok: false, kind: "bad_response", status: response.status };
+    return fetchBadResponseFailure(response.status);
   }
 
   const data = (await response.json()) as AccuracyResponse;
-  return { ok: true, data };
+  return fetchDataOk(data);
 };

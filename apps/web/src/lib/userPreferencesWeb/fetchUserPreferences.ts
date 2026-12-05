@@ -1,3 +1,5 @@
+import { fetchDataErr, fetchDataOk } from "psp_course_work/shared/result/fetchDataResult";
+
 import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
 import { USER_PREFERENCES_API_PATH } from "psp_course_work/shared/api/paths";
 import type { DefaultLastN } from "psp_course_work/shared/clientSettings/defaultLastN";
@@ -19,9 +21,9 @@ export const fetchUserPreferences =
     });
 
     if (!response.ok) {
-      return { ok: false, status: response.status };
+      return fetchDataErr(response.status);
     }
 
     const data = (await response.json()) as UserPreferencesDto;
-    return { ok: true, data };
+    return fetchDataOk(data);
   };

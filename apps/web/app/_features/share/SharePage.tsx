@@ -13,6 +13,7 @@ import {
   shareDemoFormValuesToModel,
   type ShareDemoFormValues,
 } from "@/src/lib/share/shareDemoSchema";
+import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
 
 import { ShareCard } from "./components/ShareCard";
 import {
@@ -37,9 +38,6 @@ const DEFAULT_DEMO_VALUES: ShareDemoFormValues = {
   n: 10,
   gameHitsPattern: "1011011101",
 };
-
-const firstSchemaError = (issues: { message: string }[]): string =>
-  issues[0]?.message ?? "Invalid value.";
 
 const pickFieldError = (
   fieldName: keyof ShareDemoFormValues,
@@ -243,7 +241,7 @@ export const SharePage = (): ReactElement => {
                 {showErrors && formError !== null ? (
                   <FieldError>
                     {pickFieldError("gameHitsPattern", formError) ??
-                      firstSchemaError(formError.issues)}
+                      formFieldErrorMessage(formError.issues)}
                   </FieldError>
                 ) : null}
               </FieldBlock>

@@ -1,3 +1,5 @@
+import { okFailureBare, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import { BEARER_PREFIX } from "./constants";
 import type {
   ParseAuthorizationHeaderProps,
@@ -10,23 +12,23 @@ export const parseAuthorizationHeader = (
   const { authorizationHeader } = props;
 
   if (authorizationHeader === null) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   const trimmed = authorizationHeader.trim();
   if (trimmed.length <= BEARER_PREFIX.length) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   const scheme = trimmed.slice(0, BEARER_PREFIX.length);
   if (scheme.toLowerCase() !== BEARER_PREFIX.toLowerCase()) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   const rawToken = trimmed.slice(BEARER_PREFIX.length).trim();
   if (rawToken === "" || rawToken.includes(" ")) {
-    return { ok: false };
+    return okFailureBare();
   }
 
-  return { ok: true, rawToken };
+  return okSuccess({ rawToken });
 };

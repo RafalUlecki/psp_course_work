@@ -1,3 +1,8 @@
+import {
+  badRequestJson,
+  jsonHttpError,
+  jsonHttpOk,
+} from "../http/jsonHttpResult";
 import { createAuthTokenPair } from "./createAuthTokenPair";
 import { EMAIL_ALREADY_REGISTERED_ERROR } from "./errors";
 import { parseRegisterBody } from "./parseRegisterBody";
@@ -26,7 +31,7 @@ export const handleRegisterRequest = async (
   const parsed = parseRegisterBody({ bodyText });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const passwordHash = await hashPassword({ password: parsed.password });
@@ -37,10 +42,7 @@ export const handleRegisterRequest = async (
   });
 
   if (!registered.ok) {
-    return {
-      status: 409,
-      body: { error: EMAIL_ALREADY_REGISTERED_ERROR },
-    };
+    return jsonHttpError(409, EMAIL_ALREADY_REGISTERED_ERROR);
   }
 
   const pair = await createAuthTokenPair(
@@ -52,12 +54,9 @@ export const handleRegisterRequest = async (
     tokenStore,
   );
 
-  return {
-    status: 201,
-    body: {
-      token: pair.accessToken,
-      refreshToken: pair.refreshToken,
-      accessExpiresAt: pair.accessExpiresAt.toISOString(),
-    },
-  };
+  return jsonHttpOk(201, {
+    token: pair.accessToken,
+    refreshToken: pair.refreshToken,
+    accessExpiresAt: pair.accessExpiresAt.toISOString(),
+  });
 };

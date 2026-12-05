@@ -1,4 +1,5 @@
 import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
 
 import {
   EMAIL_ALREADY_REGISTERED_ERROR,
@@ -17,18 +18,6 @@ interface RegisterJsonBody {
   accessExpiresAt?: string;
   error?: string;
 }
-
-const parseRegisterJson = (text: string): RegisterJsonBody | null => {
-  try {
-    const value: RegisterJsonBody = JSON.parse(text);
-    if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-};
 
 export const postWebRegister = async (
   props: PostWebRegisterProps,
@@ -49,7 +38,7 @@ export const postWebRegister = async (
   }
 
   const bodyText = await response.text();
-  const parsed = parseRegisterJson(bodyText);
+  const parsed = parseJsonObject<RegisterJsonBody>(bodyText);
 
   if (response.status === 409) {
     if (parsed?.error === EMAIL_ALREADY_REGISTERED_ERROR) {

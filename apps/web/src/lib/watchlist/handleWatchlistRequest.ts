@@ -1,5 +1,6 @@
 import { forbiddenResult } from "../auth/forbiddenResult";
 import { unauthorizedResult } from "../auth/unauthorizedResult";
+import { badRequestJson } from "../http/jsonHttpResult";
 import {
   METHOD_NOT_ALLOWED_ERROR,
   PLAYER_NOT_FOUND_ERROR,
@@ -44,7 +45,7 @@ const getItemForOwner = async (
   const parsed = parseWatchlistItemIdQuery({ searchParams });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const item = await store.findItemById(parsed.id);
@@ -75,12 +76,12 @@ const addForOwner = async (
   const parsed = parseWatchlistPlayerIdBody({ bodyText });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const playerExists = await store.playerExists(parsed.playerId);
   if (!playerExists) {
-    return { status: 400, body: { error: PLAYER_NOT_FOUND_ERROR } };
+    return badRequestJson(PLAYER_NOT_FOUND_ERROR);
   }
 
   const existing = await store.findItem(owner, parsed.playerId);
@@ -117,7 +118,7 @@ const removeByPlayerId = async (
   const parsed = parseWatchlistPlayerIdQuery({ searchParams });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   await store.deleteItem(owner, parsed.playerId);
@@ -140,7 +141,7 @@ const removeByItemId = async (
   const parsed = parseWatchlistItemIdQuery({ searchParams });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const item = await store.findItemById(parsed.id);

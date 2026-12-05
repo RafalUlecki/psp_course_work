@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 
 import {
   accuracyQueryObjectInputSchema,
@@ -8,9 +8,9 @@ import type {
   ParseAccuracyQueryProps,
   ParseAccuracyQueryResult,
 } from "./types/parseAccuracyQuery";
+import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
 
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? "Invalid request.";
+const INVALID_ACCURACY_QUERY_FALLBACK = "Invalid request.";
 
 export const parseAccuracyQuery = (
   props: ParseAccuracyQueryProps,
@@ -23,14 +23,21 @@ export const parseAccuracyQuery = (
   const fieldsParsed = accuracyQueryObjectInputSchema.safeParse({ from, to });
 
   if (!fieldsParsed.success) {
-    return { ok: false, error: firstZodErrorMessage(fieldsParsed.error) };
+    return okFailure(
+      firstZodErrorMessage(
+        fieldsParsed.error,
+        INVALID_ACCURACY_QUERY_FALLBACK,
+      ),
+    );
   }
 
   const parsed = accuracyQuerySchema.safeParse(fieldsParsed.data);
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_ACCURACY_QUERY_FALLBACK),
+    );
   }
 
-  return { ok: true, range: parsed.data };
+  return okSuccess({ range: parsed.data });
 };

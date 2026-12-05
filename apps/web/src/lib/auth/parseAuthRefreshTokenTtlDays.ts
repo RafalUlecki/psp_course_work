@@ -1,3 +1,5 @@
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import {
   AUTH_REFRESH_TOKEN_TTL_DAYS_ENV,
   DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS,
@@ -14,20 +16,20 @@ export const parseAuthRefreshTokenTtlDays = (
   const { raw } = props;
 
   if (raw === undefined) {
-    return { ok: true, days: DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS };
+    return okSuccess({ days: DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS });
   }
 
   const trimmed = raw.trim();
   if (trimmed === "") {
-    return { ok: true, days: DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS };
+    return okSuccess({ days: DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS });
   }
 
   const days = Number(trimmed);
   if (!Number.isFinite(days) || days < 1) {
-    return { ok: false, error: INVALID_AUTH_REFRESH_TOKEN_TTL_DAYS_ERROR };
+    return okFailure(INVALID_AUTH_REFRESH_TOKEN_TTL_DAYS_ERROR);
   }
 
-  return { ok: true, days };
+  return okSuccess({ days });
 };
 
 export const getAuthRefreshTokenTtlDays = (): number => {

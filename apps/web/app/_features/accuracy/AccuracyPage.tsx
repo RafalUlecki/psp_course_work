@@ -7,6 +7,7 @@ import type { ZodError } from "zod";
 
 import { accuracyFormSchema } from "@/src/lib/accuracyWeb/accuracyFormSchema";
 import { fetchAccuracy } from "@/src/lib/accuracyWeb/fetchAccuracy";
+import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
 
 import {
   AccuracyPageFrame,
@@ -36,9 +37,6 @@ import {
 
 const DEFAULT_FROM = "2018-01-01";
 const DEFAULT_TO = "2030-12-31";
-
-const firstSchemaError = (issues: { message: string }[]): string =>
-  issues[0]?.message ?? "Invalid value.";
 
 const pickFieldError = (
   fieldName: "from" | "to",
@@ -136,7 +134,7 @@ export const AccuracyPage = (): ReactElement => {
               const parsed = accuracyFormSchema.shape.from.safeParse(value);
               return parsed.success
                 ? undefined
-                : firstSchemaError(parsed.error.issues);
+                : formFieldErrorMessage(parsed.error.issues);
             },
           }}
         >
@@ -175,7 +173,7 @@ export const AccuracyPage = (): ReactElement => {
               const parsed = accuracyFormSchema.shape.to.safeParse(value);
               return parsed.success
                 ? undefined
-                : firstSchemaError(parsed.error.issues);
+                : formFieldErrorMessage(parsed.error.issues);
             },
           }}
         >

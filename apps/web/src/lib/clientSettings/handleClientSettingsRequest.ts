@@ -2,6 +2,7 @@ import {
   isRequireAdminSessionOk,
   requireAdminSession,
 } from "../auth/requireAdminSession";
+import { badRequestJson } from "../http/jsonHttpResult";
 import { unauthorizedResult } from "../auth/unauthorizedResult";
 import { DEFAULT_CLIENT_LAST_N } from "./constants";
 import { METHOD_NOT_ALLOWED_ERROR } from "./errors";
@@ -56,7 +57,7 @@ const patchForAdmin = async (
   const parsed = parseClientSettingsBody({ bodyText });
 
   if (!parsed.ok) {
-    return { status: 400, body: { error: parsed.error } };
+    return badRequestJson(parsed.error);
   }
 
   const row = await store.upsertByClientId(admin.clientId, parsed.defaultLastN);

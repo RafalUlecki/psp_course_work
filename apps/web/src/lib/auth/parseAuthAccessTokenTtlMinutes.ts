@@ -1,3 +1,5 @@
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import {
   AUTH_ACCESS_TOKEN_TTL_MINUTES_ENV,
   DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES,
@@ -14,20 +16,20 @@ export const parseAuthAccessTokenTtlMinutes = (
   const { raw } = props;
 
   if (raw === undefined) {
-    return { ok: true, minutes: DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES };
+    return okSuccess({ minutes: DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES });
   }
 
   const trimmed = raw.trim();
   if (trimmed === "") {
-    return { ok: true, minutes: DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES };
+    return okSuccess({ minutes: DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES });
   }
 
   const minutes = Number(trimmed);
   if (!Number.isFinite(minutes) || minutes < 1) {
-    return { ok: false, error: INVALID_AUTH_ACCESS_TOKEN_TTL_MINUTES_ERROR };
+    return okFailure(INVALID_AUTH_ACCESS_TOKEN_TTL_MINUTES_ERROR);
   }
 
-  return { ok: true, minutes };
+  return okSuccess({ minutes });
 };
 
 export const getAuthAccessTokenTtlMinutes = (): number => {

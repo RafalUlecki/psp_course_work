@@ -13,7 +13,11 @@
     "./shared/auth/userRole": "./shared/auth/userRole.ts",
     "./shared/clientSettings/defaultLastN": "./shared/clientSettings/defaultLastN.ts",
     "./shared/brand/displayName": "./shared/brand/displayName.ts",
-    "./shared/http/jsonRequest": "./shared/http/jsonRequest.ts"
+    "./shared/http/jsonRequest": "./shared/http/jsonRequest.ts",
+    "./shared/http/parseJsonObject": "./shared/http/parseJsonObject.ts",
+    "./shared/result/okResult": "./shared/result/okResult.ts",
+    "./shared/result/fetchDataResult": "./shared/result/fetchDataResult.ts",
+    "./shared/result/fetchKindResult": "./shared/result/fetchKindResult.ts"
   },
   "scripts": {
     "start": "concurrently -n web,ext -c cyan,magenta \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/extension\""

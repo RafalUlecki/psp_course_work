@@ -18,6 +18,7 @@ import { COMPARE_DEMO_FORM_DEFAULTS } from "@/src/lib/compareWeb/demoDefaults";
 import { fetchCompare } from "@/src/lib/compareWeb/fetchCompare";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
 import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
+import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
 
 import { MarketingNav } from "../marketing/MarketingNav";
 import { ComparePlayerCard } from "./ComparePlayerCard";
@@ -44,9 +45,6 @@ import {
 const DEFAULT_FORM: CompareFormValues = COMPARE_DEMO_FORM_DEFAULTS;
 
 const playerOptions = loadComparePlayerOptions();
-
-const firstSchemaError = (issues: { message: string }[]): string =>
-  issues[0]?.message ?? "Invalid value.";
 
 const pickFieldError = (
   fieldName: keyof CompareFormValues,
@@ -283,7 +281,7 @@ export const ComparePage = (): ReactElement => {
 
       {submitAttempted && formError ? (
         <InlineError data-prophover-compare-form-error="">
-          {firstSchemaError(formError.issues)}
+          {formFieldErrorMessage(formError.issues)}
         </InlineError>
       ) : null}
 

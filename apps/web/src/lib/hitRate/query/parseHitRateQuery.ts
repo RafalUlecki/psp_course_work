@@ -1,46 +1,29 @@
-import { z } from "zod";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import {
   HitRateQueryParam,
   type NormalizedHitRateQuery,
 } from "./hitRateQueryParam";
 import { hitRateQuerySchema } from "./hitRateQuerySchema";
+import { normalizeSearchParam } from "./normalizeSearchParam";
 import type {
   ParseHitRateQueryProps,
   ParseHitRateQueryResult,
 } from "./types/parseHitRateQuery";
+import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
 
-const normalizeQueryParam = (
-  searchParams: URLSearchParams,
-  key: HitRateQueryParam,
-): string | undefined => {
-  const value = searchParams.get(key);
-
-  if (value === null) {
-    return undefined;
-  }
-
-  const trimmed = value.trim();
-
-  if (trimmed === "") {
-    return undefined;
-  }
-
-  return trimmed;
-};
+const INVALID_HIT_RATE_QUERY_FALLBACK = "Invalid request.";
 
 const normalizedHitRateQueryFromSearchParams = (
   searchParams: URLSearchParams,
 ): NormalizedHitRateQuery => ({
-  playerId: normalizeQueryParam(searchParams, HitRateQueryParam.playerId),
-  stat: normalizeQueryParam(searchParams, HitRateQueryParam.stat),
-  line: normalizeQueryParam(searchParams, HitRateQueryParam.line),
-  lastN: normalizeQueryParam(searchParams, HitRateQueryParam.lastN),
-  opponent: normalizeQueryParam(searchParams, HitRateQueryParam.opponent),
-  venue: normalizeQueryParam(searchParams, HitRateQueryParam.venue),
+  playerId: normalizeSearchParam(searchParams, HitRateQueryParam.playerId),
+  stat: normalizeSearchParam(searchParams, HitRateQueryParam.stat),
+  line: normalizeSearchParam(searchParams, HitRateQueryParam.line),
+  lastN: normalizeSearchParam(searchParams, HitRateQueryParam.lastN),
+  opponent: normalizeSearchParam(searchParams, HitRateQueryParam.opponent),
+  venue: normalizeSearchParam(searchParams, HitRateQueryParam.venue),
 });
-
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? "Invalid request.";
 
 export const parseHitRateQuery = (
   props: ParseHitRateQueryProps,
@@ -50,8 +33,10 @@ export const parseHitRateQuery = (
   const parsed = hitRateQuerySchema.safeParse(query);
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_HIT_RATE_QUERY_FALLBACK),
+    );
   }
 
-  return { ok: true, request: parsed.data };
+  return okSuccess({ request: parsed.data });
 };

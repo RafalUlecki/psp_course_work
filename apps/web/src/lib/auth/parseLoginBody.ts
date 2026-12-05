@@ -1,5 +1,8 @@
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 import { z } from "zod";
 
+import { firstZodErrorMessage } from "../zod/firstZodIssueMessage";
 import {
   INVALID_EMAIL_ERROR,
   INVALID_JSON_BODY_ERROR,
@@ -29,21 +32,6 @@ interface JsonLoginBody {
   password?: string | number | boolean | null;
 }
 
-const firstZodErrorMessage = (error: z.ZodError): string =>
-  error.issues[0]?.message ?? INVALID_LOGIN_BODY_ERROR;
-
-const parseJsonLoginBody = (text: string): JsonLoginBody | null => {
-  try {
-    const value: JsonLoginBody = JSON.parse(text);
-    if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-};
-
 export const parseLoginBody = (
   props: ParseLoginBodyProps,
 ): ParseLoginBodyResult => {
@@ -51,24 +39,25 @@ export const parseLoginBody = (
   const trimmed = bodyText.trim();
 
   if (trimmed === "") {
-    return { ok: false, error: INVALID_LOGIN_BODY_ERROR };
+    return okFailure(INVALID_LOGIN_BODY_ERROR);
   }
 
-  const parsedJson = parseJsonLoginBody(trimmed);
+  const parsedJson = parseJsonObject<JsonLoginBody>(trimmed);
 
   if (parsedJson === null) {
-    return { ok: false, error: INVALID_JSON_BODY_ERROR };
+    return okFailure(INVALID_JSON_BODY_ERROR);
   }
 
   const parsed = loginBodySchema.safeParse(parsedJson);
 
   if (!parsed.success) {
-    return { ok: false, error: firstZodErrorMessage(parsed.error) };
+    return okFailure(
+      firstZodErrorMessage(parsed.error, INVALID_LOGIN_BODY_ERROR),
+    );
   }
 
-  return {
-    ok: true,
+  return okSuccess({
     email: parsed.data.email,
     password: parsed.data.password,
-  };
+  });
 };
