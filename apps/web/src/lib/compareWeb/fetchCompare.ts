@@ -1,8 +1,8 @@
 import type { CompareSuccessResponse } from "../compare/types/api";
+import type { FetchJsonApiResult } from "../apiWeb/fetchJsonApiResult";
 import { fetchJsonGet } from "../apiWeb/fetchJsonGet";
-import type { FetchJsonGetResult } from "../apiWeb/fetchJsonGet";
 
-export type FetchCompareResult = FetchJsonGetResult<CompareSuccessResponse>;
+export type FetchCompareResult = FetchJsonApiResult<CompareSuccessResponse>;
 
 interface FetchCompareProps {
   playerIdA: number;

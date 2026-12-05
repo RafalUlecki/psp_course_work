@@ -1,29 +1,21 @@
-import { fetchDataErr } from "psp_course_work/shared/result/fetchDataResult";
-import { okSuccessEmpty } from "psp_course_work/shared/result/okResult";
-
-import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
 import { WATCHLIST_API_PATH } from "psp_course_work/shared/api/paths";
+
+import type { FetchJsonApiResult } from "../apiWeb/fetchJsonApiResult";
+import { fetchJsonAuthDelete } from "../apiWeb/fetchJsonWithAuth";
 
 interface RemoveWatchlistPlayerProps {
   playerId: number;
 }
 
-export type RemoveWatchlistPlayerResult =
-  | { ok: true }
-  | { ok: false; status: number };
+export type RemoveWatchlistPlayerResult = FetchJsonApiResult<undefined>;
 
-export const removeWatchlistPlayer = async (
+export const removeWatchlistPlayer = (
   props: RemoveWatchlistPlayerProps,
 ): Promise<RemoveWatchlistPlayerResult> => {
   const params = new URLSearchParams({ playerId: String(props.playerId) });
-  const response = await fetchWithAuthToken({
-    input: `${WATCHLIST_API_PATH}?${params.toString()}`,
-    init: { method: "DELETE" },
+
+  return fetchJsonAuthDelete({
+    path: WATCHLIST_API_PATH,
+    query: params,
   });
-
-  if (!response.ok) {
-    return fetchDataErr(response.status);
-  }
-
-  return okSuccessEmpty();
 };

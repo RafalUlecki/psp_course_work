@@ -1,17 +1,12 @@
-import {
-  fetchBadResponseFailure,
-  fetchNetworkFailure,
-} from "psp_course_work/shared/result/fetchKindResult";
-import type {
-  FetchBadResponseFailure,
-  FetchNetworkFailure,
-} from "psp_course_work/shared/result/fetchKindResult";
-import { fetchDataOk } from "psp_course_work/shared/result/fetchDataResult";
+import { fetchNetworkFailure } from "psp_course_work/shared/result/fetchKindResult";
 
-export type FetchJsonGetResult<T> =
-  | { ok: true; data: T }
-  | FetchNetworkFailure
-  | FetchBadResponseFailure;
+import type { FetchJsonApiResult } from "./fetchJsonApiResult";
+import { readJsonSuccessFromResponse } from "./readJsonSuccessFromResponse";
+
+export type { FetchJsonApiResult };
+
+/** @deprecated Use FetchJsonApiResult */
+export type FetchJsonGetResult<T> = FetchJsonApiResult<T>;
 
 export interface FetchJsonGetProps {
   path: string;
@@ -21,7 +16,7 @@ export interface FetchJsonGetProps {
 
 export const fetchJsonGet = async <T>(
   props: FetchJsonGetProps,
-): Promise<FetchJsonGetResult<T>> => {
+): Promise<FetchJsonApiResult<T>> => {
   const { path, query, fetchImpl = fetch } = props;
 
   let response: Response;
@@ -32,10 +27,5 @@ export const fetchJsonGet = async <T>(
     return fetchNetworkFailure();
   }
 
-  if (!response.ok) {
-    return fetchBadResponseFailure(response.status);
-  }
-
-  const data = (await response.json()) as T;
-  return fetchDataOk(data);
+  return readJsonSuccessFromResponse<T>(response);
 };

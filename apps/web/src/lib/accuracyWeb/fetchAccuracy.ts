@@ -1,8 +1,8 @@
 import type { AccuracyResponse } from "../accuracy/types/api";
+import type { FetchJsonApiResult } from "../apiWeb/fetchJsonApiResult";
 import { fetchJsonGet } from "../apiWeb/fetchJsonGet";
-import type { FetchJsonGetResult } from "../apiWeb/fetchJsonGet";
 
-export type FetchAccuracyResult = FetchJsonGetResult<AccuracyResponse>;
+export type FetchAccuracyResult = FetchJsonApiResult<AccuracyResponse>;
 
 interface FetchAccuracyProps {
   from: string;

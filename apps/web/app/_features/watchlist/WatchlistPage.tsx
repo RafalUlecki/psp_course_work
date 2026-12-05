@@ -9,6 +9,7 @@ import type { ZodError } from "zod";
 
 import { useBrowserAuthToken } from "@/app/_app/hooks/useBrowserAuthToken";
 import { MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } from "@/src/lib/marketingWeb/marketingNavLinks";
+import { badResponseStatus } from "@/src/lib/apiWeb/fetchJsonApiResult";
 import { buildSignInPathWithReturn } from "@/src/lib/authWeb/buildSignInPathWithReturn";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
 import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
@@ -89,7 +90,7 @@ export const WatchlistPage = (): ReactElement => {
       const result = await fetchWatchlist();
 
       if (!result.ok) {
-        if (result.status === 401) {
+        if (badResponseStatus(result) === 401) {
           router.replace(
             buildSignInPathWithReturn({ returnPath: WATCHLIST_PATH }),
           );
@@ -108,7 +109,7 @@ export const WatchlistPage = (): ReactElement => {
       const result = await fetchUserPreferences();
 
       if (!result.ok) {
-        if (result.status === 401) {
+        if (badResponseStatus(result) === 401) {
           router.replace(
             buildSignInPathWithReturn({ returnPath: WATCHLIST_PATH }),
           );
@@ -140,7 +141,7 @@ export const WatchlistPage = (): ReactElement => {
       });
 
       if (!saved.ok) {
-        if (saved.status === 401) {
+        if (badResponseStatus(saved) === 401) {
           setPrefsSaveError("You are signed out. Sign in and try again.");
           router.replace(
             buildSignInPathWithReturn({ returnPath: WATCHLIST_PATH }),
@@ -177,7 +178,8 @@ export const WatchlistPage = (): ReactElement => {
       const result = await removeWatchlistPlayer({ playerId });
 
       if (!result.ok) {
-        throw new Error(String(result.status));
+        const status = badResponseStatus(result);
+        throw new Error(status === null ? "network" : String(status));
       }
     },
     onSettled: async () => {
