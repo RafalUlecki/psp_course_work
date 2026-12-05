@@ -45,7 +45,7 @@ export const guardWatchlistApiAccess = async (
       now: props.now,
       method: props.method,
       pathname: props.pathname,
-      authRequired: props.authRequired,
+      authRequired: true,
       publicRoutes: props.publicRoutes,
     },
     tokenStore,

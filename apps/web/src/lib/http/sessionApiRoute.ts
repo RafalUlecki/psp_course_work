@@ -44,6 +44,7 @@ export const createSessionApiRouteHandlers = (
           now: new Date(),
           method: request.method,
           pathname: url.pathname,
+          authRequired: true,
         });
 
         if (!isRequireAuthOk(auth)) {

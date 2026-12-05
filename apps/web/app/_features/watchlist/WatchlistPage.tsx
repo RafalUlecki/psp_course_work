@@ -11,6 +11,7 @@ import { useBrowserAuthToken } from "@/app/_app/hooks/useBrowserAuthToken";
 import { MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } from "@/src/lib/marketingWeb/marketingNavLinks";
 import { badResponseStatus } from "@/src/lib/apiWeb/fetchJsonApiResult";
 import { buildSignInPathWithReturn } from "@/src/lib/authWeb/buildSignInPathWithReturn";
+import { signInAfterUnauthorized } from "@/src/lib/authWeb/signInAfterUnauthorized";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
 import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
 import { fetchUserPreferences } from "@/src/lib/userPreferencesWeb/fetchUserPreferences";
@@ -91,9 +92,7 @@ export const WatchlistPage = (): ReactElement => {
 
       if (!result.ok) {
         if (badResponseStatus(result) === 401) {
-          router.replace(
-            buildSignInPathWithReturn({ returnPath: WATCHLIST_PATH }),
-          );
+          router.replace(signInAfterUnauthorized({ returnPath: WATCHLIST_PATH }));
         }
         throw new Error("watchlist_failed");
       }
@@ -110,9 +109,7 @@ export const WatchlistPage = (): ReactElement => {
 
       if (!result.ok) {
         if (badResponseStatus(result) === 401) {
-          router.replace(
-            buildSignInPathWithReturn({ returnPath: WATCHLIST_PATH }),
-          );
+          router.replace(signInAfterUnauthorized({ returnPath: WATCHLIST_PATH }));
         }
         throw new Error("preferences_failed");
       }
@@ -143,9 +140,7 @@ export const WatchlistPage = (): ReactElement => {
       if (!saved.ok) {
         if (badResponseStatus(saved) === 401) {
           setPrefsSaveError("You are signed out. Sign in and try again.");
-          router.replace(
-            buildSignInPathWithReturn({ returnPath: WATCHLIST_PATH }),
-          );
+          router.replace(signInAfterUnauthorized({ returnPath: WATCHLIST_PATH }));
           return;
         }
 

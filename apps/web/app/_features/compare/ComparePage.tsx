@@ -2,7 +2,8 @@
 
 import { useForm } from "@tanstack/react-form";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState, type ReactElement } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState, type ReactElement } from "react";
 import type { ZodError } from "zod";
 
 import {
@@ -14,8 +15,8 @@ import {
   compareFormSchema,
   type CompareFormValues,
 } from "@/src/lib/compareWeb/compareFormSchema";
-import { COMPARE_DEMO_FORM_DEFAULTS } from "@/src/lib/compareWeb/demoDefaults";
 import { fetchCompare } from "@/src/lib/compareWeb/fetchCompare";
+import { mergeCompareFormFromSearchParams } from "@/src/lib/compareWeb/mergeCompareFormFromSearchParams";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
 import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
 import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
@@ -42,8 +43,6 @@ import {
   VsLabel,
 } from "./styles/comparePageStyles";
 
-const DEFAULT_FORM: CompareFormValues = COMPARE_DEMO_FORM_DEFAULTS;
-
 const playerOptions = loadComparePlayerOptions();
 
 const pickFieldError = (
@@ -58,8 +57,27 @@ const pickFieldError = (
   return issue?.message;
 };
 
+const syncCompareFormFields = (
+  form: ReturnType<typeof useForm>,
+  values: CompareFormValues,
+): void => {
+  form.setFieldValue("playerIdA", values.playerIdA);
+  form.setFieldValue("playerIdB", values.playerIdB);
+  form.setFieldValue("stat", values.stat);
+  form.setFieldValue("line", values.line);
+  form.setFieldValue("lastN", values.lastN);
+};
+
 export const ComparePage = (): ReactElement => {
-  const [queryInput, setQueryInput] = useState<CompareFormValues>(DEFAULT_FORM);
+  const searchParams = useSearchParams();
+  const formFromUrl = useMemo(
+    () =>
+      mergeCompareFormFromSearchParams(
+        new URLSearchParams(searchParams.toString()),
+      ),
+    [searchParams],
+  );
+  const [queryInput, setQueryInput] = useState<CompareFormValues>(formFromUrl);
   const [submitAttempted, setSubmitAttempted] = useState(false);
 
   const compareQuery = useQuery({
@@ -97,12 +115,19 @@ export const ComparePage = (): ReactElement => {
   };
 
   const form = useForm({
-    defaultValues: DEFAULT_FORM,
+    defaultValues: formFromUrl,
     onSubmit: async ({ value }) => {
       setSubmitAttempted(true);
       applyCompareInput(value);
     },
   });
+
+  useEffect(() => {
+    setQueryInput(formFromUrl);
+    syncCompareFormFields(form, formFromUrl);
+    // form is stable; sync when the URL-driven defaults change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sync form when URL query changes
+  }, [formFromUrl]);
 
   const submitParsedError = (): ZodError | null => {
     if (!submitAttempted) {

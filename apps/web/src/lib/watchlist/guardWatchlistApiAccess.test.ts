@@ -62,6 +62,45 @@ describe("guardWatchlistApiAccess", () => {
     );
   });
 
+  it("should verify a Bearer token when global AUTH_REQUIRED is off", async () => {
+    const tokenStore = createMemoryAuthTokenStore();
+    const userStore = createMemoryUserStore();
+    const user = await userStore.insert({
+      id: randomUUID(),
+      email: "member-b@test.local",
+      passwordHash: await hashPassword({ password: "password" }),
+      clientId: TEST_CLIENT_A_ID,
+      role: "member",
+    });
+    const rawToken = await createToken(
+      { userId: user.id, clientId: user.clientId, now: NOW, ttlDays: 14 },
+      tokenStore,
+    );
+
+    const result = await guardWatchlistApiAccess(
+      {
+        authorizationHeader: bearer(rawToken),
+        prophoverKeyHeader: null,
+        originHeader: "http://localhost:3000",
+        extensionOriginHeader: null,
+        now: NOW,
+        method: "GET",
+        pathname: "/api/watchlist",
+        authRequired: false,
+      },
+      { extensionConfig: testConfig },
+      tokenStore,
+      userStore,
+    );
+
+    assert.deepEqual(
+      "skipped" in result && result.skipped === false
+        ? { userId: result.userId, clientId: result.clientId }
+        : result,
+      { userId: user.id, clientId: TEST_CLIENT_A_ID },
+    );
+  });
+
   it("should return 401 for a web request without a Bearer token", async () => {
     const tokenStore = createMemoryAuthTokenStore();
     const userStore = createMemoryUserStore();
