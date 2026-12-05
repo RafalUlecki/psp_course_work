@@ -1,6 +1,7 @@
-import type { PlayerGame } from "../gameLogs/types/playerGame";
-import { isHit } from "./isHit";
+import { isHit } from "psp_course_work/shared/hitRate/isHit";
 import type { StatKey } from "psp_course_work/shared/hitRate/statKey";
+
+import type { PlayerGame } from "../gameLogs/types/playerGame";
 
 import type { ComputeHitRateResult } from "./types/computeHitRate";
 

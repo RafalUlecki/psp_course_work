@@ -3,7 +3,7 @@ import {
   HIT_STRIP_CELL_MISS,
 } from "psp_course_work/shared/hitRate/hitStripCell";
 
-import { isHit } from "../hitRate/isHit";
+import { isHit } from "psp_course_work/shared/hitRate/isHit";
 import type { HitRateGame } from "../hitRate/types/api";
 
 export const buildHitStripCells = (props: {

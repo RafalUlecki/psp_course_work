@@ -5,7 +5,6 @@ import {
   okFailure,
   okFailureBare,
   okSuccess,
-  okSuccessEmpty,
 } from "psp_course_work/shared/result/okResult";
 
 describe("okResult", () => {
@@ -28,11 +27,5 @@ describe("okResult", () => {
 
     assert.equal(result.ok, false);
     assert.equal("error" in result, false);
-  });
-
-  it("should return ok true when okSuccessEmpty is called", () => {
-    const result = okSuccessEmpty();
-
-    assert.equal(result.ok, true);
   });
 });

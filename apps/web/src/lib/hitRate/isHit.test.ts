@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isHit } from "./isHit";
+import { isHit } from "psp_course_work/shared/hitRate/isHit";
 
 describe("isHit", () => {
   it("should return true when stat is strictly above the line", () => {

@@ -22,7 +22,3 @@ export const okSuccess = <T extends object>(
   ok: true,
   ...payload,
 });
-
-export const okSuccessEmpty = (): { ok: true } => ({
-  ok: true,
-});

@@ -4,7 +4,7 @@ import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
 import { okFailureBare, okSuccess } from "psp_course_work/shared/result/okResult";
 
 import { extensionClientHeaderRecord } from "./buildExtensionApiHeaders";
-import { AUTH_REFRESH_API_PATH } from "psp_course_work/shared/api/paths";
+import { REFRESH_API_PATH } from "psp_course_work/shared/api/paths";
 import type {
   RefreshAuthSessionProps,
   RefreshAuthSessionResult,
@@ -22,7 +22,7 @@ export const refreshAuthSession = async (
   let response: Response;
 
   try {
-    response = await fetchImpl(`${apiBase}${AUTH_REFRESH_API_PATH}`, {
+    response = await fetchImpl(`${apiBase}${REFRESH_API_PATH}`, {
       method: "POST",
       headers,
       body: JSON.stringify({ refreshToken }),

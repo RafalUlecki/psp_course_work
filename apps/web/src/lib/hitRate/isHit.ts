@@ -1,1 +1,0 @@
-export { isHit } from "psp_course_work/shared/hitRate/isHit";

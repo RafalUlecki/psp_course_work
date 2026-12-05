@@ -1,8 +1,8 @@
 import type { z } from "zod";
 
-export const FORM_FIELD_VALIDATION_FALLBACK = "Invalid value.";
+const FORM_FIELD_VALIDATION_FALLBACK = "Invalid value.";
 
-export const firstZodIssueMessage = (
+const firstZodIssueMessage = (
   issues: readonly { message: string }[],
   fallbackMessage: string,
 ): string => issues[0]?.message ?? fallbackMessage;

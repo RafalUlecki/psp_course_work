@@ -1,4 +1,4 @@
-import { isHit } from "../hitRate/isHit";
+import { isHit } from "psp_course_work/shared/hitRate/isHit";
 import { statValueFromGame } from "../hitRate/statValueFromGame";
 import type {
   SettleGameLogReader,

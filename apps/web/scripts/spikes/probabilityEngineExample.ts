@@ -13,7 +13,7 @@ import type { PlayerStatisticsRow } from "@/src/lib/demoSeed/types/playerStatist
 import type { PlayerGame } from "@/src/lib/gameLogs/types/playerGame";
 import { computeHitRate } from "@/src/lib/hitRate/computeHitRate";
 import { filterGames } from "@/src/lib/hitRate/filterGames";
-import { isHit } from "@/src/lib/hitRate/isHit";
+import { isHit } from "psp_course_work/shared/hitRate/isHit";
 
 const PLAYER_ID = 203999;
 const STAT = "pts" as const;

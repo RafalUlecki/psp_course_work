@@ -5,5 +5,3 @@ export const HOVERATE_MASCOT_3D_ASPECT_RATIO = 1;
 export const HOVERATE_MASCOT_3D_MIN_SIZE_PX = 24;
 
 export const HOVERATE_MASCOT_3D_WEB_SRC = "/brand/mascot-3d-512.png";
-
-export const HOVERATE_MASCOT_3D_EXTENSION_SRC = "brand/mascot-3d-512.png";

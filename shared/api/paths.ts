@@ -1,7 +1,6 @@
 export const LOGIN_API_PATH = "/api/auth/login";
 export const REGISTER_API_PATH = "/api/auth/register";
 export const REFRESH_API_PATH = "/api/auth/refresh";
-export const AUTH_REFRESH_API_PATH = REFRESH_API_PATH;
 export const AUTH_REVOKE_API_PATH = "/api/auth/revoke";
 export const AUTH_ME_API_PATH = "/api/me";
 export const ACCURACY_API_PATH = "/api/accuracy";
