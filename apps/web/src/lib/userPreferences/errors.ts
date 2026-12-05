@@ -1,1 +1,0 @@
-export { METHOD_NOT_ALLOWED_ERROR } from "psp_course_work/shared/http/errors";

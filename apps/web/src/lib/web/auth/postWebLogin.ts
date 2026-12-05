@@ -1,0 +1,49 @@
+import { parseAuthTokenPairJson } from "hoverate/shared/auth/parseAuthTokenPairJson";
+import type { AuthTokenPairJsonFields } from "hoverate/shared/auth/parseAuthTokenPairJson";
+import { LOGIN_API_PATH } from "hoverate/shared/api/paths";
+import { JSON_REQUEST_HEADERS } from "hoverate/shared/http/jsonRequest";
+import { parseJsonObject } from "hoverate/shared/http/parseJsonObject";
+import { fetchNetworkFailure } from "hoverate/shared/result/fetchApiResult";
+import { okSuccess } from "hoverate/shared/result/okResult";
+
+import type {
+  PostWebLoginProps,
+  PostWebLoginResult,
+} from "./types/postWebLogin";
+
+export const postWebLogin = async (
+  props: PostWebLoginProps,
+): Promise<PostWebLoginResult> => {
+  const { email, password, loginPath, fetchImpl } = props;
+  const path = loginPath.length > 0 ? loginPath : LOGIN_API_PATH;
+
+  let response: Response;
+
+  try {
+    response = await fetchImpl(path, {
+      method: "POST",
+      headers: JSON_REQUEST_HEADERS,
+      body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+    });
+  } catch {
+    return fetchNetworkFailure();
+  }
+
+  const bodyText = await response.text();
+  const json = parseJsonObject<AuthTokenPairJsonFields>(bodyText);
+  const pair = parseAuthTokenPairJson(json);
+
+  if (response.status === 401) {
+    return { ok: false, kind: "invalid_credentials" };
+  }
+
+  if (response.status !== 200 || !pair.ok) {
+    return { ok: false, kind: "unexpected" };
+  }
+
+  return okSuccess({
+    token: pair.token,
+    refreshToken: pair.refreshToken,
+    accessExpiresAt: pair.accessExpiresAt,
+  });
+};

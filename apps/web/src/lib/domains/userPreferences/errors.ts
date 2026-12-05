@@ -1,0 +1,1 @@
+export { METHOD_NOT_ALLOWED_ERROR } from "hoverate/shared/http/errors";
