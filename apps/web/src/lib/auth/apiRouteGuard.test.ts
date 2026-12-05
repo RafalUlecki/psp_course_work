@@ -56,7 +56,10 @@ describe("API route auth guard", () => {
         const guarded =
           source.includes("requireAuth") ||
           source.includes("guardExtensionApiAccess") ||
-          source.includes("guardWatchlistApiAccess");
+          source.includes("guardWatchlistApiAccess") ||
+          source.includes("createSessionApiRouteHandlers") ||
+          source.includes("createExtensionApiRouteHandlers") ||
+          source.includes("guardExtensionApiFromRequest");
         return !guarded;
       })
       .map(toApiPath);
@@ -78,7 +81,11 @@ describe("API route auth guard", () => {
       if (watchlistUsesWebGuard(source)) {
         return false;
       }
-      return !source.includes("guardExtensionApiAccess");
+      return (
+        !source.includes("guardExtensionApiAccess") &&
+        !source.includes("createExtensionApiRouteHandlers") &&
+        !source.includes("guardExtensionApiFromRequest")
+      );
     });
 
     assert.deepEqual(missing, []);

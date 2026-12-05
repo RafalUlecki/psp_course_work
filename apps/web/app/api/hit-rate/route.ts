@@ -1,23 +1,19 @@
 import {
-  guardExtensionApiAccess,
-  isGuardExtensionApiAccessOk,
-} from "@/src/lib/auth/requireExtensionClient";
-import {
-  PROPHOVER_EXTENSION_KEY_HEADER,
-  PROPHOVER_EXTENSION_ORIGIN_HEADER,
-} from "@/src/lib/auth/types/requireExtensionClient";
+  buildExtensionCorsHeaders,
+  guardExtensionApiFromRequest,
+  jsonHttpResponse,
+} from "@/src/lib/http/extensionApiRoute";
 import { handleHitRateRequest } from "@/src/lib/hitRate/handleHitRateRequest";
 import {
   logShownPrediction,
   shouldLogHitRatePrediction,
 } from "@/src/lib/predictionLog/logShownPrediction";
+import { isGuardExtensionApiAccessOk } from "@/src/lib/auth/requireExtensionClient";
 import { withRateLimit } from "@/src/lib/rateLimit";
 
-const hitRateCorsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
-  "Access-Control-Allow-Headers": `Authorization, ${PROPHOVER_EXTENSION_KEY_HEADER}, ${PROPHOVER_EXTENSION_ORIGIN_HEADER}`,
-};
+const hitRateCorsHeaders = buildExtensionCorsHeaders({
+  allowMethods: "GET, OPTIONS",
+});
 
 export const OPTIONS = async (): Promise<Response> =>
   new Response(null, { status: 204, headers: hitRateCorsHeaders });
@@ -27,45 +23,31 @@ export const GET = async (request: Request): Promise<Response> =>
     request,
     responseHeaders: hitRateCorsHeaders,
     handler: async () => {
-  const url = new URL(request.url);
-  const auth = await guardExtensionApiAccess({
-    authorizationHeader: request.headers.get("authorization"),
-    prophoverKeyHeader: request.headers.get(PROPHOVER_EXTENSION_KEY_HEADER),
-    originHeader: request.headers.get("origin"),
-    extensionOriginHeader: request.headers.get(PROPHOVER_EXTENSION_ORIGIN_HEADER),
-    now: new Date(),
-    method: request.method,
-    pathname: url.pathname,
-  });
+      const url = new URL(request.url);
+      const auth = await guardExtensionApiFromRequest(request, url);
 
-  if (!isGuardExtensionApiAccessOk(auth)) {
-    return Response.json(auth.body, {
-      status: auth.status,
-      headers: hitRateCorsHeaders,
-    });
-  }
+      if (!isGuardExtensionApiAccessOk(auth)) {
+        return jsonHttpResponse(auth, hitRateCorsHeaders);
+      }
 
-  const result = await handleHitRateRequest({
-    searchParams: url.searchParams,
-    auth,
-  });
+      const result = await handleHitRateRequest({
+        searchParams: url.searchParams,
+        auth,
+      });
 
-  if (
-    result.status === 200 &&
-    result.body.n > 0 &&
-    !auth.skipped &&
-    shouldLogHitRatePrediction(url.searchParams)
-  ) {
-    void logShownPrediction({
-      userId: auth.userId,
-      body: result.body,
-      shownAt: new Date(),
-    });
-  }
+      if (
+        result.status === 200 &&
+        result.body.n > 0 &&
+        !auth.skipped &&
+        shouldLogHitRatePrediction(url.searchParams)
+      ) {
+        void logShownPrediction({
+          userId: auth.userId,
+          body: result.body,
+          shownAt: new Date(),
+        });
+      }
 
-  return Response.json(result.body, {
-    status: result.status,
-    headers: hitRateCorsHeaders,
-  });
+      return jsonHttpResponse(result, hitRateCorsHeaders);
     },
   });

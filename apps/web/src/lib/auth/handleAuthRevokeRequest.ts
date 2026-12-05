@@ -5,24 +5,28 @@ import type {
   AuthRevokeHttpResult,
   HandleAuthRevokeRequestProps,
 } from "./types/handleAuthRevokeRequest";
-import { unauthorizedResult } from "./unauthorizedResult";
+import {
+  isRequireAuthenticatedSessionOk,
+  requireAuthenticatedSession,
+} from "./requireAuthenticatedSession";
 
 export const handleAuthRevokeRequest = async (
   props: HandleAuthRevokeRequestProps,
   store: AuthTokenStore = prismaAuthTokenStore,
 ): Promise<AuthRevokeHttpResult> => {
   const { auth, now = new Date() } = props;
+  const session = requireAuthenticatedSession(auth);
 
-  if (auth.skipped) {
-    return unauthorizedResult();
+  if (!isRequireAuthenticatedSessionOk(session)) {
+    return session;
   }
 
-  const record = await store.findByTokenHash(auth.tokenHash);
+  const record = await store.findByTokenHash(session.tokenHash);
 
   if (record?.familyId !== null && record?.familyId !== undefined) {
     await store.revokeByFamilyId(record.familyId, now);
   } else {
-    await store.revokeByTokenHash(auth.tokenHash, now);
+    await store.revokeByTokenHash(session.tokenHash, now);
   }
 
   return jsonHttpOk(200, { revoked: true as const });

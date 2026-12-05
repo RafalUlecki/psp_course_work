@@ -1,5 +1,7 @@
-import { fetchDataOk } from "psp_course_work/shared/result/fetchDataResult";
-import { fetchBadResponseFailure } from "psp_course_work/shared/result/fetchKindResult";
+import {
+  fetchBadResponseFailure,
+  fetchDataOk,
+} from "psp_course_work/shared/result/fetchApiResult";
 
 import type { FetchJsonApiResult } from "./fetchJsonApiResult";
 

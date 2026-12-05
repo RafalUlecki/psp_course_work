@@ -1,10 +1,10 @@
 import { prismaUserStore } from "@/src/lib/auth/prismaUserStore";
 import type { UserStore } from "@/src/lib/auth/types/userStore";
 
+import { jsonHttpOk, notFoundJson } from "../http/jsonHttpResult";
+import { USER_NOT_FOUND_ERROR } from "./errors";
 import type { HandleMeRequestProps } from "./types/handleMeRequest";
 import type { MeHttpResult } from "./types/meApi";
-
-const NOT_FOUND_ERROR = "user_not_found";
 
 export const handleMeRequest = async (
   props: HandleMeRequestProps,
@@ -14,15 +14,12 @@ export const handleMeRequest = async (
   const user = await userStore.findById(auth.userId);
 
   if (user === null) {
-    return { status: 404, body: { error: NOT_FOUND_ERROR } };
+    return notFoundJson(USER_NOT_FOUND_ERROR);
   }
 
-  return {
-    status: 200,
-    body: {
-      email: user.email,
-      clientId: user.clientId,
-      role: user.role,
-    },
-  };
+  return jsonHttpOk(200, {
+    email: user.email,
+    clientId: user.clientId,
+    role: user.role,
+  });
 };

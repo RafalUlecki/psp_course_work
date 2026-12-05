@@ -1,0 +1,1 @@
+export const USER_NOT_FOUND_ERROR = "user_not_found" as const;

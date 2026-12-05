@@ -259,6 +259,10 @@ describe("requireAuth", () => {
   });
 });
 
+const optionsRequest = new Request("http://localhost/api/options", {
+  method: "OPTIONS",
+});
+
 describe("API OPTIONS handlers", () => {
   it("should return 204 from hit-rate OPTIONS without a token", async () => {
     const response = await hitRateOptions();
@@ -267,13 +271,13 @@ describe("API OPTIONS handlers", () => {
   });
 
   it("should return 204 from watchlist OPTIONS without a token", async () => {
-    const response = await watchlistOptions();
+    const response = await watchlistOptions(optionsRequest);
 
     assert.equal(response.status, 204);
   });
 
   it("should return 204 from revoke OPTIONS without a token", async () => {
-    const response = await revokeOptions();
+    const response = await revokeOptions(optionsRequest);
 
     assert.equal(response.status, 204);
   });
@@ -285,13 +289,13 @@ describe("API OPTIONS handlers", () => {
   });
 
   it("should return 204 from client-watchlists OPTIONS without a token", async () => {
-    const response = await clientWatchlistsOptions();
+    const response = await clientWatchlistsOptions(optionsRequest);
 
     assert.equal(response.status, 204);
   });
 
   it("should return 204 from trending-watchlists OPTIONS without a token", async () => {
-    const response = await trendingWatchlistsOptions();
+    const response = await trendingWatchlistsOptions(optionsRequest);
 
     assert.equal(response.status, 204);
   });

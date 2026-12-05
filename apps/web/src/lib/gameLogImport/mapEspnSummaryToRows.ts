@@ -1,4 +1,4 @@
-import type { GameVenue } from "../gameLogs/types/playerGame";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
 import { resolvePlayerId } from "../players/playerNameMap";
 import { ESPN_GAME_LOG_SOURCE } from "./constants";
 import { PROVIDER_SUMMARY_SHAPE_ERROR } from "./errors";

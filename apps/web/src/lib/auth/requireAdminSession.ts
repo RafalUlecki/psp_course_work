@@ -1,8 +1,11 @@
 import { forbiddenResult } from "./forbiddenResult";
 import { isAdminAuth } from "./isAdminAuth";
+import {
+  isRequireAuthenticatedSessionOk,
+  requireAuthenticatedSession,
+} from "./requireAuthenticatedSession";
 import type { RequireAuthSuccess } from "./types/requireAuth";
 import type { RequireAdminSessionResult } from "./types/requireAdminSession";
-import { unauthorizedResult } from "./unauthorizedResult";
 
 export const isRequireAdminSessionOk = (
   result: RequireAdminSessionResult,
@@ -12,17 +15,19 @@ export const isRequireAdminSessionOk = (
 export const requireAdminSession = (
   auth: RequireAuthSuccess,
 ): RequireAdminSessionResult => {
-  if (auth.skipped) {
-    return unauthorizedResult();
+  const session = requireAuthenticatedSession(auth);
+
+  if (!isRequireAuthenticatedSessionOk(session)) {
+    return session;
   }
 
-  if (!isAdminAuth(auth)) {
+  if (!isAdminAuth(session)) {
     return forbiddenResult();
   }
 
   return {
     ok: true,
-    userId: auth.userId,
-    clientId: auth.clientId,
+    userId: session.userId,
+    clientId: session.clientId,
   };
 };

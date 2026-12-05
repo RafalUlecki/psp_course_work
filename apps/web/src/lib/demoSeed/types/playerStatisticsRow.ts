@@ -1,4 +1,4 @@
-import type { GameVenue } from "../../gameLogs/types/playerGame";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
 
 export interface PlayerStatisticsRow {
   personId: number;

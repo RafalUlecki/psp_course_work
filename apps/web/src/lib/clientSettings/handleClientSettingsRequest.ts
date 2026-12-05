@@ -7,7 +7,10 @@ import {
   jsonHttpOk,
   methodNotAllowedJson,
 } from "../http/jsonHttpResult";
-import { unauthorizedResult } from "../auth/unauthorizedResult";
+import {
+  isRequireAuthenticatedSessionOk,
+  requireAuthenticatedSession,
+} from "../auth/requireAuthenticatedSession";
 import { DEFAULT_CLIENT_LAST_N } from "./constants";
 import { parseClientSettingsBody } from "./parseClientSettingsBody";
 import { prismaClientSettingsStore } from "./prismaClientSettingsStore";
@@ -34,13 +37,13 @@ const getForSession = async (
   props: HandleClientSettingsRequestProps,
   store: ClientSettingsStore,
 ): Promise<ClientSettingsHttpResult> => {
-  const { auth } = props;
+  const session = requireAuthenticatedSession(props.auth);
 
-  if (auth.skipped) {
-    return unauthorizedResult();
+  if (!isRequireAuthenticatedSessionOk(session)) {
+    return session;
   }
 
-  return readSettingsForClient(auth.clientId, store);
+  return readSettingsForClient(session.clientId, store);
 };
 
 const patchForAdmin = async (

@@ -1,10 +1,13 @@
-import { unauthorizedResult } from "../auth/unauthorizedResult";
 import {
   badRequestJson,
   jsonHttpOk,
   methodNotAllowedJson,
 } from "../http/jsonHttpResult";
-import { parseClientSettingsBody } from "../clientSettings/parseClientSettingsBody";
+import { parseDefaultLastNBody } from "../clientSettings/parseDefaultLastNBody";
+import {
+  isRequireAuthenticatedSessionOk,
+  requireAuthenticatedSession,
+} from "../auth/requireAuthenticatedSession";
 import { DEFAULT_USER_LAST_N } from "./constants";
 import { prismaUserPreferencesStore } from "./prismaUserPreferencesStore";
 import type { UserPreferencesHttpResult } from "./types/api";
@@ -30,32 +33,32 @@ const getForSession = async (
   props: HandleUserPreferencesRequestProps,
   store: UserPreferencesStore,
 ): Promise<UserPreferencesHttpResult> => {
-  const { auth } = props;
+  const session = requireAuthenticatedSession(props.auth);
 
-  if (auth.skipped) {
-    return unauthorizedResult();
+  if (!isRequireAuthenticatedSessionOk(session)) {
+    return session;
   }
 
-  return readPreferencesForUser(auth.userId, store);
+  return readPreferencesForUser(session.userId, store);
 };
 
 const patchForSession = async (
   props: HandleUserPreferencesRequestProps,
   store: UserPreferencesStore,
 ): Promise<UserPreferencesHttpResult> => {
-  const { auth, bodyText } = props;
+  const session = requireAuthenticatedSession(props.auth);
 
-  if (auth.skipped) {
-    return unauthorizedResult();
+  if (!isRequireAuthenticatedSessionOk(session)) {
+    return session;
   }
 
-  const parsed = parseClientSettingsBody({ bodyText });
+  const parsed = parseDefaultLastNBody({ bodyText: props.bodyText });
 
   if (!parsed.ok) {
     return badRequestJson(parsed.error);
   }
 
-  const row = await store.upsertByUserId(auth.userId, parsed.defaultLastN);
+  const row = await store.upsertByUserId(session.userId, parsed.defaultLastN);
 
   return jsonHttpOk(200, {
     userId: row.userId,

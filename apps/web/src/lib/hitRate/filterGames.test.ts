@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { GameVenue, PlayerGame } from "../gameLogs/types/playerGame";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
+
+import type { PlayerGame } from "../gameLogs/types/playerGame";
 import { sampleHitRateGames } from "./fixtures/sampleGames";
 import { filterGames } from "./filterGames";
 

@@ -1,4 +1,4 @@
-import { fetchNetworkFailure } from "psp_course_work/shared/result/fetchKindResult";
+import { fetchNetworkFailure } from "psp_course_work/shared/result/fetchApiResult";
 
 import type { FetchJsonApiResult } from "./fetchJsonApiResult";
 import { readJsonSuccessFromResponse } from "./readJsonSuccessFromResponse";

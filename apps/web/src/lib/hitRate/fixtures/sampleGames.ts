@@ -1,4 +1,6 @@
-import type { GameVenue, PlayerGame } from "../../gameLogs/types/playerGame";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
+
+import type { PlayerGame } from "../../gameLogs/types/playerGame";
 
 export const SAMPLE_HIT_RATE_PLAYER_ID = "1";
 

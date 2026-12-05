@@ -1,4 +1,4 @@
-import type { GameVenue } from "../../gameLogs/types/playerGame";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
 import type { StatKey } from "psp_course_work/shared/hitRate/statKey";
 
 export interface PredictionLogUpsertInput {

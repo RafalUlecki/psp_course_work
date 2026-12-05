@@ -2,7 +2,7 @@ import { parseAuthTokenPairJson } from "psp_course_work/shared/auth/parseAuthTok
 import type { AuthTokenPairJsonFields } from "psp_course_work/shared/auth/parseAuthTokenPairJson";
 import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
 import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
-import { fetchNetworkFailure } from "psp_course_work/shared/result/fetchKindResult";
+import { fetchNetworkFailure } from "psp_course_work/shared/result/fetchApiResult";
 import { okSuccess } from "psp_course_work/shared/result/okResult";
 
 import {

@@ -1,5 +1,7 @@
-import type { FetchBadResponseFailure } from "psp_course_work/shared/result/fetchKindResult";
-import type { FetchNetworkFailure } from "psp_course_work/shared/result/fetchKindResult";
+import type {
+  FetchBadResponseFailure,
+  FetchNetworkFailure,
+} from "psp_course_work/shared/result/fetchApiResult";
 
 export type FetchJsonApiResult<T> =
   | { ok: true; data: T }

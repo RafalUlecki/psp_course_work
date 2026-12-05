@@ -1,5 +1,8 @@
 import { forbiddenResult } from "../auth/forbiddenResult";
-import { unauthorizedResult } from "../auth/unauthorizedResult";
+import {
+  isRequireAuthenticatedSessionOk,
+  requireAuthenticatedSession,
+} from "../auth/requireAuthenticatedSession";
 import {
   badRequestJson,
   jsonHttpOk,
@@ -166,15 +169,15 @@ type ResolveWatchlistOwnerResult =
 const resolveWatchlistOwner = (
   props: HandleWatchlistRequestProps,
 ): ResolveWatchlistOwnerResult => {
-  const { auth } = props;
+  const session = requireAuthenticatedSession(props.auth);
 
-  if (auth.skipped) {
-    return { ok: false, result: unauthorizedResult() };
+  if (!isRequireAuthenticatedSessionOk(session)) {
+    return { ok: false, result: session };
   }
 
   return {
     ok: true,
-    owner: { userId: auth.userId, clientId: auth.clientId },
+    owner: { userId: session.userId, clientId: session.clientId },
   };
 };
 

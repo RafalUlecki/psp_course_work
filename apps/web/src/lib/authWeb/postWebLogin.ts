@@ -3,10 +3,8 @@ import type { AuthTokenPairJsonFields } from "psp_course_work/shared/auth/parseA
 import { LOGIN_API_PATH } from "psp_course_work/shared/api/paths";
 import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
 import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
-import { fetchNetworkFailure } from "psp_course_work/shared/result/fetchKindResult";
+import { fetchNetworkFailure } from "psp_course_work/shared/result/fetchApiResult";
 import { okSuccess } from "psp_course_work/shared/result/okResult";
-
-import { INVALID_CREDENTIALS_ERROR } from "@/src/lib/auth/errors";
 
 import type {
   PostWebLoginProps,
@@ -36,9 +34,6 @@ export const postWebLogin = async (
   const pair = parseAuthTokenPairJson(json);
 
   if (response.status === 401) {
-    if (json?.error === INVALID_CREDENTIALS_ERROR) {
-      return { ok: false, kind: "invalid_credentials" };
-    }
     return { ok: false, kind: "invalid_credentials" };
   }
 

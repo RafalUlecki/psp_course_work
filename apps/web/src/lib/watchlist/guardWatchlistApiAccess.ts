@@ -14,7 +14,10 @@ import type { AuthTokenStore } from "../auth/types/authTokenStore";
 import type { UserStore } from "../auth/types/userStore";
 import { prismaAuthTokenStore } from "../auth/prismaAuthTokenStore";
 import { prismaUserStore } from "../auth/prismaUserStore";
-import { unauthorizedResult } from "../auth/unauthorizedResult";
+import {
+  isRequireAuthenticatedSessionOk,
+  requireAuthenticatedSession,
+} from "../auth/requireAuthenticatedSession";
 
 export const guardWatchlistApiAccess = async (
   props: GuardExtensionApiAccessProps,
@@ -53,9 +56,11 @@ export const guardWatchlistApiAccess = async (
     return session;
   }
 
-  if (session.skipped) {
-    return unauthorizedResult();
+  const authenticated = requireAuthenticatedSession(session);
+
+  if (!isRequireAuthenticatedSessionOk(authenticated)) {
+    return authenticated;
   }
 
-  return session;
+  return authenticated;
 };

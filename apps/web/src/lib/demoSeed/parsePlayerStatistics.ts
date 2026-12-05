@@ -1,6 +1,6 @@
 import { parse } from "csv-parse/sync";
 
-import type { GameVenue } from "../gameLogs/types/playerGame";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
 import type { PlayerStatisticsRow } from "./types/playerStatisticsRow";
 
 const REQUIRED_COLUMNS = [
