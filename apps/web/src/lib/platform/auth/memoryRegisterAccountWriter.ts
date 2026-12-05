@@ -25,7 +25,6 @@ export const createMemoryRegisterAccountWriter = (
       id: randomUUID(),
       email: input.email,
       passwordHash: input.passwordHash,
-      clientId: randomUUID(),
       role: USER_ROLE_ADMIN,
     });
 

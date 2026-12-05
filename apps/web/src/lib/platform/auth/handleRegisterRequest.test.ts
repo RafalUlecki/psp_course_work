@@ -40,7 +40,6 @@ describe("handleRegisterRequest", () => {
       id: "existing-user",
       email: NEW_EMAIL,
       passwordHash: await hashPassword({ password: "other" }),
-      clientId: "client-1",
       role: "admin",
     });
     const registerWriter = createMemoryRegisterAccountWriter(userStore);

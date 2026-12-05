@@ -1,46 +1,42 @@
 import type { RequireAuthAuthenticated } from "../../platform/auth/types/requireAuth";
 import type { RequireAuthSkipped } from "../../platform/auth/types/requireAuth";
 import type { UserRole } from "hoverate/shared/auth/userRole";
-import {
-  TEST_CLIENT_A_ID,
-  TEST_CLIENT_A_NAME,
-  TEST_CLIENT_B_ID,
-  TEST_CLIENT_B_NAME,
-} from "../clients/constants";
 import { handleWatchlistRequest } from "./handleWatchlistRequest";
 import type { WatchlistHttpResult } from "./types/api";
 import type {
   WatchlistItemRecord,
-  WatchlistOwner,
   WatchlistStore,
 } from "./types/watchlistStore";
 
-export const CLIENT_A_PLAYER_ID = 203999;
-export const CLIENT_B_PLAYER_ID = 1629029;
+export const USER_A_PLAYER_ID = 203999;
+export const USER_B_PLAYER_ID = 1629029;
 export const SHARED_PLAYER_ID = 1630559;
-export const MEMBER_A_PLAYER_ID = 1628369;
+export const USER_A_MEMBER_PLAYER_ID = 1628369;
+
+const USER_A_ID = "user-a";
+const USER_B_ID = "user-b";
+const USER_A_MEMBER_ID = "user-a-member";
 
 interface MemoryStoreState {
   items: WatchlistItemRecord[];
 }
 
 export const authFor = (
-  clientId: string,
+  userId: string,
   role: UserRole = "admin",
 ): RequireAuthAuthenticated => ({
   ok: true,
   skipped: false,
-  userId: `user-${clientId}-${role}`,
-  clientId,
+  userId,
   role,
-  tokenHash: `hash-${clientId}-${role}`,
+  tokenHash: `hash-${userId}`,
 });
 
 export const skippedAuth: RequireAuthSkipped = { ok: true, skipped: true };
 
-export const USER_A_ADMIN = authFor(TEST_CLIENT_A_ID, "admin");
-export const USER_A_MEMBER = authFor(TEST_CLIENT_A_ID, "member");
-export const USER_B_ADMIN = authFor(TEST_CLIENT_B_ID, "admin");
+export const USER_A_ADMIN = authFor(USER_A_ID, "admin");
+export const USER_A_MEMBER = authFor(USER_A_MEMBER_ID, "member");
+export const USER_B_ADMIN = authFor(USER_B_ID, "admin");
 
 export const createMemoryStore = (props: {
   items?: WatchlistItemRecord[];
@@ -53,57 +49,30 @@ export const createMemoryStore = (props: {
   const playerIds = new Set(players);
   let nextId =
     state.items.reduce((max, item) => Math.max(max, item.id), 0) + 1;
-  const clients = [
-    { id: TEST_CLIENT_A_ID, name: TEST_CLIENT_A_NAME },
-    { id: TEST_CLIENT_B_ID, name: TEST_CLIENT_B_NAME },
-  ];
-  const belongsToOwner = (
-    item: WatchlistItemRecord,
-    owner: WatchlistOwner,
-  ): boolean =>
-    item.userId === owner.userId && item.clientId === owner.clientId;
 
   return {
-    findClientById: async (clientId) =>
-      clients.find((client) => client.id === clientId) ?? null,
     playerExists: async (playerId) => playerIds.has(playerId),
-    listByOwner: async (owner) =>
-      state.items.filter((item) => belongsToOwner(item, owner)),
-    listByClientId: async (clientId) =>
-      state.items.filter((item) => item.clientId === clientId),
-    countPlayersByClientId: async (clientId) => {
-      const counts = new Map<number, number>();
-      for (const item of state.items) {
-        if (item.clientId !== clientId) {
-          continue;
-        }
-        counts.set(item.playerId, (counts.get(item.playerId) ?? 0) + 1);
-      }
-      return [...counts.entries()].map(([playerId, count]) => ({
-        playerId,
-        count,
-      }));
-    },
-    findItem: async (owner, playerId) =>
+    listByOwner: async (userId) =>
+      state.items.filter((item) => item.userId === userId),
+    findItem: async (userId, playerId) =>
       state.items.find(
-        (item) => belongsToOwner(item, owner) && item.playerId === playerId,
+        (item) => item.userId === userId && item.playerId === playerId,
       ) ?? null,
     findItemById: async (id) =>
       state.items.find((item) => item.id === id) ?? null,
-    createItem: async (owner, playerId) => {
+    createItem: async (userId, playerId) => {
       const item = {
         id: nextId,
-        userId: owner.userId,
-        clientId: owner.clientId,
+        userId,
         playerId,
       };
       nextId += 1;
       state.items.push(item);
       return item;
     },
-    deleteItem: async (owner, playerId) => {
+    deleteItem: async (userId, playerId) => {
       const index = state.items.findIndex(
-        (item) => belongsToOwner(item, owner) && item.playerId === playerId,
+        (item) => item.userId === userId && item.playerId === playerId,
       );
       if (index === -1) {
         return false;
@@ -111,9 +80,9 @@ export const createMemoryStore = (props: {
       state.items.splice(index, 1);
       return true;
     },
-    deleteItemById: async (id, owner) => {
+    deleteItemById: async (id, userId) => {
       const index = state.items.findIndex(
-        (item) => item.id === id && belongsToOwner(item, owner),
+        (item) => item.id === id && item.userId === userId,
       );
       if (index === -1) {
         return false;
@@ -130,27 +99,24 @@ export const seededStore = (): WatchlistStore =>
       {
         id: 1,
         userId: USER_A_ADMIN.userId,
-        clientId: TEST_CLIENT_A_ID,
-        playerId: CLIENT_A_PLAYER_ID,
+        playerId: USER_A_PLAYER_ID,
       },
       {
         id: 2,
         userId: USER_B_ADMIN.userId,
-        clientId: TEST_CLIENT_B_ID,
-        playerId: CLIENT_B_PLAYER_ID,
+        playerId: USER_B_PLAYER_ID,
       },
       {
         id: 3,
         userId: USER_A_MEMBER.userId,
-        clientId: TEST_CLIENT_A_ID,
-        playerId: MEMBER_A_PLAYER_ID,
+        playerId: USER_A_MEMBER_PLAYER_ID,
       },
     ],
     players: [
-      CLIENT_A_PLAYER_ID,
-      CLIENT_B_PLAYER_ID,
+      USER_A_PLAYER_ID,
+      USER_B_PLAYER_ID,
       SHARED_PLAYER_ID,
-      MEMBER_A_PLAYER_ID,
+      USER_A_MEMBER_PLAYER_ID,
     ],
   });
 

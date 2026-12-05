@@ -8,7 +8,6 @@ export const prismaAuthTokenStore: AuthTokenStore = {
       data: {
         id: record.id,
         userId: record.userId,
-        clientId: record.clientId,
         tokenHash: record.tokenHash,
         kind: record.kind,
         familyId: record.familyId,

@@ -28,6 +28,5 @@ export const requireAdminSession = (
   return {
     ok: true,
     userId: session.userId,
-    clientId: session.clientId,
   };
 };

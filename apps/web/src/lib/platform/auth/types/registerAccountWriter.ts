@@ -3,7 +3,6 @@ import type { UserRecord } from "./userStore";
 export interface RegisterAccountInput {
   email: string;
   passwordHash: string;
-  clientName: string;
 }
 
 export type RegisterAccountResult =

@@ -8,7 +8,6 @@ import type { AuthTokenKind } from "./types/authTokenKind";
 interface PrismaAuthTokenRow {
   id: string;
   userId: string;
-  clientId: string;
   tokenHash: string;
   kind: string | null;
   familyId: string | null;
@@ -30,7 +29,6 @@ export const mapAuthTokenRecord = (
 ): AuthTokenRecord => ({
   id: row.id,
   userId: row.userId,
-  clientId: row.clientId,
   tokenHash: row.tokenHash,
   kind: toAuthTokenKind(row.kind),
   familyId: row.familyId,

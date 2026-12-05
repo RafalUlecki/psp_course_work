@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { TEST_CLIENT_A_ID } from "../clients/constants";
 import { createToken } from "../../platform/auth/createToken";
 import { UNAUTHORIZED_ERROR } from "../../platform/auth/errors";
 import { createMemoryAuthTokenStore } from "../../platform/auth/memoryAuthTokenStore";
@@ -30,11 +29,10 @@ describe("guardWatchlistApiAccess", () => {
       id: randomUUID(),
       email: "member-a@test.local",
       passwordHash: await hashPassword({ password: "password" }),
-      clientId: TEST_CLIENT_A_ID,
       role: "member",
     });
     const rawToken = await createToken(
-      { userId: user.id, clientId: user.clientId, now: NOW, ttlDays: 14 },
+      { userId: user.id, now: NOW, ttlDays: 14 },
       tokenStore,
     );
 
@@ -56,9 +54,9 @@ describe("guardWatchlistApiAccess", () => {
 
     assert.deepEqual(
       "skipped" in result && result.skipped === false
-        ? { userId: result.userId, clientId: result.clientId }
+        ? { userId: result.userId, role: result.role }
         : result,
-      { userId: user.id, clientId: TEST_CLIENT_A_ID },
+      { userId: user.id, role: "member" },
     );
   });
 
@@ -69,11 +67,10 @@ describe("guardWatchlistApiAccess", () => {
       id: randomUUID(),
       email: "member-b@test.local",
       passwordHash: await hashPassword({ password: "password" }),
-      clientId: TEST_CLIENT_A_ID,
       role: "member",
     });
     const rawToken = await createToken(
-      { userId: user.id, clientId: user.clientId, now: NOW, ttlDays: 14 },
+      { userId: user.id, now: NOW, ttlDays: 14 },
       tokenStore,
     );
 
@@ -95,9 +92,9 @@ describe("guardWatchlistApiAccess", () => {
 
     assert.deepEqual(
       "skipped" in result && result.skipped === false
-        ? { userId: result.userId, clientId: result.clientId }
+        ? { userId: result.userId, role: result.role }
         : result,
-      { userId: user.id, clientId: TEST_CLIENT_A_ID },
+      { userId: user.id, role: "member" },
     );
   });
 

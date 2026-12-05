@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 
 import { UNAUTHORIZED_ERROR } from "../../platform/auth/errors";
 import type { RequireAuthSkipped } from "../../platform/auth/types/requireAuth";
-import { TEST_CLIENT_A_ID } from "../clients/constants";
 import { createMemoryUserPreferencesStore } from "./memoryUserPreferencesStore";
 import { handleUserPreferencesRequest } from "./handleUserPreferencesRequest";
 
@@ -13,7 +12,6 @@ const memberAuth = {
   ok: true as const,
   skipped: false as const,
   userId: "user-a-member",
-  clientId: TEST_CLIENT_A_ID,
   role: "member" as const,
   tokenHash: "hash-member",
 };
@@ -22,7 +20,6 @@ const adminAuth = {
   ok: true as const,
   skipped: false as const,
   userId: "user-a-admin",
-  clientId: TEST_CLIENT_A_ID,
   role: "admin" as const,
   tokenHash: "hash-admin",
 };
@@ -102,7 +99,7 @@ describe("handleUserPreferencesRequest", () => {
     });
   });
 
-  it("should keep admin and member preferences isolated on the same client", async () => {
+  it("should keep admin and member preferences isolated per user", async () => {
     const store = createMemoryUserPreferencesStore();
     await handleUserPreferencesRequest(
       {

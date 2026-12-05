@@ -21,28 +21,27 @@ import type { HandleWatchlistRequestProps } from "./types/handleWatchlistRequest
 import type { WatchlistOwner, WatchlistStore } from "./types/watchlistStore";
 
 const listForOwner = async (
-  owner: WatchlistOwner,
+  userId: WatchlistOwner,
   store: WatchlistStore,
 ): Promise<WatchlistHttpResult> => {
-  const rows = await store.listByOwner(owner);
+  const rows = await store.listByOwner(userId);
 
   return jsonHttpOk(200, {
-    userId: owner.userId,
-    clientId: owner.clientId,
+    userId,
     items: rows.map((row) => ({ id: row.id, playerId: row.playerId })),
   });
 };
 
 const itemBelongsToOwner = (
-  item: { userId: string; clientId: string },
-  owner: WatchlistOwner,
-): boolean => item.userId === owner.userId && item.clientId === owner.clientId;
+  item: { userId: string },
+  userId: WatchlistOwner,
+): boolean => item.userId === userId;
 
 const getItemForOwner = async (
-  props: { owner: WatchlistOwner; searchParams: URLSearchParams },
+  props: { userId: WatchlistOwner; searchParams: URLSearchParams },
   store: WatchlistStore,
 ): Promise<WatchlistHttpResult> => {
-  const { owner, searchParams } = props;
+  const { userId, searchParams } = props;
   const parsed = parseWatchlistItemIdQuery({ searchParams });
 
   if (!parsed.ok) {
@@ -54,23 +53,22 @@ const getItemForOwner = async (
     return notFoundJson(WATCHLIST_ITEM_NOT_FOUND_ERROR);
   }
 
-  if (!itemBelongsToOwner(item, owner)) {
+  if (!itemBelongsToOwner(item, userId)) {
     return forbiddenResult();
   }
 
   return jsonHttpOk(200, {
     userId: item.userId,
-    clientId: item.clientId,
     id: item.id,
     playerId: item.playerId,
   });
 };
 
 const addForOwner = async (
-  props: { owner: WatchlistOwner; bodyText: string },
+  props: { userId: WatchlistOwner; bodyText: string },
   store: WatchlistStore,
 ): Promise<WatchlistHttpResult> => {
-  const { owner, bodyText } = props;
+  const { userId, bodyText } = props;
   const parsed = parseWatchlistPlayerIdBody({ bodyText });
 
   if (!parsed.ok) {
@@ -82,51 +80,48 @@ const addForOwner = async (
     return badRequestJson(PLAYER_NOT_FOUND_ERROR);
   }
 
-  const existing = await store.findItem(owner, parsed.playerId);
+  const existing = await store.findItem(userId, parsed.playerId);
   if (existing !== null) {
     return jsonHttpOk(200, {
-      userId: owner.userId,
-      clientId: owner.clientId,
+      userId,
       playerId: parsed.playerId,
       id: existing.id,
     });
   }
 
-  const created = await store.createItem(owner, parsed.playerId);
+  const created = await store.createItem(userId, parsed.playerId);
 
   return jsonHttpOk(201, {
-    userId: owner.userId,
-    clientId: owner.clientId,
+    userId,
     playerId: parsed.playerId,
     id: created.id,
   });
 };
 
 const removeByPlayerId = async (
-  props: { owner: WatchlistOwner; searchParams: URLSearchParams },
+  props: { userId: WatchlistOwner; searchParams: URLSearchParams },
   store: WatchlistStore,
 ): Promise<WatchlistHttpResult> => {
-  const { owner, searchParams } = props;
+  const { userId, searchParams } = props;
   const parsed = parseWatchlistPlayerIdQuery({ searchParams });
 
   if (!parsed.ok) {
     return badRequestJson(parsed.error);
   }
 
-  await store.deleteItem(owner, parsed.playerId);
+  await store.deleteItem(userId, parsed.playerId);
 
   return jsonHttpOk(200, {
-    userId: owner.userId,
-    clientId: owner.clientId,
+    userId,
     playerId: parsed.playerId,
   });
 };
 
 const removeByItemId = async (
-  props: { owner: WatchlistOwner; searchParams: URLSearchParams },
+  props: { userId: WatchlistOwner; searchParams: URLSearchParams },
   store: WatchlistStore,
 ): Promise<WatchlistHttpResult> => {
-  const { owner, searchParams } = props;
+  const { userId, searchParams } = props;
   const parsed = parseWatchlistItemIdQuery({ searchParams });
 
   if (!parsed.ok) {
@@ -138,15 +133,14 @@ const removeByItemId = async (
     return notFoundJson(WATCHLIST_ITEM_NOT_FOUND_ERROR);
   }
 
-  if (!itemBelongsToOwner(item, owner)) {
+  if (!itemBelongsToOwner(item, userId)) {
     return forbiddenResult();
   }
 
-  await store.deleteItemById(item.id, owner);
+  await store.deleteItemById(item.id, userId);
 
   return jsonHttpOk(200, {
-    userId: owner.userId,
-    clientId: owner.clientId,
+    userId,
     id: item.id,
     playerId: item.playerId,
   });
@@ -154,7 +148,7 @@ const removeByItemId = async (
 
 interface ResolvedWatchlistOwner {
   ok: true;
-  owner: WatchlistOwner;
+  userId: WatchlistOwner;
 }
 
 interface UnresolvedWatchlistOwner {
@@ -177,7 +171,7 @@ const resolveWatchlistOwner = (
 
   return {
     ok: true,
-    owner: { userId: session.userId, clientId: session.clientId },
+    userId: session.userId,
   };
 };
 
@@ -192,24 +186,24 @@ export const handleWatchlistRequest = async (
     return resolved.result;
   }
 
-  const { owner } = resolved;
+  const { userId } = resolved;
 
   if (method === "GET") {
     if (searchParams.get("id") !== null) {
-      return getItemForOwner({ owner, searchParams }, store);
+      return getItemForOwner({ userId, searchParams }, store);
     }
-    return listForOwner(owner, store);
+    return listForOwner(userId, store);
   }
 
   if (method === "POST") {
-    return addForOwner({ owner, bodyText }, store);
+    return addForOwner({ userId, bodyText }, store);
   }
 
   if (method === "DELETE") {
     if (searchParams.get("id") !== null) {
-      return removeByItemId({ owner, searchParams }, store);
+      return removeByItemId({ userId, searchParams }, store);
     }
-    return removeByPlayerId({ owner, searchParams }, store);
+    return removeByPlayerId({ userId, searchParams }, store);
   }
 
   return methodNotAllowedJson();

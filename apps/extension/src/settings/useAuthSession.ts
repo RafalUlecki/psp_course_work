@@ -7,12 +7,10 @@ import {
 import { readAuthSessionExpired, readAuthToken } from "../auth/authTokenStorage";
 import type { MeProfile } from "../auth/types/meProfile";
 import { requestFetchProfile } from "../auth/requestAuthRuntime";
-import { DEFAULT_CLIENT_ID } from "./constants";
 
 export interface AuthSessionState {
   signedIn: boolean;
   sessionExpired: boolean;
-  clientId: string;
   profile: MeProfile | null;
   profileLoading: boolean;
 }
@@ -20,7 +18,6 @@ export interface AuthSessionState {
 const initialAuthState = (): AuthSessionState => ({
   signedIn: false,
   sessionExpired: false,
-  clientId: DEFAULT_CLIENT_ID,
   profile: null,
   profileLoading: false,
 });
@@ -38,7 +35,6 @@ export const useAuthSession = (): AuthSessionState => {
         ...previous,
         signedIn,
         sessionExpired: sessionExpired && !signedIn,
-        clientId: DEFAULT_CLIENT_ID,
         profile: signedIn ? previous.profile : null,
         profileLoading: signedIn && previous.profile === null,
       }));
@@ -54,7 +50,6 @@ export const useAuthSession = (): AuthSessionState => {
           ...previous,
           profile: response.profile,
           profileLoading: false,
-          clientId: response.profile?.clientId ?? DEFAULT_CLIENT_ID,
         }));
         return;
       }

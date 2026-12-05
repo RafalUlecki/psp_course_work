@@ -7,13 +7,12 @@ import { hashPassword } from "@/src/lib/platform/auth/passwordHash";
 import { handleMeRequest } from "./handleMeRequest";
 
 describe("handleMeRequest", () => {
-  it("should return email clientId and role when the user exists", async () => {
+  it("should return email and role when the user exists", async () => {
     const userStore = createMemoryUserStore();
     await userStore.insert({
       id: "user-1",
       email: "me@example.com",
       passwordHash: await hashPassword({ password: "secret" }),
-      clientId: "client-1",
       role: "admin",
     });
 
@@ -23,7 +22,6 @@ describe("handleMeRequest", () => {
           ok: true,
           skipped: false,
           userId: "user-1",
-          clientId: "client-1",
           role: "admin",
           tokenHash: "hash",
         },

@@ -1,5 +1,5 @@
 import { prisma } from "../../prisma";
-import { toDefaultLastN } from "../clientSettings/constants";
+import { toDefaultLastN } from "./constants";
 import type { UserPreferencesStore } from "./types/userPreferencesStore";
 
 export const prismaUserPreferencesStore: UserPreferencesStore = {

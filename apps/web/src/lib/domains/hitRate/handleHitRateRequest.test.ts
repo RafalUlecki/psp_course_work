@@ -6,9 +6,8 @@ import type {
   RequireAuthSkipped,
 } from "../../platform/auth/types/requireAuth";
 import type { UserRole } from "hoverate/shared/auth/userRole";
-import { createMemoryClientSettingsStore } from "../clientSettings/memoryClientSettingsStore";
-import type { ClientSettingsStore } from "../clientSettings/types/clientSettingsStore";
-import { TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../clients/constants";
+import { createMemoryUserPreferencesStore } from "../userPreferences/memoryUserPreferencesStore";
+import type { UserPreferencesStore } from "../userPreferences/types/userPreferencesStore";
 import {
   SAMPLE_HIT_RATE_PLAYER_ID,
   sampleHitRateGames,
@@ -16,6 +15,9 @@ import {
 import { getHitRate } from "./getHitRate";
 import { handleHitRateRequest } from "./handleHitRateRequest";
 import type { GameLogLoader } from "./types/getHitRate";
+
+const USER_A_ID = "user-a";
+const USER_B_ID = "user-b";
 
 const requiredParams = new URLSearchParams({
   playerId: SAMPLE_HIT_RATE_PLAYER_ID,
@@ -37,30 +39,29 @@ const nullLastUpdatedAt = async (): Promise<string | null> => null;
 const skippedAuth: RequireAuthSkipped = { ok: true, skipped: true };
 
 const authFor = (
-  clientId: string,
+  userId: string,
   role: UserRole,
 ): RequireAuthAuthenticated => ({
   ok: true,
   skipped: false,
-  userId: `user-${clientId}-${role}`,
-  clientId,
+  userId,
   role,
-  tokenHash: `hash-${clientId}-${role}`,
+  tokenHash: `hash-${userId}-${role}`,
 });
 
-const seededSettings = (): ClientSettingsStore =>
-  createMemoryClientSettingsStore([
-    { clientId: TEST_CLIENT_A_ID, defaultLastN: 10 },
-    { clientId: TEST_CLIENT_B_ID, defaultLastN: 10 },
+const seededPreferences = (): UserPreferencesStore =>
+  createMemoryUserPreferencesStore([
+    { userId: USER_A_ID, defaultLastN: 10 },
+    { userId: USER_B_ID, defaultLastN: 10 },
   ]);
 
 const hitRateN = async (
-  clientId: string,
-  store: ClientSettingsStore,
+  userId: string,
+  store: UserPreferencesStore,
   searchParams: URLSearchParams = hitRateParamsWithoutLastN,
 ): Promise<number | null> => {
   const result = await handleHitRateRequest(
-    { searchParams, auth: authFor(clientId, "admin") },
+    { searchParams, auth: authFor(userId, "admin") },
     loadFixtureGames,
     store,
     nullLastUpdatedAt,
@@ -87,37 +88,37 @@ describe("handleHitRateRequest", () => {
   });
 
   it("should use query lastN when the request includes lastN", async () => {
-    const store = createMemoryClientSettingsStore([
-      { clientId: TEST_CLIENT_A_ID, defaultLastN: 5 },
+    const store = createMemoryUserPreferencesStore([
+      { userId: USER_A_ID, defaultLastN: 5 },
     ]);
-    const n = await hitRateN(TEST_CLIENT_A_ID, store, requiredParams);
+    const n = await hitRateN(USER_A_ID, store, requiredParams);
 
     assert.equal(n, 10);
   });
 
-  it("should apply the client defaultLastN when lastN is omitted", async () => {
-    const store = createMemoryClientSettingsStore([
-      { clientId: TEST_CLIENT_A_ID, defaultLastN: 5 },
+  it("should apply the user defaultLastN when lastN is omitted", async () => {
+    const store = createMemoryUserPreferencesStore([
+      { userId: USER_A_ID, defaultLastN: 5 },
     ]);
-    const n = await hitRateN(TEST_CLIENT_A_ID, store);
+    const n = await hitRateN(USER_A_ID, store);
 
     assert.equal(n, 5);
   });
 
-  it("should return a different hit-rate n for client A after A's defaultLastN changes", async () => {
-    const store = seededSettings();
-    const before = await hitRateN(TEST_CLIENT_A_ID, store);
-    await store.upsertByClientId(TEST_CLIENT_A_ID, 5);
-    const after = await hitRateN(TEST_CLIENT_A_ID, store);
+  it("should return a different hit-rate n for user A after A's defaultLastN changes", async () => {
+    const store = seededPreferences();
+    const before = await hitRateN(USER_A_ID, store);
+    await store.upsertByUserId(USER_A_ID, 5);
+    const after = await hitRateN(USER_A_ID, store);
 
     assert.deepEqual({ before, after }, { before: 10, after: 5 });
   });
 
-  it("should return the same hit-rate n for client B after A's defaultLastN changes", async () => {
-    const store = seededSettings();
-    const before = await hitRateN(TEST_CLIENT_B_ID, store);
-    await store.upsertByClientId(TEST_CLIENT_A_ID, 5);
-    const after = await hitRateN(TEST_CLIENT_B_ID, store);
+  it("should return the same hit-rate n for user B after A's defaultLastN changes", async () => {
+    const store = seededPreferences();
+    const before = await hitRateN(USER_B_ID, store);
+    await store.upsertByUserId(USER_A_ID, 5);
+    const after = await hitRateN(USER_B_ID, store);
 
     assert.deepEqual({ before, after }, { before: 10, after: 10 });
   });

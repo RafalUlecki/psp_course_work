@@ -16,12 +16,6 @@ import type {
 } from "./types/handleRegisterRequest";
 import type { RegisterAccountWriter } from "./types/registerAccountWriter";
 
-const clientNameFromEmail = (email: string): string => {
-  const localPart = email.split("@")[0] ?? email;
-  const trimmed = localPart.trim();
-  return trimmed.length > 0 ? trimmed : email;
-};
-
 export const handleRegisterRequest = async (
   props: HandleRegisterRequestProps,
   registerAccountWriter: RegisterAccountWriter = prismaRegisterAccountWriter,
@@ -38,7 +32,6 @@ export const handleRegisterRequest = async (
   const registered = await registerAccountWriter.registerAccount({
     email: parsed.email,
     passwordHash,
-    clientName: clientNameFromEmail(parsed.email),
   });
 
   if (!registered.ok) {
@@ -48,7 +41,6 @@ export const handleRegisterRequest = async (
   const pair = await createAuthTokenPair(
     {
       userId: registered.user.id,
-      clientId: registered.user.clientId,
       now,
     },
     tokenStore,

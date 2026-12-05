@@ -1,6 +1,5 @@
 export interface CreateAuthTokenPairProps {
   userId: string;
-  clientId: string;
   now?: Date;
   accessTtlMinutes?: number;
   refreshTtlDays?: number;

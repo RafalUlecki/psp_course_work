@@ -50,7 +50,6 @@ export const handleRefreshRequest = async (
   const pair = await createAuthTokenPair(
     {
       userId: record.userId,
-      clientId: record.clientId,
       now,
       familyId,
     },

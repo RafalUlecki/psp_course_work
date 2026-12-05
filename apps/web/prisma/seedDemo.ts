@@ -5,10 +5,6 @@ import { PrismaClient, Venue } from "@prisma/client";
 
 import { DEV_USERS } from "../src/lib/platform/auth/devUsers";
 import {
-  TEST_CLIENT_A_ID,
-  TEST_CLIENT_B_ID,
-} from "../src/lib/domains/clients/constants";
-import {
   DEMO_CSV_RELATIVE_PATH,
   DEMO_CSV_SOURCE,
 } from "../src/lib/tooling/demoSeed/constants/demoSeedConstants";
@@ -29,7 +25,6 @@ import {
 import { seedDemoPredictionLogs } from "./seedDemoPredictionLogs";
 import { seedDevUsers } from "./seedDevUsers";
 import { seedDevWatchlistItems } from "./seedDevWatchlistItems";
-import { seedTestClients } from "./seedTestClients";
 
 const SEED_DIR = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.resolve(SEED_DIR, "..");
@@ -356,12 +351,8 @@ const printSummary = (props: {
       `Skipped players.json (directory not found: ${path.dirname(PLAYERS_JSON_PATH)})`,
     );
   }
-  console.log(`Clients upserted: ${TEST_CLIENT_A_ID}, ${TEST_CLIENT_B_ID}`);
   console.log(
-    `Client settings upserted: defaultLastN=10 for ${TEST_CLIENT_A_ID} and ${TEST_CLIENT_B_ID}`,
-  );
-  console.log(
-    `Dev users upserted: ${DEV_USERS.map((user) => `${user.email} (${user.clientId} ${user.role})`).join(", ")}`,
+    `Dev users upserted: ${DEV_USERS.map((user) => `${user.email} (${user.role})`).join(", ")}`,
   );
   console.log("Dev passwords: see README (hash only is stored in the database).");
   console.log(
@@ -413,7 +404,6 @@ const main = async (): Promise<void> => {
     prisma,
   );
   const wrotePlayersJson = writePlayersJson(players);
-  await seedTestClients({ db: prisma });
   await seedDevUsers({ db: prisma });
   await seedDevWatchlistItems({ db: prisma, playerIds });
   const demoPredictions = await seedDemoPredictionLogs({ db: prisma });

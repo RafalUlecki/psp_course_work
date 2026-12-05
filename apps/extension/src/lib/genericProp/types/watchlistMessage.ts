@@ -5,7 +5,7 @@ export interface WatchlistItemDto {
 }
 
 export interface WatchlistListBody {
-  clientId: string;
+  userId: string;
   items: WatchlistItemDto[];
 }
 
@@ -25,8 +25,9 @@ export type WatchlistRequestMessage =
   | WatchlistMutateMessage;
 
 export interface WatchlistMutationBody {
-  clientId: string;
+  userId: string;
   playerId: number;
+  id?: number;
 }
 
 export interface WatchlistRequestSuccess {

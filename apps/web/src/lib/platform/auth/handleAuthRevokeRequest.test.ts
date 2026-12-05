@@ -3,7 +3,6 @@ import { describe, it } from "node:test";
 
 import { randomUUID } from "node:crypto";
 
-import { TEST_CLIENT_A_ID } from "../../domains/clients/constants";
 import { createToken } from "./createToken";
 import { UNAUTHORIZED_ERROR } from "./errors";
 import { handleAuthRevokeRequest } from "./handleAuthRevokeRequest";
@@ -27,11 +26,10 @@ const createAuthenticated = async () => {
     id: randomUUID(),
     email: "admin-a@test.local",
     passwordHash: await hashPassword({ password: "password" }),
-    clientId: TEST_CLIENT_A_ID,
     role: "admin",
   });
   const rawToken = await createToken(
-    { userId: user.id, clientId: user.clientId, now: NOW, ttlDays: 14 },
+    { userId: user.id, now: NOW, ttlDays: 14 },
     store,
   );
   const auth = await requireAuth(

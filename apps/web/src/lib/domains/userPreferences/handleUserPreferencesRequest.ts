@@ -3,7 +3,7 @@ import {
   jsonHttpOk,
   methodNotAllowedJson,
 } from "../../platform/http/jsonHttpResult";
-import { parseDefaultLastNBody } from "../clientSettings/parseDefaultLastNBody";
+import { parseDefaultLastNBody } from "./parseDefaultLastNBody";
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,

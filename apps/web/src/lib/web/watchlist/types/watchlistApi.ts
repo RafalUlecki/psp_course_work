@@ -5,6 +5,5 @@ export interface WatchlistItemDto {
 
 export interface WatchlistListBody {
   userId: string;
-  clientId: string;
   items: WatchlistItemDto[];
 }

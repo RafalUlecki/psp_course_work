@@ -20,7 +20,6 @@ describe("requireAuthenticatedSession", () => {
       ok: true,
       skipped: false,
       userId: "user-1",
-      clientId: "client-1",
       role: USER_ROLE_ADMIN,
       tokenHash: "hash",
     });

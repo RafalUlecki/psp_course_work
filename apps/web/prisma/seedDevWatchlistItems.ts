@@ -40,7 +40,7 @@ export const seedDevWatchlistItems = async (
   for (const email of ownerEmails) {
     const user = await db.user.findUnique({
       where: { email },
-      select: { id: true, clientId: true },
+      select: { id: true },
     });
 
     if (user === null) {
@@ -53,7 +53,6 @@ export const seedDevWatchlistItems = async (
       },
       create: {
         userId: user.id,
-        clientId: user.clientId,
         playerId,
       },
       update: {},

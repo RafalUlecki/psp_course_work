@@ -2,7 +2,6 @@ import type { UserRole } from "hoverate/shared/auth/userRole";
 
 export interface MeResponseBody {
   email: string;
-  clientId: string;
   role: UserRole;
 }
 

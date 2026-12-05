@@ -14,7 +14,6 @@ export interface RequireAuthAuthenticated {
   ok: true;
   skipped: false;
   userId: string;
-  clientId: string;
   role: UserRole;
   tokenHash: string;
 }

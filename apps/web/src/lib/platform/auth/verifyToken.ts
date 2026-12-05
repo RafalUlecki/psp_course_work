@@ -41,7 +41,6 @@ export const verifyToken = async (
 
   return okSuccess({
     userId: record.userId,
-    clientId: record.clientId,
     tokenHash: record.tokenHash,
   });
 };

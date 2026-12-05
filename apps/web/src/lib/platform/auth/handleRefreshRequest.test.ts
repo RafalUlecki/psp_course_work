@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { TEST_CLIENT_A_ID } from "../../domains/clients/constants";
 import { MS_PER_MINUTE } from "./constants";
 import { createAuthTokenPair } from "./createAuthTokenPair";
 import { handleAuthRevokeRequest } from "./handleAuthRevokeRequest";
@@ -25,13 +24,11 @@ const seedPair = async () => {
     id: randomUUID(),
     email: "member@test.local",
     passwordHash: await hashPassword({ password: "password" }),
-    clientId: TEST_CLIENT_A_ID,
     role: "member",
   });
   const pair = await createAuthTokenPair(
     {
       userId: user.id,
-      clientId: user.clientId,
       now: NOW,
       accessTtlMinutes: 15,
       refreshTtlDays: 30,

@@ -3,7 +3,6 @@ import type { AuthTokenKind } from "./authTokenKind";
 export interface AuthTokenRecord {
   id: string;
   userId: string;
-  clientId: string;
   tokenHash: string;
   kind: AuthTokenKind | null;
   familyId: string | null;

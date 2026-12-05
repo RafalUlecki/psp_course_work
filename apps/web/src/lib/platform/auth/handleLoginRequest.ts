@@ -53,7 +53,6 @@ export const handleLoginRequest = async (
   const pair = await createAuthTokenPair(
     {
       userId: user.id,
-      clientId: user.clientId,
       now,
     },
     tokenStore,

@@ -4,24 +4,24 @@ import { describe, it } from "node:test";
 import { FORBIDDEN_ERROR } from "../../platform/auth/errors";
 import { handleWatchlistRequest } from "./handleWatchlistRequest";
 import {
-  CLIENT_A_PLAYER_ID,
-  MEMBER_A_PLAYER_ID,
   SHARED_PLAYER_ID,
   USER_A_ADMIN,
   USER_A_MEMBER,
+  USER_A_MEMBER_PLAYER_ID,
+  USER_A_PLAYER_ID,
   listPlayerIds,
   listRequest,
   seededStore,
 } from "./handleWatchlistRequest.testFixtures";
 
-describe("watchlist same-client user isolation", () => {
-  it("should omit A1 items when A2 lists in the same client", async () => {
+describe("watchlist user-to-user isolation", () => {
+  it("should omit user A admin items when user A member lists", async () => {
     const result = await listRequest(USER_A_MEMBER, seededStore());
 
-    assert.deepEqual(listPlayerIds(result), [MEMBER_A_PLAYER_ID]);
+    assert.deepEqual(listPlayerIds(result), [USER_A_MEMBER_PLAYER_ID]);
   });
 
-  it("should return 403 when A2 reads A1's watchlist item id", async () => {
+  it("should return 403 when user A member reads user A admin watchlist item id", async () => {
     const result = await handleWatchlistRequest(
       {
         method: "GET",
@@ -39,7 +39,7 @@ describe("watchlist same-client user isolation", () => {
     });
   });
 
-  it("should return 403 when A2 deletes A1's watchlist item id", async () => {
+  it("should return 403 when user A member deletes user A admin watchlist item id", async () => {
     const result = await handleWatchlistRequest(
       {
         method: "DELETE",
@@ -57,7 +57,7 @@ describe("watchlist same-client user isolation", () => {
     });
   });
 
-  it("should keep A1's items when A2 deletes A1's watchlist item id", async () => {
+  it("should keep user A admin items when user A member deletes admin watchlist item id", async () => {
     const store = seededStore();
     await handleWatchlistRequest(
       {
@@ -71,10 +71,10 @@ describe("watchlist same-client user isolation", () => {
     );
     const result = await listRequest(USER_A_ADMIN, store);
 
-    assert.deepEqual(listPlayerIds(result), [CLIENT_A_PLAYER_ID]);
+    assert.deepEqual(listPlayerIds(result), [USER_A_PLAYER_ID]);
   });
 
-  it("should omit A1's added player from A2's list", async () => {
+  it("should omit user A admin added player from member list", async () => {
     const store = seededStore();
     await handleWatchlistRequest(
       {
@@ -88,10 +88,10 @@ describe("watchlist same-client user isolation", () => {
     );
     const result = await listRequest(USER_A_MEMBER, store);
 
-    assert.deepEqual(listPlayerIds(result), [MEMBER_A_PLAYER_ID]);
+    assert.deepEqual(listPlayerIds(result), [USER_A_MEMBER_PLAYER_ID]);
   });
 
-  it("should let both users in the same client add the same player independently", async () => {
+  it("should let both users add the same player independently", async () => {
     const store = seededStore();
     await handleWatchlistRequest(
       {
@@ -122,8 +122,8 @@ describe("watchlist same-client user isolation", () => {
         member: listPlayerIds(memberList),
       },
       {
-        admin: [CLIENT_A_PLAYER_ID, SHARED_PLAYER_ID],
-        member: [MEMBER_A_PLAYER_ID, SHARED_PLAYER_ID],
+        admin: [USER_A_PLAYER_ID, SHARED_PLAYER_ID],
+        member: [USER_A_MEMBER_PLAYER_ID, SHARED_PLAYER_ID],
       },
     );
   });

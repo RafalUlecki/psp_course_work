@@ -36,7 +36,7 @@ flowchart TB
 | Hit rate | `domains/hitRate/` | `getHitRate`, `handleHitRateRequest`, `GameLogLoader` |
 | Game logs | `domains/gameLogs/` | `getGameLogsByPlayerId` |
 | Watchlist | `domains/watchlist/` | `WatchlistStore`, `handleWatchlistRequest` |
-| Client settings | `domains/clientSettings/` | `ClientSettingsStore`, `defaultLastN` |
+| User preferences | `domains/userPreferences/` | `UserPreferencesStore`, `defaultLastN` |
 | Auth (server) | `platform/auth/` | `requireAuth`, token stores |
 | HTTP | `platform/http/` | `jsonHttpResult`, `extensionApiRoute` |
 | Browser API | `web/api/`, `web/auth/` | `fetchJsonWithAuth`, login/register helpers |

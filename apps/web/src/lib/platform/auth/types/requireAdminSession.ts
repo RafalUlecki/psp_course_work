@@ -4,7 +4,6 @@ import type { UnauthorizedHttpResult } from "./unauthorizedResult";
 export interface RequireAdminSessionSuccess {
   ok: true;
   userId: string;
-  clientId: string;
 }
 
 export type RequireAdminSessionResult =

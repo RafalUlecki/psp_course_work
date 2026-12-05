@@ -1,7 +1,7 @@
-import { DEFAULT_CLIENT_LAST_N } from "../clientSettings/constants";
-import { prismaClientSettingsStore } from "../clientSettings/prismaClientSettingsStore";
 import { prismaLastUpdatedAtReader } from "../../tooling/dataRefreshRuns/prismaDataRefreshRunStore";
-import type { ClientSettingsStore } from "../clientSettings/types/clientSettingsStore";
+import { DEFAULT_USER_LAST_N } from "../userPreferences/constants";
+import { prismaUserPreferencesStore } from "../userPreferences/prismaUserPreferencesStore";
+import type { UserPreferencesStore } from "../userPreferences/types/userPreferencesStore";
 import { getGameLogsByPlayerId } from "../gameLogs/getGameLogsByPlayerId";
 import { getHitRate } from "./getHitRate";
 import { HitRateQueryParam } from "./query/hitRateQueryParam";
@@ -11,7 +11,7 @@ import type { HandleHitRateRequestProps } from "./types/handleHitRateRequest";
 
 interface ResolveHitRateSearchParamsProps {
   searchParams: URLSearchParams;
-  clientId: string;
+  userId: string;
 }
 
 const hasOwnLastN = (searchParams: URLSearchParams): boolean => {
@@ -19,21 +19,21 @@ const hasOwnLastN = (searchParams: URLSearchParams): boolean => {
   return lastNParam !== null && lastNParam.trim() !== "";
 };
 
-const searchParamsWithClientLastN = async (
+const searchParamsWithUserLastN = async (
   props: ResolveHitRateSearchParamsProps,
-  store: ClientSettingsStore,
+  store: UserPreferencesStore,
 ): Promise<URLSearchParams> => {
-  const { searchParams, clientId } = props;
+  const { searchParams, userId } = props;
 
   if (hasOwnLastN(searchParams)) {
     return searchParams;
   }
 
-  const settings = await store.getByClientId(clientId);
+  const preferences = await store.getByUserId(userId);
   const resolved = new URLSearchParams(searchParams);
   resolved.set(
     HitRateQueryParam.lastN,
-    String(settings?.defaultLastN ?? DEFAULT_CLIENT_LAST_N),
+    String(preferences?.defaultLastN ?? DEFAULT_USER_LAST_N),
   );
   return resolved;
 };
@@ -44,7 +44,7 @@ const loadLastUpdatedAtFromDb = (): Promise<string | null> =>
 export const handleHitRateRequest = async (
   props: HandleHitRateRequestProps,
   loadGameLogs: GameLogLoader = getGameLogsByPlayerId,
-  settingsStore: ClientSettingsStore = prismaClientSettingsStore,
+  preferencesStore: UserPreferencesStore = prismaUserPreferencesStore,
   loadLastUpdatedAt = loadLastUpdatedAtFromDb,
 ): Promise<HitRateHttpResult> => {
   const { searchParams, auth } = props;
@@ -55,9 +55,9 @@ export const handleHitRateRequest = async (
 
   return getHitRate(
     {
-      searchParams: await searchParamsWithClientLastN(
-        { searchParams, clientId: auth.clientId },
-        settingsStore,
+      searchParams: await searchParamsWithUserLastN(
+        { searchParams, userId: auth.userId },
+        preferencesStore,
       ),
     },
     loadGameLogs,

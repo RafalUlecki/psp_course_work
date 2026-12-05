@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { TEST_CLIENT_A_ID } from "../../domains/clients/constants";
 import { MS_PER_DAY } from "./constants";
 import { createToken } from "./createToken";
 import { UNAUTHORIZED_ERROR } from "./errors";
@@ -41,11 +40,10 @@ const seedAuth = async () => {
     id: randomUUID(),
     email: "member-a@test.local",
     passwordHash: await hashPassword({ password: "password" }),
-    clientId: TEST_CLIENT_A_ID,
     role: "member",
   });
   const rawToken = await createToken(
-    { userId: user.id, clientId: user.clientId, now: NOW, ttlDays: 14 },
+    { userId: user.id, now: NOW, ttlDays: 14 },
     tokenStore,
   );
   return { tokenStore, userStore, rawToken };
@@ -206,11 +204,10 @@ describe("guardExtensionApiAccess", () => {
       id: randomUUID(),
       email: "admin-a@test.local",
       passwordHash: await hashPassword({ password: "password" }),
-      clientId: TEST_CLIENT_A_ID,
       role: "admin",
     });
     const rawToken = await createToken(
-      { userId: user.id, clientId: user.clientId, now: NOW, ttlDays: 14 },
+      { userId: user.id, now: NOW, ttlDays: 14 },
       tokenStore,
     );
 
@@ -240,11 +237,10 @@ describe("guardExtensionApiAccess", () => {
       id: randomUUID(),
       email: "expired@test.local",
       passwordHash: await hashPassword({ password: "password" }),
-      clientId: TEST_CLIENT_A_ID,
       role: "member",
     });
     const rawToken = await createToken(
-      { userId: user.id, clientId: user.clientId, now: NOW, ttlDays: 14 },
+      { userId: user.id, now: NOW, ttlDays: 14 },
       tokenStore,
     );
 

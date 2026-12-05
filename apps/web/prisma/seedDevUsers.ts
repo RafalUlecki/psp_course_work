@@ -21,12 +21,10 @@ export const seedDevUsers = async (
         id: devUser.id,
         email: devUser.email,
         passwordHash,
-        clientId: devUser.clientId,
         role: devUser.role,
       },
       update: {
         passwordHash,
-        clientId: devUser.clientId,
         role: devUser.role,
       },
     });

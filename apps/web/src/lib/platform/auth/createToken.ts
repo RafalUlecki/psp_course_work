@@ -10,12 +10,7 @@ export const createToken = async (
   props: CreateTokenProps,
   store: AuthTokenStore,
 ): Promise<string> => {
-  const {
-    userId,
-    clientId,
-    now = new Date(),
-    ttlDays = getAuthTokenTtlDays(),
-  } = props;
+  const { userId, now = new Date(), ttlDays = getAuthTokenTtlDays() } = props;
   const rawToken = generateRawToken();
   const createdAt = now;
   const expiresAt = new Date(createdAt.getTime() + ttlDays * MS_PER_DAY);
@@ -23,7 +18,6 @@ export const createToken = async (
   await store.insert({
     id: randomUUID(),
     userId,
-    clientId,
     tokenHash: hashToken(rawToken),
     kind: null,
     familyId: null,

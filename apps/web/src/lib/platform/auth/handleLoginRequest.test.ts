@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../../domains/clients/constants";
 import { INVALID_CREDENTIALS_ERROR } from "./errors";
 import { handleLoginRequest } from "./handleLoginRequest";
 import { createMemoryAuthTokenStore } from "./memoryAuthTokenStore";
@@ -18,17 +17,15 @@ const ADMIN_A_PASSWORD = "password-admin-a";
 const seedUser = async (props: {
   email: string;
   password: string;
-  clientId: string;
   role: UserRecord["role"];
 }) => {
-  const { email, password, clientId, role } = props;
+  const { email, password, role } = props;
   const userStore = createMemoryUserStore();
   const tokenStore = createMemoryAuthTokenStore();
   const user = await userStore.insert({
     id: randomUUID(),
     email,
     passwordHash: await hashPassword({ password }),
-    clientId,
     role,
   });
   return { userStore, tokenStore, user };
@@ -39,7 +36,6 @@ describe("handleLoginRequest", () => {
     const { userStore, tokenStore } = await seedUser({
       email: ADMIN_A_EMAIL,
       password: ADMIN_A_PASSWORD,
-      clientId: TEST_CLIENT_A_ID,
       role: "admin",
     });
     const result = await handleLoginRequest(
@@ -63,7 +59,6 @@ describe("handleLoginRequest", () => {
     const { userStore, tokenStore } = await seedUser({
       email: ADMIN_A_EMAIL,
       password: ADMIN_A_PASSWORD,
-      clientId: TEST_CLIENT_A_ID,
       role: "admin",
     });
     const result = await handleLoginRequest(
@@ -88,7 +83,6 @@ describe("handleLoginRequest", () => {
     const { userStore, tokenStore } = await seedUser({
       email: ADMIN_A_EMAIL,
       password: ADMIN_A_PASSWORD,
-      clientId: TEST_CLIENT_A_ID,
       role: "admin",
     });
     const result = await handleLoginRequest(
@@ -109,11 +103,10 @@ describe("handleLoginRequest", () => {
     });
   });
 
-  it("should resolve the issued token to the user's client and role", async () => {
+  it("should resolve the issued token to the user's id and role", async () => {
     const { userStore, tokenStore, user } = await seedUser({
       email: "member-b@hoverate.local",
       password: "password-member-b",
-      clientId: TEST_CLIENT_B_ID,
       role: "member",
     });
     const login = await handleLoginRequest(
@@ -142,13 +135,11 @@ describe("handleLoginRequest", () => {
       isRequireAuthOk(auth) && !auth.skipped
         ? {
             userId: auth.userId,
-            clientId: auth.clientId,
             role: auth.role,
           }
         : null,
       {
         userId: user.id,
-        clientId: TEST_CLIENT_B_ID,
         role: "member",
       },
     );

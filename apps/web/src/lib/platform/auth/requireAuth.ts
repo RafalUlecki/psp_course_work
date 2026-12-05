@@ -70,7 +70,6 @@ export const requireAuth = async (
     ok: true,
     skipped: false,
     userId: session.userId,
-    clientId: session.clientId,
     role: session.role,
     tokenHash: verified.tokenHash,
   };

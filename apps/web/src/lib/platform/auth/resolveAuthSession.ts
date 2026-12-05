@@ -18,7 +18,6 @@ export const resolveAuthSession = async (
 
   return {
     userId: user.id,
-    clientId: user.clientId,
     role: user.role,
   };
 };

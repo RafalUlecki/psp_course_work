@@ -18,28 +18,18 @@ import type {
 const insertToken = async (props: {
   store: AuthTokenStore;
   userId: string;
-  clientId: string;
   rawToken: string;
   kind: typeof AUTH_TOKEN_KIND_ACCESS | typeof AUTH_TOKEN_KIND_REFRESH;
   familyId: string;
   createdAt: Date;
   expiresAt: Date;
 }): Promise<void> => {
-  const {
-    store,
-    userId,
-    clientId,
-    rawToken,
-    kind,
-    familyId,
-    createdAt,
-    expiresAt,
-  } = props;
+  const { store, userId, rawToken, kind, familyId, createdAt, expiresAt } =
+    props;
 
   await store.insert({
     id: randomUUID(),
     userId,
-    clientId,
     tokenHash: hashToken(rawToken),
     kind,
     familyId,
@@ -55,7 +45,6 @@ export const createAuthTokenPair = async (
 ): Promise<AuthTokenPair> => {
   const {
     userId,
-    clientId,
     now = new Date(),
     accessTtlMinutes = getAuthAccessTokenTtlMinutes(),
     refreshTtlDays = getAuthRefreshTokenTtlDays(),
@@ -70,7 +59,6 @@ export const createAuthTokenPair = async (
   await insertToken({
     store,
     userId,
-    clientId,
     rawToken: accessToken,
     kind: AUTH_TOKEN_KIND_ACCESS,
     familyId,
@@ -81,7 +69,6 @@ export const createAuthTokenPair = async (
   await insertToken({
     store,
     userId,
-    clientId,
     rawToken: refreshToken,
     kind: AUTH_TOKEN_KIND_REFRESH,
     familyId,

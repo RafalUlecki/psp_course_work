@@ -2,29 +2,28 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { FORBIDDEN_ERROR } from "../../platform/auth/errors";
-import { TEST_CLIENT_A_ID } from "../clients/constants";
 import { handleWatchlistRequest } from "./handleWatchlistRequest";
 import {
-  CLIENT_A_PLAYER_ID,
-  CLIENT_B_PLAYER_ID,
-  MEMBER_A_PLAYER_ID,
   USER_A_ADMIN,
   USER_A_MEMBER,
+  USER_A_MEMBER_PLAYER_ID,
+  USER_A_PLAYER_ID,
   USER_B_ADMIN,
+  USER_B_PLAYER_ID,
   listPlayerIds,
   listRequest,
   seededStore,
 } from "./handleWatchlistRequest.testFixtures";
 
 describe("handleWatchlistRequest DELETE", () => {
-  it("should keep client B items when client A deletes a watchlist player", async () => {
+  it("should keep user B items when user A deletes a watchlist player", async () => {
     const store = seededStore();
     await handleWatchlistRequest(
       {
         method: "DELETE",
         headers: new Headers(),
         searchParams: new URLSearchParams({
-          playerId: String(CLIENT_A_PLAYER_ID),
+          playerId: String(USER_A_PLAYER_ID),
         }),
         bodyText: "",
         auth: USER_A_ADMIN,
@@ -42,10 +41,10 @@ describe("handleWatchlistRequest DELETE", () => {
       store,
     );
 
-    assert.deepEqual(listPlayerIds(result), [CLIENT_B_PLAYER_ID]);
+    assert.deepEqual(listPlayerIds(result), [USER_B_PLAYER_ID]);
   });
 
-  it("should return 403 when client A deletes client B's watchlist item id", async () => {
+  it("should return 403 when user A deletes user B's watchlist item id", async () => {
     const result = await handleWatchlistRequest(
       {
         method: "DELETE",
@@ -63,7 +62,7 @@ describe("handleWatchlistRequest DELETE", () => {
     });
   });
 
-  it("should keep client B's item when client A deletes B's watchlist item id", async () => {
+  it("should keep user B's item when user A deletes B's watchlist item id", async () => {
     const store = seededStore();
     await handleWatchlistRequest(
       {
@@ -77,7 +76,7 @@ describe("handleWatchlistRequest DELETE", () => {
     );
     const result = await listRequest(USER_B_ADMIN, store);
 
-    assert.deepEqual(listPlayerIds(result), [CLIENT_B_PLAYER_ID]);
+    assert.deepEqual(listPlayerIds(result), [USER_B_PLAYER_ID]);
   });
 
   it("should delete the item when a member deletes their own watchlist item id", async () => {
@@ -96,9 +95,8 @@ describe("handleWatchlistRequest DELETE", () => {
       status: 200,
       body: {
         userId: USER_A_MEMBER.userId,
-        clientId: TEST_CLIENT_A_ID,
         id: 3,
-        playerId: MEMBER_A_PLAYER_ID,
+        playerId: USER_A_MEMBER_PLAYER_ID,
       },
     });
   });
@@ -136,9 +134,8 @@ describe("handleWatchlistRequest DELETE", () => {
       status: 200,
       body: {
         userId: USER_A_ADMIN.userId,
-        clientId: TEST_CLIENT_A_ID,
         id: 1,
-        playerId: CLIENT_A_PLAYER_ID,
+        playerId: USER_A_PLAYER_ID,
       },
     });
   });

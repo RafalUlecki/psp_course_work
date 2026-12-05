@@ -14,17 +14,12 @@ export const parseMeProfile = (body: unknown): MeProfile | null => {
     return null;
   }
 
-  if (typeof body.clientId !== "string" || body.clientId.length === 0) {
-    return null;
-  }
-
   if (typeof body.role !== "string" || !isUserRole(body.role)) {
     return null;
   }
 
   return {
     email: body.email,
-    clientId: body.clientId,
     role: body.role,
   };
 };

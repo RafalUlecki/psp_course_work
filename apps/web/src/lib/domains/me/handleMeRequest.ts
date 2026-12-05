@@ -19,7 +19,6 @@ export const handleMeRequest = async (
 
   return jsonHttpOk(200, {
     email: user.email,
-    clientId: user.clientId,
     role: user.role,
   });
 };

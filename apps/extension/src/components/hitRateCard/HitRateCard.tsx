@@ -169,9 +169,6 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
     viewStatus = query.data.n === 0 ? "empty" : "data";
   }
 
-  const clientIdForData =
-    auth.profile?.clientId ?? auth.clientId;
-
   const opponentOptions = [
     { value: HitRateVenueFilter.All, label: "All" },
     ...opponentCodes.map((code) => ({ value: code, label: code })),
@@ -283,7 +280,6 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
       <HitRateCardGlobalStyle />
       <Panel
         data-hoverate-card=""
-        data-hoverate-client-id={clientIdForData}
         $isError={viewStatus === "error"}
         onClick={stop}
         onMouseDown={stop}

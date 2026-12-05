@@ -4,11 +4,8 @@ import { describe, it } from "node:test";
 
 import { OPTIONS as loginOptions } from "../../../../app/api/auth/login/route";
 import { OPTIONS as revokeOptions } from "../../../../app/api/auth/revoke/route";
-import { OPTIONS as clientWatchlistsOptions } from "../../../../app/api/client/watchlists/route";
-import { OPTIONS as trendingWatchlistsOptions } from "../../../../app/api/client/watchlists/trending/route";
 import { OPTIONS as hitRateOptions } from "../../../../app/api/hit-rate/route";
 import { OPTIONS as watchlistOptions } from "../../../../app/api/watchlist/route";
-import { TEST_CLIENT_A_ID } from "../../domains/clients/constants";
 import { MS_PER_DAY } from "./constants";
 import { createToken } from "./createToken";
 import { UNAUTHORIZED_ERROR } from "./errors";
@@ -37,30 +34,23 @@ const unauthorized = {
 };
 
 interface SeedAuthProps {
-  clientId?: string;
   role?: UserRole;
   email?: string;
 }
 
 const seedAuth = async (props: SeedAuthProps = {}) => {
-  const {
-    clientId = TEST_CLIENT_A_ID,
-    role = "admin",
-    email = `user-${clientId}@test.local`,
-  } = props;
+  const { role = "admin", email = "user@test.local" } = props;
   const tokenStore = createMemoryAuthTokenStore();
   const userStore = createMemoryUserStore();
   const user = await userStore.insert({
     id: randomUUID(),
     email,
     passwordHash: await hashPassword({ password: "password" }),
-    clientId,
     role,
   });
   const rawToken = await createToken(
     {
       userId: user.id,
-      clientId: user.clientId,
       now: CREATED_AT,
       ttlDays: 14,
     },
@@ -202,7 +192,7 @@ describe("requireAuth", () => {
     assert.deepEqual(result, { ok: true, skipped: true });
   });
 
-  it("should return the session user, client and role when a private route has a valid token", async () => {
+  it("should return the session user and role when a private route has a valid token", async () => {
     const seeded = await seedAuth({ role: "member" });
     const result = await requirePrivate({
       authorizationHeader: bearer(seeded.rawToken),
@@ -214,13 +204,11 @@ describe("requireAuth", () => {
       isRequireAuthOk(result) && !result.skipped
         ? {
             userId: result.userId,
-            clientId: result.clientId,
             role: result.role,
           }
         : null,
       {
         userId: seeded.user.id,
-        clientId: TEST_CLIENT_A_ID,
         role: "member",
       },
     );
@@ -231,7 +219,6 @@ describe("requireAuth", () => {
     const rawToken = await createToken(
       {
         userId: randomUUID(),
-        clientId: TEST_CLIENT_A_ID,
         now: CREATED_AT,
         ttlDays: 14,
       },
@@ -288,15 +275,4 @@ describe("API OPTIONS handlers", () => {
     assert.equal(response.status, 204);
   });
 
-  it("should return 204 from client-watchlists OPTIONS without a token", async () => {
-    const response = await clientWatchlistsOptions(optionsRequest);
-
-    assert.equal(response.status, 204);
-  });
-
-  it("should return 204 from trending-watchlists OPTIONS without a token", async () => {
-    const response = await trendingWatchlistsOptions(optionsRequest);
-
-    assert.equal(response.status, 204);
-  });
 });
