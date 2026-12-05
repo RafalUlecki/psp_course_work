@@ -14,7 +14,7 @@ import type {
 export const probeHitRateAuth = async (
   props: ProbeHitRateAuthProps,
 ): Promise<ProbeHitRateAuthResult> => {
-  const { baseUrl, fetchImpl } = props;
+  const { baseUrl, extensionClientHeaders, fetchImpl } = props;
   const url = buildHitRateUrl({
     baseUrl,
     playerId: PERF_PLAYER_ID,
@@ -23,7 +23,7 @@ export const probeHitRateAuth = async (
     lastN: PERF_LAST_N,
   });
 
-  const response = await fetchImpl(url);
+  const response = await fetchImpl(url, { headers: extensionClientHeaders });
 
   if (response.status === 401) {
     return { ok: true, authRequired: true };

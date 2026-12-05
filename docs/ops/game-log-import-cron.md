@@ -18,6 +18,19 @@ npm run import -- --since 2025-12-01
 
 Default `--since` is the **last two UTC days** including today.
 
+### Windows: `fetch failed` / `UNABLE_TO_VERIFY_LEAF_SIGNATURE`
+
+Some PCs cannot verify ESPN HTTPS in **Node** (antivirus SSL inspection, trust store). `curl` may still work. **Local dev only:**
+
+```powershell
+cd apps/web
+$env:NODE_TLS_REJECT_UNAUTHORIZED = "0"
+npm run import
+Remove-Item Env:NODE_TLS_REJECT_UNAUTHORIZED -ErrorAction SilentlyContinue
+```
+
+Use **`"0"`** to disable verification — **`"1"`** leaves verification on and does not fix TLS errors.
+
 ## Planned server cron (Rafal’s host)
 
 When the Docker stack from PH-48 is live, add a **host** crontab entry (UTC):

@@ -16,7 +16,7 @@ export const seedDevUsers = async (
     const passwordHash = await hashPassword({ password: devUser.password });
 
     await db.user.upsert({
-      where: { email: devUser.email },
+      where: { id: devUser.id },
       create: {
         id: devUser.id,
         email: devUser.email,
@@ -24,6 +24,7 @@ export const seedDevUsers = async (
         role: devUser.role,
       },
       update: {
+        email: devUser.email,
         passwordHash,
         role: devUser.role,
       },

@@ -8,7 +8,9 @@
 **/.env
 **/.env.*
 !.env.example
-apps/extension
+apps/extension/**
+!apps/extension/package.json
+!apps/extension/data/players.json
 *.md
 !README.md
 *.pem

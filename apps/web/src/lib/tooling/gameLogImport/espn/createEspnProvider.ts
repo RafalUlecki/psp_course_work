@@ -26,6 +26,24 @@ const writeCacheFile = (props: {
   writeFileSync(path.join(cacheDir, fileName), body, "utf8");
 };
 
+const formatFetchFailure = (thrown: unknown): string => {
+  const error = thrown instanceof Error ? thrown : new Error(String(thrown));
+  const cause =
+    error.cause instanceof Error ? error.cause : error;
+  const code =
+    "code" in cause && typeof cause.code === "string" ? cause.code : "";
+
+  const tlsHint =
+    code === "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+      ? " Local dev only (insecure): in PowerShell set $env:NODE_TLS_REJECT_UNAUTHORIZED=\"0\" then npm run import — not \"1\". Long-term: fix Node/OS trust store or antivirus HTTPS scanning."
+      : "";
+
+  const detail =
+    cause.message.length > 0 ? cause.message : error.message;
+
+  return `fetch failed${code === "" ? "" : ` (${code})`}: ${detail}.${tlsHint}`;
+};
+
 const fetchTextWithBackoff = async (props: {
   url: string;
   userAgent: string;
@@ -33,12 +51,18 @@ const fetchTextWithBackoff = async (props: {
   const { url, userAgent } = props;
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-    const response = await fetch(url, {
-      headers: {
-        "User-Agent": userAgent,
-        Accept: "application/json",
-      },
-    });
+    let response: Response;
+
+    try {
+      response = await fetch(url, {
+        headers: {
+          "User-Agent": userAgent,
+          Accept: "application/json",
+        },
+      });
+    } catch (thrown) {
+      throw new Error(formatFetchFailure(thrown));
+    }
 
     if (response.ok) {
       return response.text();

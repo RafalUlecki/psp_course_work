@@ -3,6 +3,7 @@ import type { PerfFetch } from "./fetchLike";
 export interface TimedFetchProps {
   url: string;
   token: string | null;
+  extensionClientHeaders: Record<string, string>;
   fetchImpl: PerfFetch;
   nowMs: () => number;
 }

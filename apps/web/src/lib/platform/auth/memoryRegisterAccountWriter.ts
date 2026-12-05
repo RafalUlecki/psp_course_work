@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { USER_ROLE_ADMIN } from "hoverate/shared/auth/userRole";
+import { USER_ROLE_MEMBER } from "hoverate/shared/auth/userRole";
 
 import { createMemoryUserStore } from "./memoryUserStore";
 import type {
@@ -25,7 +25,7 @@ export const createMemoryRegisterAccountWriter = (
       id: randomUUID(),
       email: input.email,
       passwordHash: input.passwordHash,
-      role: USER_ROLE_ADMIN,
+      role: USER_ROLE_MEMBER,
     });
 
     return { ok: true, user };

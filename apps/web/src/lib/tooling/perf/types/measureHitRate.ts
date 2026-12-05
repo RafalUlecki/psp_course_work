@@ -5,6 +5,7 @@ export interface MeasureHitRateProps {
   measuredCount: number;
   warmupCount: number;
   token: string | null;
+  extensionClientHeaders: Record<string, string>;
   fetchImpl: PerfFetch;
   nowMs: () => number;
 }

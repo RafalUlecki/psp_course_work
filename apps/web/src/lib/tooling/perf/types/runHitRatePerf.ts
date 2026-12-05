@@ -12,6 +12,10 @@ export interface RunHitRatePerfProps {
   measuredAt: Date;
   machine: MachineConditions;
   command: string;
+  extensionClientHeaders?: Record<string, string>;
+  perfEnv?: {
+    PERF_EXTENSION_ORIGIN?: string;
+  };
 }
 
 export interface RunHitRatePerfSuccess {

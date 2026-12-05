@@ -21,12 +21,14 @@ interface FetchHitRateProps {
   index: number;
   lastN: number;
   token: string | null;
+  extensionClientHeaders: Record<string, string>;
   fetchImpl: MeasureHitRateProps["fetchImpl"];
   nowMs: () => number;
 }
 
 const fetchHitRate = async (props: FetchHitRateProps) => {
-  const { baseUrl, index, lastN, token, fetchImpl, nowMs } = props;
+  const { baseUrl, index, lastN, token, extensionClientHeaders, fetchImpl, nowMs } =
+    props;
   const url = buildHitRateUrl({
     baseUrl,
     playerId: PERF_PLAYER_ID,
@@ -34,7 +36,13 @@ const fetchHitRate = async (props: FetchHitRateProps) => {
     line: lineForRequestIndex({ index }),
     lastN,
   });
-  const timed = await timedFetch({ url, token, fetchImpl, nowMs });
+  const timed = await timedFetch({
+    url,
+    token,
+    extensionClientHeaders,
+    fetchImpl,
+    nowMs,
+  });
   if (!timed.ok) {
     return timed;
   }
@@ -58,13 +66,22 @@ const fetchHitRate = async (props: FetchHitRateProps) => {
 export const measureHitRate = async (
   props: MeasureHitRateProps,
 ): Promise<MeasureHitRateResult> => {
-  const { baseUrl, measuredCount, warmupCount, token, fetchImpl, nowMs } = props;
+  const {
+    baseUrl,
+    measuredCount,
+    warmupCount,
+    token,
+    extensionClientHeaders,
+    fetchImpl,
+    nowMs,
+  } = props;
 
   const countResult = await fetchHitRate({
     baseUrl,
     index: 0,
     lastN: PERF_PLAYER_LOG_COUNT_LAST_N,
     token,
+    extensionClientHeaders,
     fetchImpl,
     nowMs,
   });
@@ -81,6 +98,7 @@ export const measureHitRate = async (
       index,
       lastN: PERF_LAST_N,
       token,
+      extensionClientHeaders,
       fetchImpl,
       nowMs,
     });

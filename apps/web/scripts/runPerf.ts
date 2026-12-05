@@ -1,3 +1,4 @@
+import { config as loadEnv } from "dotenv";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -14,6 +15,8 @@ import { runHitRatePerf } from "../src/lib/tooling/perf/runHitRatePerf";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.join(scriptDir, "..");
 const repoRoot = path.join(webRoot, "..", "..");
+
+loadEnv({ path: path.join(webRoot, ".env") });
 
 const main = async (): Promise<void> => {
   const parsed = parsePerfArgs({

@@ -11,6 +11,7 @@ import { loginDemoUser } from "./loginDemoUser";
 import { measureHitRate } from "./measureHitRate";
 import { summarizeLatencies } from "./percentile";
 import { probeHitRateAuth } from "./probeHitRateAuth";
+import { readPerfExtensionClientHeaders } from "./readPerfExtensionClientHeaders";
 import type {
   RunHitRatePerfProps,
   RunHitRatePerfResult,
@@ -29,9 +30,30 @@ export const runHitRatePerf = async (
     measuredAt,
     machine,
     command,
+    extensionClientHeaders: extensionClientHeadersOverride,
+    perfEnv,
   } = props;
 
-  const probe = await probeHitRateAuth({ baseUrl, fetchImpl });
+  let extensionClientHeaders: Record<string, string>;
+  if (extensionClientHeadersOverride !== undefined) {
+    extensionClientHeaders = extensionClientHeadersOverride;
+  } else {
+    const read = readPerfExtensionClientHeaders({
+      env: perfEnv ?? {
+        PERF_EXTENSION_ORIGIN: process.env.PERF_EXTENSION_ORIGIN,
+      },
+    });
+    if (!read.ok) {
+      return read;
+    }
+    extensionClientHeaders = read.headers;
+  }
+
+  const probe = await probeHitRateAuth({
+    baseUrl,
+    extensionClientHeaders,
+    fetchImpl,
+  });
   if (!probe.ok) {
     return probe;
   }
@@ -50,6 +72,7 @@ export const runHitRatePerf = async (
     measuredCount,
     warmupCount,
     token,
+    extensionClientHeaders,
     fetchImpl,
     nowMs,
   });

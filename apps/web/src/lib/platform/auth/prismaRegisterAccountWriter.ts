@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { USER_ROLE_ADMIN } from "hoverate/shared/auth/userRole";
+import { USER_ROLE_MEMBER } from "hoverate/shared/auth/userRole";
 
 import { DEFAULT_USER_LAST_N } from "../../domains/userPreferences/constants";
 import { prisma } from "../../prisma";
@@ -32,7 +32,7 @@ export const prismaRegisterAccountWriter: RegisterAccountWriter = {
           id: userId,
           email,
           passwordHash,
-          role: USER_ROLE_ADMIN,
+          role: USER_ROLE_MEMBER,
         },
       });
       await tx.userPreferences.create({

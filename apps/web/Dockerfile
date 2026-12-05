@@ -2,8 +2,7 @@
 #   docker compose build
 #   docker build -f apps/web/Dockerfile .
 #
-# apps/web depends on the root package via "hoverate": "file:../..",
-# so the build context is the monorepo root. Reusable later for PH-48.
+# Monorepo: root package-lock + workspaces (apps/web, apps/extension).
 
 FROM node:20-bookworm-slim AS deps
 
@@ -13,11 +12,12 @@ RUN apt-get update \
 
 WORKDIR /repo
 
-COPY package.json ./
-COPY apps/web/package.json apps/web/package-lock.json ./apps/web/
+COPY package.json package-lock.json ./
+COPY shared ./shared
+COPY apps/web/package.json ./apps/web/
+COPY apps/extension/package.json ./apps/extension/
 COPY apps/web/prisma ./apps/web/prisma
 
-WORKDIR /repo/apps/web
 RUN npm ci
 
 FROM node:20-bookworm-slim AS builder
@@ -28,8 +28,15 @@ RUN apt-get update \
 
 WORKDIR /repo
 
-COPY --from=deps /repo /repo
+COPY --from=deps /repo/node_modules ./node_modules
+COPY --from=deps /repo/package.json ./package.json
+COPY --from=deps /repo/package-lock.json ./package-lock.json
+COPY --from=deps /repo/shared ./shared
+COPY --from=deps /repo/apps/web/package.json ./apps/web/package.json
+COPY --from=deps /repo/apps/web/prisma ./apps/web/prisma
 COPY apps/web ./apps/web
+COPY shared ./shared
+COPY apps/extension/data/players.json ./apps/extension/data/players.json
 
 WORKDIR /repo/apps/web
 
@@ -56,8 +63,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
+COPY --from=builder --chown=nextjs:nodejs /repo/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /repo/package.json ./package.json
-COPY --from=builder --chown=nextjs:nodejs /repo/apps/web /repo/apps/web
+COPY --from=builder --chown=nextjs:nodejs /repo/shared ./shared
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/web ./apps/web
 COPY --chmod=755 --chown=nextjs:nodejs apps/web/docker-entrypoint.sh /repo/apps/web/docker-entrypoint.sh
 
 WORKDIR /repo/apps/web

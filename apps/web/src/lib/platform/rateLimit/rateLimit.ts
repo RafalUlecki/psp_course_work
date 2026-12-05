@@ -11,8 +11,8 @@ export const RATE_LIMIT_WINDOW_MS = 60_000;
 /** Default cap for most authenticated API routes (requests per window). */
 export const RATE_LIMIT_DEFAULT_PER_MIN = 60;
 
-/** Cap for GET /api/hit-rate (hover + debounced line slider stays well under this). */
-export const RATE_LIMIT_HIT_RATE_PER_MIN = 120;
+/** Cap for GET /api/hit-rate (slider + `npm run perf`: ~211 sequential calls in one run). */
+export const RATE_LIMIT_HIT_RATE_PER_MIN = 300;
 
 /** Cap for sign-in and other token-issuing endpoints (requests per window). */
 export const RATE_LIMIT_AUTH_PER_MIN = 10;

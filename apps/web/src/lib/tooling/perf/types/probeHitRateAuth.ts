@@ -2,6 +2,7 @@ import type { PerfFetch } from "./fetchLike";
 
 export interface ProbeHitRateAuthProps {
   baseUrl: string;
+  extensionClientHeaders: Record<string, string>;
   fetchImpl: PerfFetch;
 }
 

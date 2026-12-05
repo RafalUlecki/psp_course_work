@@ -20,6 +20,7 @@ describe("measureHitRate", () => {
       measuredCount: 3,
       warmupCount: 2,
       token: "t",
+      extensionClientHeaders: {},
       fetchImpl: hitRateFetch(clock),
       nowMs: () => clock.now,
     });
@@ -33,6 +34,7 @@ describe("measureHitRate", () => {
       measuredCount: 1,
       warmupCount: 0,
       token: null,
+      extensionClientHeaders: {},
       fetchImpl: hitRateFetch(clock),
       nowMs: () => clock.now,
     });

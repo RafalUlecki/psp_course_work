@@ -13,6 +13,7 @@ describe("probeHitRateAuth", () => {
   it("should report auth required when the probe returns 401", async () => {
     const result = await probeHitRateAuth({
       baseUrl: "http://localhost:3000",
+      extensionClientHeaders: {},
       fetchImpl: fetchWithStatus(401),
     });
     assert.equal(result.ok ? result.authRequired : null, true);
@@ -21,6 +22,7 @@ describe("probeHitRateAuth", () => {
   it("should report auth off when the probe returns 200", async () => {
     const result = await probeHitRateAuth({
       baseUrl: "http://localhost:3000",
+      extensionClientHeaders: {},
       fetchImpl: fetchWithStatus(200),
     });
     assert.equal(result.ok ? result.authRequired : null, false);

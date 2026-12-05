@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import {
+  HOVERATE_EXTENSION_KEY_HEADER,
+  HOVERATE_EXTENSION_ORIGIN_HEADER,
+} from "hoverate/shared/http/extensionHeaders";
+
 import { runHitRatePerf } from "./runHitRatePerf";
 import type { MachineConditions } from "./types/collectConditions";
 import type { PerfFetch, PerfHttpResponse } from "./types/fetchLike";
@@ -21,11 +26,17 @@ const jsonResponse = (status: number, body: object): PerfHttpResponse => ({
   text: async () => JSON.stringify(body),
 });
 
+const perfExtensionHeaders = {
+  [HOVERATE_EXTENSION_KEY_HEADER]: "perf-test-key",
+  [HOVERATE_EXTENSION_ORIGIN_HEADER]: "chrome-extension://perf-test-origin",
+};
+
 const baseProps = (fetchImpl: PerfFetch): RunHitRatePerfProps => ({
   baseUrl: "http://localhost:3000",
   measuredCount: 2,
   warmupCount: 1,
   csvText: "personId\n203999\n",
+  extensionClientHeaders: perfExtensionHeaders,
   fetchImpl,
   nowMs: (() => {
     let now = 0;
