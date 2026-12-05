@@ -1,4 +1,4 @@
-import { assertAuthEnv } from "./src/lib/auth/assertAuthEnv";
+import { assertAuthEnv } from "./src/lib/platform/auth/assertAuthEnv";
 
 export const register = (): void => {
   assertAuthEnv();

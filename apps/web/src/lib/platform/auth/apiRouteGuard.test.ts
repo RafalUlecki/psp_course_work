@@ -9,7 +9,7 @@ import { isPublicApiRoute, PUBLIC_API_ROUTES } from "./publicApiRoutes";
 
 const apiRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../../app/api",
+  "../../../../app/api",
 );
 
 const collectRouteFiles = (dir: string): string[] => {

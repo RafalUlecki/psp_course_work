@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import type { AccuracyPredictionReader } from "./types/accuracyReader";
 
 export const prismaAccuracyReader: AccuracyPredictionReader = {

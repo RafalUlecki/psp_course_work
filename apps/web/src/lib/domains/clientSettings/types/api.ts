@@ -1,5 +1,5 @@
-import type { ForbiddenHttpResult } from "../../auth/types/forbiddenResult";
-import type { UnauthorizedHttpResult } from "../../auth/types/unauthorizedResult";
+import type { ForbiddenHttpResult } from "../../../platform/auth/types/forbiddenResult";
+import type { UnauthorizedHttpResult } from "../../../platform/auth/types/unauthorizedResult";
 import type { DefaultLastN } from "hoverate/shared/clientSettings/defaultLastN";
 
 export interface ClientSettingsResponse {

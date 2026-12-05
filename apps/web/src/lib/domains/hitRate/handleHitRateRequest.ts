@@ -1,6 +1,6 @@
 import { DEFAULT_CLIENT_LAST_N } from "../clientSettings/constants";
 import { prismaClientSettingsStore } from "../clientSettings/prismaClientSettingsStore";
-import { prismaLastUpdatedAtReader } from "../dataRefreshRuns/prismaDataRefreshRunStore";
+import { prismaLastUpdatedAtReader } from "../../tooling/dataRefreshRuns/prismaDataRefreshRunStore";
 import type { ClientSettingsStore } from "../clientSettings/types/clientSettingsStore";
 import { getGameLogsByPlayerId } from "../gameLogs/getGameLogsByPlayerId";
 import { getHitRate } from "./getHitRate";

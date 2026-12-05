@@ -1,4 +1,4 @@
-import { badRequestJson, jsonHttpOk } from "../http/jsonHttpResult";
+import { badRequestJson, jsonHttpOk } from "../../platform/http/jsonHttpResult";
 import { getGameLogsByPlayerId } from "../gameLogs/getGameLogsByPlayerId";
 import type { PlayerGame } from "../gameLogs/types/playerGame";
 import { computeHitRate } from "./computeHitRate";

@@ -5,9 +5,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactElement } from "react";
 import type { ZodError } from "zod";
 
-import { accuracyFormSchema } from "@/src/lib/accuracyWeb/accuracyFormSchema";
-import { fetchAccuracy } from "@/src/lib/accuracyWeb/fetchAccuracy";
-import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
+import { accuracyFormSchema } from "@/src/lib/web/accuracy/accuracyFormSchema";
+import { fetchAccuracy } from "@/src/lib/web/accuracy/fetchAccuracy";
+import { formFieldErrorMessage } from "@/src/lib/platform/zod/firstZodIssueMessage";
 
 import {
   AccuracyPageFrame,
@@ -111,7 +111,7 @@ export const AccuracyPage = (): ReactElement => {
 
   return (
     <AccuracyPageFrame>
-      <AccuracyTitle data-prophover-accuracy-title="">
+      <AccuracyTitle data-hoverate-accuracy-title="">
         Hoverate accuracy
       </AccuracyTitle>
       <AccuracySubtitle>
@@ -120,7 +120,7 @@ export const AccuracyPage = (): ReactElement => {
       </AccuracySubtitle>
 
       <FilterForm
-        data-prophover-accuracy-filter=""
+        data-hoverate-accuracy-filter=""
         onSubmit={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -148,9 +148,9 @@ export const AccuracyPage = (): ReactElement => {
 
             return (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-accuracy-from">From</FieldLabel>
+                <FieldLabel htmlFor="hoverate-accuracy-from">From</FieldLabel>
                 <TextInput
-                  id="prophover-accuracy-from"
+                  id="hoverate-accuracy-from"
                   type="date"
                   name={field.name}
                   value={field.state.value}
@@ -187,9 +187,9 @@ export const AccuracyPage = (): ReactElement => {
 
             return (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-accuracy-to">To</FieldLabel>
+                <FieldLabel htmlFor="hoverate-accuracy-to">To</FieldLabel>
                 <TextInput
-                  id="prophover-accuracy-to"
+                  id="hoverate-accuracy-to"
                   type="date"
                   name={field.name}
                   value={field.state.value}
@@ -215,7 +215,7 @@ export const AccuracyPage = (): ReactElement => {
       </FilterForm>
 
       {requestError !== null ? (
-        <InlineError data-prophover-accuracy-error="">
+        <InlineError data-hoverate-accuracy-error="">
           {requestError}
         </InlineError>
       ) : null}
@@ -224,7 +224,7 @@ export const AccuracyPage = (): ReactElement => {
 
       {metrics !== null && !loading ? (
         <>
-          <StatsRow data-prophover-accuracy-stats="">
+          <StatsRow data-hoverate-accuracy-stats="">
             <StatTile>
               <StatLabel>Accuracy</StatLabel>
               <StatValue>{formatOptionalPercent(metrics.accuracy)}</StatValue>
@@ -243,7 +243,7 @@ export const AccuracyPage = (): ReactElement => {
             </StatTile>
           </StatsRow>
 
-          <CalibrationTable data-prophover-accuracy-calibration="">
+          <CalibrationTable data-hoverate-accuracy-calibration="">
             <thead>
               <tr>
                 <Th>Range</Th>

@@ -3,7 +3,7 @@ import {
   USER_ROLE_MEMBER,
 } from "hoverate/shared/auth/userRole";
 
-import { TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../clients/constants";
+import { TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../../domains/clients/constants";
 import type { UserRole } from "hoverate/shared/auth/userRole";
 
 export interface DevUserSeed {

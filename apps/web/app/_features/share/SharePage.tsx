@@ -4,16 +4,16 @@ import { useForm, useStore } from "@tanstack/react-form";
 import { useMemo, useState, type ReactElement } from "react";
 import type { ZodError } from "zod";
 
-import { COMPARE_DEMO_LINE } from "@/src/lib/compareWeb/demoDefaults";
-import { buildShareUrlStub } from "@/src/lib/share/buildShareUrlStub";
-import { copyTextToClipboard } from "@/src/lib/share/copyTextToClipboard";
-import { formatShareSummaryText } from "@/src/lib/share/formatShareSummaryText";
+import { COMPARE_DEMO_LINE } from "@/src/lib/web/compare/demoDefaults";
+import { buildShareUrlStub } from "@/src/lib/domains/share/buildShareUrlStub";
+import { copyTextToClipboard } from "@/src/lib/domains/share/copyTextToClipboard";
+import { formatShareSummaryText } from "@/src/lib/domains/share/formatShareSummaryText";
 import {
   shareDemoFormSchema,
   shareDemoFormValuesToModel,
   type ShareDemoFormValues,
-} from "@/src/lib/share/shareDemoSchema";
-import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
+} from "@/src/lib/domains/share/shareDemoSchema";
+import { formFieldErrorMessage } from "@/src/lib/platform/zod/firstZodIssueMessage";
 
 import { ShareCard } from "./components/ShareCard";
 import {
@@ -131,7 +131,7 @@ export const SharePage = (): ReactElement => {
                     field.handleChange(event.target.value);
                     setFormError(null);
                   }}
-                  data-prophover-share-field-player=""
+                  data-hoverate-share-field-player=""
                 />
                 {showErrors ? (
                   <FieldError>
@@ -153,7 +153,7 @@ export const SharePage = (): ReactElement => {
                     field.handleChange(event.target.value);
                     setFormError(null);
                   }}
-                  data-prophover-share-field-stat=""
+                  data-hoverate-share-field-stat=""
                 />
               </FieldBlock>
             )}
@@ -172,7 +172,7 @@ export const SharePage = (): ReactElement => {
                     field.handleChange(Number(event.target.value));
                     setFormError(null);
                   }}
-                  data-prophover-share-field-line=""
+                  data-hoverate-share-field-line=""
                 />
                 {showErrors ? (
                   <FieldError>{pickFieldError("line", formError)}</FieldError>
@@ -193,7 +193,7 @@ export const SharePage = (): ReactElement => {
                     field.handleChange(Number(event.target.value));
                     setFormError(null);
                   }}
-                  data-prophover-share-field-hits=""
+                  data-hoverate-share-field-hits=""
                 />
                 {showErrors ? (
                   <FieldError>{pickFieldError("hits", formError)}</FieldError>
@@ -214,7 +214,7 @@ export const SharePage = (): ReactElement => {
                     field.handleChange(Number(event.target.value));
                     setFormError(null);
                   }}
-                  data-prophover-share-field-n=""
+                  data-hoverate-share-field-n=""
                 />
                 {showErrors ? (
                   <FieldError>{pickFieldError("n", formError)}</FieldError>
@@ -236,7 +236,7 @@ export const SharePage = (): ReactElement => {
                   }}
                   inputMode="numeric"
                   pattern="[01]*"
-                  data-prophover-share-field-strip=""
+                  data-hoverate-share-field-strip=""
                 />
                 {showErrors && formError !== null ? (
                   <FieldError>
@@ -249,7 +249,7 @@ export const SharePage = (): ReactElement => {
           </form.Field>
           <CopySummaryButton
             type="button"
-            data-prophover-share-copy=""
+            data-hoverate-share-copy=""
             onClick={() => {
               void handleCopy();
             }}
@@ -257,7 +257,7 @@ export const SharePage = (): ReactElement => {
             Copy summary
           </CopySummaryButton>
           {copyStatus !== null ? (
-            <CopyStatus data-prophover-share-copy-status="">
+            <CopyStatus data-hoverate-share-copy-status="">
               {copyStatus}
             </CopyStatus>
           ) : null}

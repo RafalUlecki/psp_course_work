@@ -1,10 +1,10 @@
 import {
-  PROPHOVER_EXTENSION_KEY_HEADER,
-  PROPHOVER_EXTENSION_ORIGIN_HEADER,
-} from "@/src/lib/auth/types/requireExtensionClient";
-import { createExtensionApiRouteHandlers } from "@/src/lib/http/extensionApiRoute";
-import { guardWatchlistApiAccess } from "@/src/lib/watchlist/guardWatchlistApiAccess";
-import { handleWatchlistRequest } from "@/src/lib/watchlist/handleWatchlistRequest";
+  HOVERATE_EXTENSION_KEY_HEADER,
+  HOVERATE_EXTENSION_ORIGIN_HEADER,
+} from "@/src/lib/platform/auth/types/requireExtensionClient";
+import { createExtensionApiRouteHandlers } from "@/src/lib/platform/http/extensionApiRoute";
+import { guardWatchlistApiAccess } from "@/src/lib/domains/watchlist/guardWatchlistApiAccess";
+import { handleWatchlistRequest } from "@/src/lib/domains/watchlist/handleWatchlistRequest";
 
 const watchlistHandlers = createExtensionApiRouteHandlers({
   allowMethods: "GET, POST, DELETE, OPTIONS",
@@ -13,10 +13,10 @@ const watchlistHandlers = createExtensionApiRouteHandlers({
   guard: (request, url) =>
     guardWatchlistApiAccess({
       authorizationHeader: request.headers.get("authorization"),
-      prophoverKeyHeader: request.headers.get(PROPHOVER_EXTENSION_KEY_HEADER),
+      hoverateKeyHeader: request.headers.get(HOVERATE_EXTENSION_KEY_HEADER),
       originHeader: request.headers.get("origin"),
       extensionOriginHeader: request.headers.get(
-        PROPHOVER_EXTENSION_ORIGIN_HEADER,
+        HOVERATE_EXTENSION_ORIGIN_HEADER,
       ),
       now: new Date(),
       method: request.method,

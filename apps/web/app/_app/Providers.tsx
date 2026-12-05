@@ -8,7 +8,7 @@ import {
   StyleSheetManager,
   ThemeProvider,
 } from "styled-components";
-import { createWebTheme } from "../../src/lib/design/createWebTheme";
+import { createWebTheme } from "@/src/lib/web/design/createWebTheme";
 import { WebGlobalStyle } from "./styles/webGlobalStyles";
 import { getQueryClient } from "./utils/getQueryClient";
 

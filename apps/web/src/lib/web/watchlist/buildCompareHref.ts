@@ -1,9 +1,9 @@
-import { CompareQueryParam } from "../compare/query/compareQueryParam";
+import { CompareQueryParam } from "../../domains/compare/query/compareQueryParam";
 import {
   COMPARE_DEMO_LAST_N_QUERY,
   COMPARE_DEMO_LINE_QUERY,
   COMPARE_DEMO_STAT,
-} from "../compareWeb/demoDefaults";
+} from "../compare/demoDefaults";
 
 interface BuildCompareHrefProps {
   playerId: number;

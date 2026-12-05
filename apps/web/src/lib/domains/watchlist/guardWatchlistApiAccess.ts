@@ -3,21 +3,21 @@ import {
   isExtensionClientOk,
   isGuardExtensionApiAccessOk,
   requireExtensionClient,
-} from "../auth/requireExtensionClient";
-import { requireAuth } from "../auth/requireAuth";
+} from "../../platform/auth/requireExtensionClient";
+import { requireAuth } from "../../platform/auth/requireAuth";
 import type {
   GuardExtensionApiAccessDeps,
   GuardExtensionApiAccessProps,
   GuardExtensionApiAccessResult,
-} from "../auth/types/requireExtensionClient";
-import type { AuthTokenStore } from "../auth/types/authTokenStore";
-import type { UserStore } from "../auth/types/userStore";
-import { prismaAuthTokenStore } from "../auth/prismaAuthTokenStore";
-import { prismaUserStore } from "../auth/prismaUserStore";
+} from "../../platform/auth/types/requireExtensionClient";
+import type { AuthTokenStore } from "../../platform/auth/types/authTokenStore";
+import type { UserStore } from "../../platform/auth/types/userStore";
+import { prismaAuthTokenStore } from "../../platform/auth/prismaAuthTokenStore";
+import { prismaUserStore } from "../../platform/auth/prismaUserStore";
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "../auth/requireAuthenticatedSession";
+} from "../../platform/auth/requireAuthenticatedSession";
 
 export const guardWatchlistApiAccess = async (
   props: GuardExtensionApiAccessProps,

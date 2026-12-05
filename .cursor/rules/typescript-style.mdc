@@ -1,5 +1,5 @@
 ---
-description: TypeScript style for PropHover
+description: TypeScript style for Hoverate
 globs: apps/web/**/*.ts
 alwaysApply: false
 ---
@@ -27,7 +27,7 @@ type PlayerId = number;
 // ❌
 type FilterGamesOptions = { lastN?: number }; // use interface for objects
 function filterGames({ lastN }: FilterGamesOptions) {} // no destructure in params
-catch (e: unknown) {} // no unknown/any
+catch (e: unknown) {} // no bare unknown in domain code — parse* boundaries only
 ```
 
 - Prefer small pure helpers; one level of abstraction in exported functions.

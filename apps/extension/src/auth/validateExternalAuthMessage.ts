@@ -1,4 +1,4 @@
-import { okFailureBare, okSuccess } from "psp_course_work/shared/result/okResult";
+import { okFailureBare, okSuccess } from "hoverate/shared/result/okResult";
 
 import { parseExternalAuthMessage } from "./parseExternalAuthMessage";
 import { isAllowedWebSenderOrigin } from "./resolveAllowedSenderOrigin";

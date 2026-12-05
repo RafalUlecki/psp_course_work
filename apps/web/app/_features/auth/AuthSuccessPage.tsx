@@ -3,20 +3,20 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 
-import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browserAuthAccessExpiresHandoffStorage";
-import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
-import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
-import { AUTH_SIGN_IN_PATH, EXTENSION_UNREACHABLE_NOTE } from "@/src/lib/authWeb/constants";
-import { readAuthFlowQueryParams } from "@/src/lib/authWeb/readAuthFlowQueryParams";
+import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/web/auth/browserAuthAccessExpiresHandoffStorage";
+import { browserAuthRefreshHandoffStorage } from "@/src/lib/web/auth/browserAuthRefreshHandoffStorage";
+import { browserAuthTokenStorage } from "@/src/lib/web/auth/browserAuthTokenStorage";
+import { AUTH_SIGN_IN_PATH, EXTENSION_UNREACHABLE_NOTE } from "@/src/lib/web/auth/constants";
+import { readAuthFlowQueryParams } from "@/src/lib/web/auth/readAuthFlowQueryParams";
 import {
   clearExtensionHandoffComplete,
   readExtensionHandoffComplete,
-} from "@/src/lib/authWeb/extensionHandoffSessionStorage";
-import { resolveAuthHandoff } from "@/src/lib/authWeb/resolveAuthHandoff";
-import type { ResolveAuthHandoffResult } from "@/src/lib/authWeb/resolveAuthHandoff";
+} from "@/src/lib/web/auth/extensionHandoffSessionStorage";
+import { resolveAuthHandoff } from "@/src/lib/web/auth/resolveAuthHandoff";
+import type { ResolveAuthHandoffResult } from "@/src/lib/web/auth/resolveAuthHandoff";
 
 import { AuthPageFrame } from "./components/AuthPageFrame";
-import { PropHoverMascot } from "./components/PropHoverMascot";
+import { HoverateMascot } from "./components/HoverateMascot";
 import {
   AuthTitle,
   ExtensionNote,
@@ -92,14 +92,14 @@ export const AuthSuccessPage = (): ReactElement => {
 
   return (
     <AuthPageFrame>
-      <PropHoverMascot showCheckBadge />
+      <HoverateMascot showCheckBadge />
       <AuthTitle>Signed in</AuthTitle>
-      <SuccessCopy data-prophover-auth-success="">
+      <SuccessCopy data-hoverate-auth-success="">
         You are signed in. Close this tab and return to the page where you opened
         Hoverate — the extension will load your hit rates.
       </SuccessCopy>
       {showExtensionNote ? (
-        <ExtensionNote data-prophover-extension-handoff-note="">
+        <ExtensionNote data-hoverate-extension-handoff-note="">
           {EXTENSION_UNREACHABLE_NOTE}
         </ExtensionNote>
       ) : null}

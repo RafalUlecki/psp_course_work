@@ -13,7 +13,7 @@ describe("parseLoginBody", () => {
   it("should return a lowercased email when the JSON body is valid", () => {
     const result = parseLoginBody({
       bodyText: JSON.stringify({
-        email: "Admin-A@Prophover.Local",
+        email: "Admin-A@Hoverate.Local",
         password: "password-admin-a",
       }),
     });

@@ -1,4 +1,4 @@
-import playersJson from "../../../../extension/data/players.json";
+import playersJson from "../../../../../extension/data/players.json";
 import type { ComparePlayerOption } from "./types/comparePlayerOption";
 
 const formatDisplayName = (normalizedName: string): string =>

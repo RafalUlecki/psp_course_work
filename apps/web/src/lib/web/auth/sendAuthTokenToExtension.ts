@@ -1,4 +1,4 @@
-import { PROPHOVER_AUTH_TOKEN_MESSAGE_TYPE } from "./constants";
+import { HOVERATE_AUTH_TOKEN_MESSAGE_TYPE } from "./constants";
 import { isValidChromeExtensionId } from "./isValidChromeExtensionId";
 import { isValidHandoffState } from "./isValidHandoffState";
 import type { ChromeRuntimeSendMessageResponse } from "./types/chromeRuntime";
@@ -33,7 +33,7 @@ export const sendAuthTokenToExtension = (
     chromeRuntime.sendMessage(
       extensionId,
       {
-        type: PROPHOVER_AUTH_TOKEN_MESSAGE_TYPE,
+        type: HOVERATE_AUTH_TOKEN_MESSAGE_TYPE,
         token,
         state,
         refreshToken,

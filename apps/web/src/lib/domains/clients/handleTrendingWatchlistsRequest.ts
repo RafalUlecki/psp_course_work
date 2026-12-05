@@ -1,10 +1,10 @@
 import {
   isRequireAdminSessionOk,
   requireAdminSession,
-} from "../auth/requireAdminSession";
+} from "../../platform/auth/requireAdminSession";
 import { prismaWatchlistStore } from "../watchlist/prismaWatchlistStore";
 import type { WatchlistStore } from "../watchlist/types/watchlistStore";
-import { badRequestJson, jsonHttpOk } from "../http/jsonHttpResult";
+import { badRequestJson, jsonHttpOk } from "../../platform/http/jsonHttpResult";
 import { parseTrendingLimit } from "./parseTrendingLimit";
 import { rankTrendingPlayers } from "./rankTrendingPlayers";
 import type {

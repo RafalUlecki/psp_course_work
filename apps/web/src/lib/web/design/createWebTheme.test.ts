@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { createWebTheme } from "./createWebTheme";
-import { prophoverTheme } from "hoverate/shared/design/theme";
+import { hoverateTheme } from "hoverate/shared/design/theme";
 
 test("should prefix font stacks with next/font CSS variables when createWebTheme runs", () => {
   const theme = createWebTheme();
@@ -12,10 +12,10 @@ test("should prefix font stacks with next/font CSS variables when createWebTheme
   assert.match(theme.fontMono, /^var\(--ph-font-mono\),/);
 });
 
-test("should keep non-font theme fields aligned with prophoverTheme when createWebTheme runs", () => {
+test("should keep non-font theme fields aligned with hoverateTheme when createWebTheme runs", () => {
   const theme = createWebTheme();
 
-  assert.equal(theme.primary, prophoverTheme.primary);
-  assert.equal(theme.success, prophoverTheme.success);
-  assert.equal(theme.cardWidth, prophoverTheme.cardWidth);
+  assert.equal(theme.primary, hoverateTheme.primary);
+  assert.equal(theme.success, hoverateTheme.success);
+  assert.equal(theme.cardWidth, hoverateTheme.cardWidth);
 });

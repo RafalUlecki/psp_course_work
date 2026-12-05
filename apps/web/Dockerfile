@@ -2,7 +2,7 @@
 #   docker compose build
 #   docker build -f apps/web/Dockerfile .
 #
-# apps/web depends on the root package via "psp_course_work": "file:../..",
+# apps/web depends on the root package via "hoverate": "file:../..",
 # so the build context is the monorepo root. Reusable later for PH-48.
 
 FROM node:20-bookworm-slim AS deps
@@ -34,7 +34,7 @@ COPY apps/web ./apps/web
 WORKDIR /repo/apps/web
 
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV DATABASE_URL=postgresql://prophover:prophover@postgres:5432/prophover
+ENV DATABASE_URL=postgresql://hoverate:hoverate@postgres:5432/hoverate
 ENV AUTH_TOKEN_TTL_DAYS=14
 ENV AUTH_REQUIRED=true
 

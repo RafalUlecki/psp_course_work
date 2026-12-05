@@ -1,4 +1,4 @@
-# PropHover — instructions for AI agents (including Cloud)
+# Hoverate — instructions for AI agents (including Cloud)
 
 **Read this before implementing any Linear task.** Also apply all rules in `.cursor/rules/`.
 
@@ -6,7 +6,7 @@
 
 - `apps/web` — Next.js App Router, TypeScript, Prisma → Postgres, `src/lib/` for business logic
 - `apps/extension` — Chrome MV3 (Vite + React + styled-components + TanStack Query); load unpacked from `apps/extension/dist` after `npm run build`
-- **`shared/`** — cross-app TypeScript (web + extension). Import as `psp_course_work/shared/<path>` (no extension). Root `package.json` maps `./shared/*` → `shared/*.ts`; **do not** add per-file export entries when you add a module under `shared/`.
+- **`shared/`** — cross-app TypeScript (web + extension). Import as `hoverate/shared/<path>` (no extension). Root `package.json` maps `./shared/*` → `shared/*.ts`; **do not** add per-file export entries when you add a module under `shared/`.
 - API: thin `app/api/**/route.ts` handlers → call `src/lib` → JSON (no business logic in routes)
 - Query/body validation at the boundary: **Zod** next to the parser (e.g. `hitRate/query/`; or `schemas/` when a domain uses that layout). Keep API error strings in that module’s `errors.ts`.
 
@@ -17,14 +17,15 @@
 - Functions: `const name = (props: Props): ReturnType => { ... }` (arrow functions, explicit return types)
 - **Do not** destructure parameters in `()`; take one object and destructure inside the body
 - **`interface`** for object shapes; **`type`** for unions / primitives / aliases (e.g. `type Id = number | null`)
-- **No `any` or `unknown`**
+- **No `any`**. **`unknown`** only in `parse*` at HTTP/storage boundaries; narrow with Zod, `parseJsonObject`, or type guards before domain code.
 
 ### File layout (`apps/web`)
 
 - Routes: keep `page.tsx` / `layout.tsx` thin; UI in `app/_features/<feature>/` or `app/_app/`
 - `PascalCase.tsx` for pages and components; **`camelCase.ts`** for utils, types, styles
-- `src/lib/<domain>/` per area (`gameLogs/`, `hitRate/`). Shared: `src/lib/prisma.ts`
-- Types: `src/lib/<domain>/types/<sameBaseNameAsHelper>.ts` when needed; **`interface`** for option objects
+- `src/lib/platform/`, `src/lib/domains/<name>/`, `src/lib/web/`, `src/lib/tooling/` — see [`apps/web/src/lib/README.md`](apps/web/src/lib/README.md)
+- Prisma client: `src/lib/prisma.ts`
+- Types: `src/lib/<layer>/<name>/types/<sameBaseNameAsHelper>.ts` when needed; **`interface`** for option objects
 
 ### Tests (`*.test.ts`)
 

@@ -1,5 +1,5 @@
 import type { GameVenue } from "hoverate/shared/gameLogs/venue";
-import { resolvePlayerId } from "../players/playerNameMap";
+import { resolvePlayerId } from "../../domains/players/playerNameMap";
 import { ESPN_GAME_LOG_SOURCE } from "./constants";
 import { PROVIDER_SUMMARY_SHAPE_ERROR } from "./errors";
 import type { ImportedGameLogRow } from "./types/importedGameLogRow";

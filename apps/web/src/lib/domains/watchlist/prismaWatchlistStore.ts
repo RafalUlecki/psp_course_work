@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import type { WatchlistStore } from "./types/watchlistStore";
 
 const itemSelect = {

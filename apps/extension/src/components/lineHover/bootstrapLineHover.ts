@@ -1,11 +1,11 @@
 import { OVERLAY_HOST_ATTR } from "../../lib/genericProp/constants/genericPropConstants";
 
-import { startGenericPropHover } from "./startGenericPropHover";
+import { startLineHover } from "./startLineHover";
 
 const hasOverlayHost = (): boolean =>
   document.querySelector(`[${OVERLAY_HOST_ATTR}]`) !== null;
 
-export const bootstrapGenericPropHover = (): void => {
+export const bootstrapLineHover = (): void => {
   if (document.body === null) {
     return;
   }
@@ -15,7 +15,7 @@ export const bootstrapGenericPropHover = (): void => {
   }
 
   try {
-    startGenericPropHover();
+    startLineHover();
     console.info("[Hoverate] hover overlay mounted on", window.location.href);
   } catch (error) {
     console.error("[Hoverate] failed to mount hover overlay", error);
@@ -52,10 +52,10 @@ const watchForBody = (onBody: () => void): void => {
   observer.observe(root, { childList: true });
 };
 
-export const scheduleGenericPropHoverBootstrap = (): void => {
+export const scheduleLineHoverBootstrap = (): void => {
   watchForBody(() => {
     window.setTimeout(() => {
-      bootstrapGenericPropHover();
+      bootstrapLineHover();
     }, 0);
   });
 };

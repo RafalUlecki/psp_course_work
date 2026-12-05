@@ -1,5 +1,5 @@
-import { handleAccuracyRequest } from "@/src/lib/accuracy/handleAccuracyRequest";
-import { withRateLimit } from "@/src/lib/rateLimit";
+import { handleAccuracyRequest } from "@/src/lib/domains/accuracy/handleAccuracyRequest";
+import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 export const GET = async (request: Request): Promise<Response> =>
   withRateLimit({

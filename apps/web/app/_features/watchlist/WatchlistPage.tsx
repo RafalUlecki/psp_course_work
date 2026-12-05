@@ -8,22 +8,22 @@ import { useEffect, useState, type ReactElement } from "react";
 import type { ZodError } from "zod";
 
 import { useBrowserAuthToken } from "@/app/_app/hooks/useBrowserAuthToken";
-import { MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } from "@/src/lib/marketingWeb/marketingNavLinks";
-import { badResponseStatus } from "@/src/lib/apiWeb/fetchJsonApiResult";
-import { buildSignInPathWithReturn } from "@/src/lib/authWeb/buildSignInPathWithReturn";
-import { signInAfterUnauthorized } from "@/src/lib/authWeb/signInAfterUnauthorized";
-import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
-import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
-import { fetchUserPreferences } from "@/src/lib/userPreferencesWeb/fetchUserPreferences";
-import { patchUserPreferences } from "@/src/lib/userPreferencesWeb/patchUserPreferences";
+import { MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } from "@/src/lib/web/marketing/marketingNavLinks";
+import { badResponseStatus } from "@/src/lib/web/api/fetchJsonApiResult";
+import { buildSignInPathWithReturn } from "@/src/lib/web/auth/buildSignInPathWithReturn";
+import { signInAfterUnauthorized } from "@/src/lib/web/auth/signInAfterUnauthorized";
+import { loadComparePlayerOptions } from "@/src/lib/web/compare/loadComparePlayerOptions";
+import { resolveComparePlayerLabel } from "@/src/lib/web/compare/resolveComparePlayerLabel";
+import { fetchUserPreferences } from "@/src/lib/web/userPreferences/fetchUserPreferences";
+import { patchUserPreferences } from "@/src/lib/web/userPreferences/patchUserPreferences";
 import {
   userPreferencesFormSchema,
   type UserPreferencesFormValues,
-} from "@/src/lib/userPreferencesWeb/userPreferencesFormSchema";
-import { buildCompareHref } from "@/src/lib/watchlistWeb/buildCompareHref";
-import { WATCHLIST_PATH } from "@/src/lib/watchlistWeb/constants";
-import { fetchWatchlist } from "@/src/lib/watchlistWeb/fetchWatchlist";
-import { removeWatchlistPlayer } from "@/src/lib/watchlistWeb/removeWatchlistPlayer";
+} from "@/src/lib/web/userPreferences/userPreferencesFormSchema";
+import { buildCompareHref } from "@/src/lib/web/watchlist/buildCompareHref";
+import { WATCHLIST_PATH } from "@/src/lib/web/watchlist/constants";
+import { fetchWatchlist } from "@/src/lib/web/watchlist/fetchWatchlist";
+import { removeWatchlistPlayer } from "@/src/lib/web/watchlist/removeWatchlistPlayer";
 
 import { MarketingNav } from "../marketing/MarketingNav";
 import {
@@ -199,14 +199,14 @@ export const WatchlistPage = (): ReactElement => {
     <>
       <MarketingNav howItWorksHref={MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF} />
       <WatchlistPageFrame>
-      <WatchlistTitle data-prophover-watchlist-title="">
+      <WatchlistTitle data-hoverate-watchlist-title="">
         Watchlist
       </WatchlistTitle>
       <WatchlistSubtitle>
         Your starred players on Hoverate — personal to your account.
       </WatchlistSubtitle>
 
-      <PreferencesCard data-prophover-user-default-last-n="">
+      <PreferencesCard data-hoverate-user-default-last-n="">
         <PreferencesHeading>Default last N</PreferencesHeading>
         <PreferencesForm
           onSubmit={(event) => {
@@ -265,7 +265,7 @@ export const WatchlistPage = (): ReactElement => {
       {loading ? <LoadingText>Loading watchlist…</LoadingText> : null}
 
       {!loading && items.length === 0 ? (
-        <EmptyState data-prophover-watchlist-empty="">
+        <EmptyState data-hoverate-watchlist-empty="">
           <EmptyTitle>No starred players yet</EmptyTitle>
           <EmptyCopy>
             Star players with the Hoverate extension on a supported event page.
@@ -277,7 +277,7 @@ export const WatchlistPage = (): ReactElement => {
       ) : null}
 
       {items.length > 0 ? (
-        <ItemList data-prophover-watchlist-list="">
+        <ItemList data-hoverate-watchlist-list="">
           {items.map((item) => {
             const label = resolveComparePlayerLabel({
               playerId: item.playerId,
@@ -285,7 +285,7 @@ export const WatchlistPage = (): ReactElement => {
             });
 
             return (
-              <ItemRow key={item.id} data-prophover-watchlist-item="">
+              <ItemRow key={item.id} data-hoverate-watchlist-item="">
                 <PlayerName>{label}</PlayerName>
                 <ItemActions>
                   <SecondaryButton

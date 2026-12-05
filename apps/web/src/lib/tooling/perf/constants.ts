@@ -5,8 +5,8 @@ import {
 import { DEFAULT_LAST_N_TEN } from "hoverate/shared/clientSettings/defaultLastN";
 import { STAT_KEY_PTS } from "hoverate/shared/hitRate/statKey";
 
-import { DEV_USERS } from "../auth/devUsers";
-import { COMPARE_DEMO_LINE, COMPARE_DEMO_PLAYER_ID_A } from "../compareWeb/demoDefaults";
+import { DEV_USERS } from "../../platform/auth/devUsers";
+import { COMPARE_DEMO_LINE, COMPARE_DEMO_PLAYER_ID_A } from "../../web/compare/demoDefaults";
 
 export const PERF_HIT_RATE_PATH = HIT_RATE_API_PATH;
 export const PERF_LOGIN_PATH = LOGIN_API_PATH;

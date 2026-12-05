@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defaultLastNSchema } from "../clientSettings/defaultLastNSchema";
+import { defaultLastNSchema } from "../../domains/clientSettings/defaultLastNSchema";
 
 export const userPreferencesFormSchema = z.object({
   defaultLastN: defaultLastNSchema,

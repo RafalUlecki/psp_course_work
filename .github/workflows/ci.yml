@@ -14,14 +14,14 @@ jobs:
       run:
         working-directory: apps/web
     env:
-      DATABASE_URL: postgresql://prophover:prophover@localhost:5432/prophover
+      DATABASE_URL: postgresql://hoverate:hoverate@localhost:5432/hoverate
     services:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: prophover
-          POSTGRES_PASSWORD: prophover
-          POSTGRES_DB: prophover
+          POSTGRES_USER: hoverate
+          POSTGRES_PASSWORD: hoverate
+          POSTGRES_DB: hoverate
         ports:
           - 5432:5432
         options: >-
@@ -38,16 +38,11 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: |
-            apps/web/package-lock.json
-            apps/extension/package-lock.json
+          cache-dependency-path: package-lock.json
 
-      - name: Install web dependencies
+      - name: Install dependencies
         run: npm ci
-
-      - name: Install extension dependencies
-        working-directory: apps/extension
-        run: npm ci
+        working-directory: .
 
       - name: Lint
         run: npm run lint

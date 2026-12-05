@@ -11,7 +11,7 @@ export const requestStartSignIn = (): Promise<boolean> =>
       const lastError = chrome.runtime.lastError;
 
       if (lastError !== undefined) {
-        console.error("[PropHover] start sign-in:", lastError.message);
+        console.error("[Hoverate] start sign-in:", lastError.message);
         resolve(false);
         return;
       }

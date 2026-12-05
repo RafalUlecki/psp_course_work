@@ -6,7 +6,7 @@ import {
   readBrowserAuthTokenSnapshot,
   serverBrowserAuthTokenSnapshot,
   subscribeBrowserAuthToken,
-} from "@/src/lib/authWeb/browserAuthTokenStorage";
+} from "@/src/lib/web/auth/browserAuthTokenStorage";
 
 export const useBrowserAuthToken = (): string | null =>
   useSyncExternalStore(

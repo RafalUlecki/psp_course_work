@@ -2,7 +2,7 @@ import { parseJsonObject } from "hoverate/shared/http/parseJsonObject";
 import { okFailure, okSuccess } from "hoverate/shared/result/okResult";
 import { z } from "zod";
 
-import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
+import { firstZodErrorMessage } from "../../../platform/zod/firstZodIssueMessage";
 import {
   INVALID_JSON_BODY_ERROR,
   INVALID_PLAYER_ID_ERROR,

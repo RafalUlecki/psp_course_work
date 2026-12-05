@@ -1,7 +1,7 @@
 import { JSON_REQUEST_HEADERS } from "hoverate/shared/http/jsonRequest";
 import { fetchNetworkFailure } from "hoverate/shared/result/fetchApiResult";
 
-import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
+import { fetchWithAuthToken } from "../auth/fetchWithAuthToken";
 
 import type { FetchJsonApiResult } from "./fetchJsonApiResult";
 import {

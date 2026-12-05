@@ -1,9 +1,9 @@
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "@/src/lib/auth/requireAuthenticatedSession";
-import { createExtensionApiRouteHandlers } from "@/src/lib/http/extensionApiRoute";
-import { handleMeRequest } from "@/src/lib/me/handleMeRequest";
+} from "@/src/lib/platform/auth/requireAuthenticatedSession";
+import { createExtensionApiRouteHandlers } from "@/src/lib/platform/http/extensionApiRoute";
+import { handleMeRequest } from "@/src/lib/domains/me/handleMeRequest";
 
 const meHandlers = createExtensionApiRouteHandlers({
   allowMethods: "GET, OPTIONS",

@@ -6,12 +6,12 @@ Chrome Manifest V3 content script for `https://www.betsson.lt/*`. Full prerequis
 
 Looks for player-name + line rows (bundled `players.json`) under a points market header containing `taškai` and not `+` (e.g. **Žaidėjo pelnyti taškai**). Hit-rate requests go through the background service worker to `GET /api/hit-rate` with `Authorization: Bearer <token>` when you are signed in. The hover card is a fixed overlay on `document.body` (last-N, venue, line slider, watchlist star).
 
-When you are signed out, the hover card shows a **Sign in** prompt and does not load data. After sign-in, the web app sends the token back to the extension via `externally_connectable` (`chrome.runtime.sendMessage` with `{ type: "prophover:auth-token", token, state }`).
+When you are signed out, the hover card shows a **Sign in** prompt and does not load data. After sign-in, the web app sends the token back to the extension via `externally_connectable` (`chrome.runtime.sendMessage` with `{ type: "hoverate:auth-token", token, state }`).
 
 ## Sign-in contract (shared with PH-33)
 
 - Extension opens `<WEB_URL>/auth/sign-in?ext=1&state=<random>&extId=<chrome.runtime.id>` in a new tab.
-- Web success page calls `chrome.runtime.sendMessage(extId, { type: "prophover:auth-token", token, state })`.
+- Web success page calls `chrome.runtime.sendMessage(extId, { type: "hoverate:auth-token", token, state })`.
 - Background validates origin, message type, and single-use `state` (about 10 minutes), then stores the token in `chrome.storage.local` only.
 
 Configure `VITE_WEB_APP_BASE` and `VITE_HIT_RATE_API_BASE` in `.env` (defaults to `http://localhost:3000` for both).

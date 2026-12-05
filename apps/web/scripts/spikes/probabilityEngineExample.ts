@@ -6,14 +6,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { DEMO_CSV_RELATIVE_PATH } from "@/src/lib/demoSeed/constants/demoSeedConstants";
-import { parsePlayerStatisticsCsv } from "@/src/lib/demoSeed/parsePlayerStatistics";
-import { rowsForPlayerIds } from "@/src/lib/demoSeed/selectDemoPlayers";
-import type { PlayerStatisticsRow } from "@/src/lib/demoSeed/types/playerStatisticsRow";
-import type { PlayerGame } from "@/src/lib/gameLogs/types/playerGame";
-import { computeHitRate } from "@/src/lib/hitRate/computeHitRate";
-import { filterGames } from "@/src/lib/hitRate/filterGames";
-import { isHit } from "psp_course_work/shared/hitRate/isHit";
+import { DEMO_CSV_RELATIVE_PATH } from "@/src/lib/tooling/demoSeed/constants/demoSeedConstants";
+import { parsePlayerStatisticsCsv } from "@/src/lib/tooling/demoSeed/parsePlayerStatistics";
+import { rowsForPlayerIds } from "@/src/lib/tooling/demoSeed/selectDemoPlayers";
+import type { PlayerStatisticsRow } from "@/src/lib/tooling/demoSeed/types/playerStatisticsRow";
+import type { PlayerGame } from "@/src/lib/domains/gameLogs/types/playerGame";
+import { computeHitRate } from "@/src/lib/domains/hitRate/computeHitRate";
+import { filterGames } from "@/src/lib/domains/hitRate/filterGames";
+import { isHit } from "hoverate/shared/hitRate/isHit";
 
 const PLAYER_ID = 203999;
 const STAT = "pts" as const;

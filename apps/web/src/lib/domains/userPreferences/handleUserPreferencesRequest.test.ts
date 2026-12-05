@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { UNAUTHORIZED_ERROR } from "../auth/errors";
-import type { RequireAuthSkipped } from "../auth/types/requireAuth";
+import { UNAUTHORIZED_ERROR } from "../../platform/auth/errors";
+import type { RequireAuthSkipped } from "../../platform/auth/types/requireAuth";
 import { TEST_CLIENT_A_ID } from "../clients/constants";
 import { createMemoryUserPreferencesStore } from "./memoryUserPreferencesStore";
 import { handleUserPreferencesRequest } from "./handleUserPreferencesRequest";

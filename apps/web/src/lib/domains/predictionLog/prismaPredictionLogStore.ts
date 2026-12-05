@@ -1,6 +1,6 @@
 import type { StatKey } from "hoverate/shared/hitRate/statKey";
 
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import type { PredictionLogStore } from "./types/predictionLogStore";
 
 export const prismaPredictionLogStore: PredictionLogStore = {

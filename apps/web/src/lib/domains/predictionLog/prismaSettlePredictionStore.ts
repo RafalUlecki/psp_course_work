@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import type { StatKey } from "hoverate/shared/hitRate/statKey";
 import type {
   SettleGameLogReader,

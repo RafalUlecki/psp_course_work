@@ -1,4 +1,4 @@
-import { designTokens } from "psp_course_work/shared/design/tokens";
+import { designTokens } from "hoverate/shared/design/tokens";
 
 /** Auth screens — re-uses shared brand tokens (guide p.14). */
 export const authBrandTokens = {

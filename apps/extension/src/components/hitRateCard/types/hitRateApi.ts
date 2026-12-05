@@ -1,4 +1,4 @@
-import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
+import type { GameVenue } from "hoverate/shared/gameLogs/venue";
 
 export type HitRateGameVenue = GameVenue;
 

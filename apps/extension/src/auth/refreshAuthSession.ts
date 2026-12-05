@@ -1,10 +1,10 @@
-import { parseAuthTokenPairJson } from "psp_course_work/shared/auth/parseAuthTokenPairJson";
-import type { AuthTokenPairJsonFields } from "psp_course_work/shared/auth/parseAuthTokenPairJson";
-import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
-import { okFailureBare, okSuccess } from "psp_course_work/shared/result/okResult";
+import { parseAuthTokenPairJson } from "hoverate/shared/auth/parseAuthTokenPairJson";
+import type { AuthTokenPairJsonFields } from "hoverate/shared/auth/parseAuthTokenPairJson";
+import { parseJsonObject } from "hoverate/shared/http/parseJsonObject";
+import { okFailureBare, okSuccess } from "hoverate/shared/result/okResult";
 
 import { extensionClientHeaderRecord } from "./buildExtensionApiHeaders";
-import { REFRESH_API_PATH } from "psp_course_work/shared/api/paths";
+import { REFRESH_API_PATH } from "hoverate/shared/api/paths";
 import type {
   RefreshAuthSessionProps,
   RefreshAuthSessionResult,

@@ -3,29 +3,29 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PrismaClient, Venue } from "@prisma/client";
 
-import { DEV_USERS } from "../src/lib/auth/devUsers";
+import { DEV_USERS } from "../src/lib/platform/auth/devUsers";
 import {
   TEST_CLIENT_A_ID,
   TEST_CLIENT_B_ID,
-} from "../src/lib/clients/constants";
+} from "../src/lib/domains/clients/constants";
 import {
   DEMO_CSV_RELATIVE_PATH,
   DEMO_CSV_SOURCE,
-} from "../src/lib/demoSeed/constants/demoSeedConstants";
-import { parsePlayerStatisticsCsv } from "../src/lib/demoSeed/parsePlayerStatistics";
+} from "../src/lib/tooling/demoSeed/constants/demoSeedConstants";
+import { parsePlayerStatisticsCsv } from "../src/lib/tooling/demoSeed/parsePlayerStatistics";
 import {
   latestPlayersFromRows,
   parsePlayerNameList,
   resolveRequestedPlayers,
   rowsForPlayerIds,
-} from "../src/lib/demoSeed/selectDemoPlayers";
-import type { DemoPlayer } from "../src/lib/demoSeed/types/demoPlayer";
-import type { PlayerStatisticsRow } from "../src/lib/demoSeed/types/playerStatisticsRow";
-import { recordRefreshRun } from "../src/lib/dataRefreshRuns/recordRefreshRun";
+} from "../src/lib/tooling/demoSeed/selectDemoPlayers";
+import type { DemoPlayer } from "../src/lib/tooling/demoSeed/types/demoPlayer";
+import type { PlayerStatisticsRow } from "../src/lib/tooling/demoSeed/types/playerStatisticsRow";
+import { recordRefreshRun } from "../src/lib/tooling/dataRefreshRuns/recordRefreshRun";
 import {
   buildPlayerNameMap,
   toPlayersJson,
-} from "../src/lib/players/playerNameMap";
+} from "../src/lib/domains/players/playerNameMap";
 import { seedDemoPredictionLogs } from "./seedDemoPredictionLogs";
 import { seedDevUsers } from "./seedDevUsers";
 import { seedDevWatchlistItems } from "./seedDevWatchlistItems";

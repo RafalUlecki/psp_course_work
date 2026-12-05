@@ -1,10 +1,10 @@
 import styled from "styled-components";
 
-import type { HitRateThresholdFill } from "psp_course_work/shared/design/resolveHitRateThresholdFill";
+import type { HitRateThresholdFill } from "hoverate/shared/design/resolveHitRateThresholdFill";
 import {
   HIT_STRIP_CELL_HIT,
   type HitStripCellState,
-} from "psp_course_work/shared/hitRate/hitStripCell";
+} from "hoverate/shared/hitRate/hitStripCell";
 
 export const ComparePageFrame = styled.main`
   max-width: 960px;

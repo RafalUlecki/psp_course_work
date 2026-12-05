@@ -1,7 +1,7 @@
 import {
   DEFAULT_LAST_N_FIVE,
   DEFAULT_LAST_N_TEN,
-} from "psp_course_work/shared/clientSettings/defaultLastN";
+} from "hoverate/shared/clientSettings/defaultLastN";
 
 export enum HitRateLastN {
   Five = DEFAULT_LAST_N_FIVE,

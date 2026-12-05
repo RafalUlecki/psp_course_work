@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import { toDefaultLastN } from "../clientSettings/constants";
 import type { UserPreferencesStore } from "./types/userPreferencesStore";
 

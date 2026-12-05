@@ -2,14 +2,14 @@ import {
   buildExtensionCorsHeaders,
   guardExtensionApiFromRequest,
   jsonHttpResponse,
-} from "@/src/lib/http/extensionApiRoute";
-import { handleHitRateRequest } from "@/src/lib/hitRate/handleHitRateRequest";
+} from "@/src/lib/platform/http/extensionApiRoute";
+import { handleHitRateRequest } from "@/src/lib/domains/hitRate/handleHitRateRequest";
 import {
   logShownPrediction,
   shouldLogHitRatePrediction,
-} from "@/src/lib/predictionLog/logShownPrediction";
-import { isGuardExtensionApiAccessOk } from "@/src/lib/auth/requireExtensionClient";
-import { withRateLimit } from "@/src/lib/rateLimit";
+} from "@/src/lib/domains/predictionLog/logShownPrediction";
+import { isGuardExtensionApiAccessOk } from "@/src/lib/platform/auth/requireExtensionClient";
+import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const hitRateCorsHeaders = buildExtensionCorsHeaders({
   allowMethods: "GET, OPTIONS",

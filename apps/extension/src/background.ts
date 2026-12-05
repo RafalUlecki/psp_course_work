@@ -3,7 +3,7 @@ import {
   AUTH_REVOKE_API_PATH,
   HIT_RATE_API_PATH,
   WATCHLIST_API_PATH,
-} from "psp_course_work/shared/api/paths";
+} from "hoverate/shared/api/paths";
 
 import {
   ACCESS_TOKEN_REFRESH_BUFFER_MS,
@@ -37,7 +37,7 @@ import {
   apiMessageUnauthorized,
 } from "./auth/apiMessageFailure";
 import { validateExternalAuthMessage } from "./auth/validateExternalAuthMessage";
-import { okFailureBare } from "psp_course_work/shared/result/okResult";
+import { okFailureBare } from "hoverate/shared/result/okResult";
 import type { FetchProfileResponse } from "./auth/types/runtimeMessages";
 import {
   FETCH_HIT_RATE_MESSAGE,
@@ -286,7 +286,7 @@ const startSignInFlow = (): void => {
         const lastError = chrome.runtime.lastError;
 
         if (lastError !== undefined) {
-          console.error("[PropHover] open sign-in tab:", lastError.message);
+          console.error("[Hoverate] open sign-in tab:", lastError.message);
         }
       });
     });

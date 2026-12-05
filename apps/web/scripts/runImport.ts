@@ -2,21 +2,21 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { prismaDataRefreshRunWriter } from "../src/lib/dataRefreshRuns/prismaDataRefreshRunStore";
-import { createImportAdvisoryLock } from "../src/lib/gameLogImport/createImportAdvisoryLock";
-import { defaultImportSince } from "../src/lib/gameLogImport/defaultImportSince";
-import { createEspnProvider } from "../src/lib/gameLogImport/espn/createEspnProvider";
-import { logImportResult, runGameLogImport } from "../src/lib/gameLogImport/runGameLogImport";
-import { onImportFailure } from "../src/lib/gameLogImport/onImportFailure";
-import { parseImportCliArgs } from "../src/lib/gameLogImport/parseImportCliArgs";
-import { createPrismaGameLogImportDb } from "../src/lib/gameLogImport/prismaGameLogImportDb";
-import { readImportConfig } from "../src/lib/gameLogImport/readImportConfig";
+import { prismaDataRefreshRunWriter } from "../src/lib/tooling/dataRefreshRuns/prismaDataRefreshRunStore";
+import { createImportAdvisoryLock } from "../src/lib/tooling/gameLogImport/createImportAdvisoryLock";
+import { defaultImportSince } from "../src/lib/tooling/gameLogImport/defaultImportSince";
+import { createEspnProvider } from "../src/lib/tooling/gameLogImport/espn/createEspnProvider";
+import { logImportResult, runGameLogImport } from "../src/lib/tooling/gameLogImport/runGameLogImport";
+import { onImportFailure } from "../src/lib/tooling/gameLogImport/onImportFailure";
+import { parseImportCliArgs } from "../src/lib/tooling/gameLogImport/parseImportCliArgs";
+import { createPrismaGameLogImportDb } from "../src/lib/tooling/gameLogImport/prismaGameLogImportDb";
+import { readImportConfig } from "../src/lib/tooling/gameLogImport/readImportConfig";
 import { prisma } from "../src/lib/prisma";
-import { settlePredictions } from "../src/lib/predictionLog/settlePredictions";
+import { settlePredictions } from "../src/lib/domains/predictionLog/settlePredictions";
 import {
   prismaSettleGameLogReader,
   prismaSettlePredictionStore,
-} from "../src/lib/predictionLog/prismaSettlePredictionStore";
+} from "../src/lib/domains/predictionLog/prismaSettlePredictionStore";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.join(scriptDir, "..");

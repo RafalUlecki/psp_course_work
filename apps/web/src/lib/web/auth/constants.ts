@@ -2,12 +2,12 @@ export const AUTH_SIGN_IN_PATH = "/auth/sign-in";
 export const AUTH_REGISTER_PATH = "/auth/register";
 export const AUTH_SUCCESS_PATH = "/auth/success";
 
-export const AUTH_TOKEN_STORAGE_KEY = "prophoverAuthToken";
-export const AUTH_REFRESH_HANDOFF_STORAGE_KEY = "prophoverAuthRefreshHandoff";
+export const AUTH_TOKEN_STORAGE_KEY = "hoverateAuthToken";
+export const AUTH_REFRESH_HANDOFF_STORAGE_KEY = "hoverateAuthRefreshHandoff";
 export const AUTH_ACCESS_EXPIRES_HANDOFF_STORAGE_KEY =
-  "prophoverAuthAccessExpiresHandoff";
+  "hoverateAuthAccessExpiresHandoff";
 
-export const PROPHOVER_AUTH_TOKEN_MESSAGE_TYPE = "prophover:auth-token";
+export const HOVERATE_AUTH_TOKEN_MESSAGE_TYPE = "hoverate:auth-token";
 
 export const EXTENSION_FLOW_QUERY_VALUE = "1";
 

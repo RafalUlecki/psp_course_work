@@ -1,9 +1,9 @@
-import { normalizePlayerName } from "../players/normalizePlayerName";
+import { normalizePlayerName } from "../../domains/players/normalizePlayerName";
 import {
   buildPlayerNameMap,
   collectMissingPlayerNames,
   resolvePlayerId,
-} from "../players/playerNameMap";
+} from "../../domains/players/playerNameMap";
 import type { DemoPlayer } from "./types/demoPlayer";
 import type { PlayerStatisticsRow } from "./types/playerStatisticsRow";
 

@@ -26,14 +26,14 @@ export const HitRateLastUpdatedFooter = (
 
   if (stale) {
     return (
-      <LastUpdatedStalePill data-prophover-last-updated="" data-prophover-stale="">
+      <LastUpdatedStalePill data-hoverate-last-updated="" data-hoverate-stale="">
         {label}
       </LastUpdatedStalePill>
     );
   }
 
   return (
-    <LastUpdatedFooter data-prophover-last-updated="">
+    <LastUpdatedFooter data-hoverate-last-updated="">
       {label}
     </LastUpdatedFooter>
   );

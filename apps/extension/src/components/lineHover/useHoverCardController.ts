@@ -4,7 +4,7 @@ import type { PropRow } from "../../lib/genericProp/types/propRow";
 import type {
   ActiveProp,
   HoverCardController,
-} from "./types/genericPropHover";
+} from "./types/lineHover";
 
 const HIDE_CARD_DELAY_MS = 50;
 const CARD_INTERACTION_GRACE_MS = 600;

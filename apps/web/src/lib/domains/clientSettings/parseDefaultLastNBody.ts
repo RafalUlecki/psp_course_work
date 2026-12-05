@@ -1,7 +1,7 @@
 import { parseJsonObject } from "hoverate/shared/http/parseJsonObject";
 import { okFailure, okSuccess } from "hoverate/shared/result/okResult";
 
-import { firstZodErrorMessage } from "../zod/firstZodIssueMessage";
+import { firstZodErrorMessage } from "../../platform/zod/firstZodIssueMessage";
 import { defaultLastNSchema } from "./defaultLastNSchema";
 import {
   INVALID_DEFAULT_LAST_N_ERROR,

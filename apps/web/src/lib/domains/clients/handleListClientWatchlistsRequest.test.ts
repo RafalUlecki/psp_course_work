@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FORBIDDEN_ERROR } from "../auth/errors";
-import { createMemoryUserStore } from "../auth/memoryUserStore";
+import { FORBIDDEN_ERROR } from "../../platform/auth/errors";
+import { createMemoryUserStore } from "../../platform/auth/memoryUserStore";
 import type {
   RequireAuthAuthenticated,
   RequireAuthSkipped,
-} from "../auth/types/requireAuth";
+} from "../../platform/auth/types/requireAuth";
 import type { UserRole } from "hoverate/shared/auth/userRole";
-import type { UserStore } from "../auth/types/userStore";
+import type { UserStore } from "../../platform/auth/types/userStore";
 import type {
   WatchlistItemRecord,
   WatchlistStore,

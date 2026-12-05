@@ -1,6 +1,10 @@
 {
-  "name": "psp_course_work",
+  "name": "hoverate",
   "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/extension"
+  ],
   "exports": {
     "./shared/*": "./shared/*.ts"
   },

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FORBIDDEN_ERROR } from "../auth/errors";
+import { FORBIDDEN_ERROR } from "../../platform/auth/errors";
 import { CLIENT_ID_HEADER, TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../clients/constants";
 import { WATCHLIST_ITEM_NOT_FOUND_ERROR } from "./errors";
 import { handleWatchlistRequest } from "./handleWatchlistRequest";

@@ -1,7 +1,7 @@
-import { prismaUserStore } from "@/src/lib/auth/prismaUserStore";
-import type { UserStore } from "@/src/lib/auth/types/userStore";
+import { prismaUserStore } from "@/src/lib/platform/auth/prismaUserStore";
+import type { UserStore } from "@/src/lib/platform/auth/types/userStore";
 
-import { jsonHttpOk, notFoundJson } from "../http/jsonHttpResult";
+import { jsonHttpOk, notFoundJson } from "../../platform/http/jsonHttpResult";
 import { USER_NOT_FOUND_ERROR } from "./errors";
 import type { HandleMeRequestProps } from "./types/handleMeRequest";
 import type { MeHttpResult } from "./types/meApi";

@@ -4,13 +4,13 @@ import { useRouter } from "next/navigation";
 import type { ReactElement } from "react";
 
 import { useBrowserAuthToken } from "@/app/_app/hooks/useBrowserAuthToken";
-import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
+import { browserAuthTokenStorage } from "@/src/lib/web/auth/browserAuthTokenStorage";
 import {
   MARKETING_NAV_COMPARE_HREF,
   MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF,
   MARKETING_NAV_SIGN_IN_HREF,
   MARKETING_NAV_WATCHLIST_HREF,
-} from "@/src/lib/marketingWeb/marketingNavLinks";
+} from "@/src/lib/web/marketing/marketingNavLinks";
 
 import { AuthChromeLockupIcon } from "../auth/components/AuthChromeLockupIcon";
 import {
@@ -41,9 +41,9 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
   };
 
   return (
-    <MarketingNavBar data-prophover-marketing-nav="">
+    <MarketingNavBar data-hoverate-marketing-nav="">
       <MarketingNavInner aria-label="Primary">
-        <MarketingNavLockup href="/" data-prophover-marketing-lockup="">
+        <MarketingNavLockup href="/" data-hoverate-marketing-lockup="">
           <AuthChromeLockupIcon />
           Hoverate
         </MarketingNavLockup>
@@ -51,7 +51,7 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
           <MarketingNavItem>
             <MarketingNavAnchor
               href={howItWorksHref}
-              data-prophover-marketing-how-it-works=""
+              data-hoverate-marketing-how-it-works=""
             >
               How it works
             </MarketingNavAnchor>
@@ -59,7 +59,7 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
           <MarketingNavItem>
             <MarketingNavLink
               href={MARKETING_NAV_COMPARE_HREF}
-              data-prophover-marketing-compare=""
+              data-hoverate-marketing-compare=""
             >
               Compare
             </MarketingNavLink>
@@ -67,7 +67,7 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
           <MarketingNavItem>
             <MarketingNavLink
               href={MARKETING_NAV_WATCHLIST_HREF}
-              data-prophover-marketing-watchlist=""
+              data-hoverate-marketing-watchlist=""
             >
               Watchlist
             </MarketingNavLink>
@@ -76,7 +76,7 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
             {signedIn ? (
               <MarketingNavSignOutButton
                 type="button"
-                data-prophover-marketing-sign-out=""
+                data-hoverate-marketing-sign-out=""
                 onClick={signOut}
               >
                 Sign out
@@ -84,7 +84,7 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
             ) : (
               <MarketingNavCta
                 href={MARKETING_NAV_SIGN_IN_HREF}
-                data-prophover-marketing-sign-in=""
+                data-hoverate-marketing-sign-in=""
               >
                 Sign in
               </MarketingNavCta>

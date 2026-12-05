@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
 
-import { formatShareLine } from "@/src/lib/share/formatShareLine";
-import { resolveShareHitRatePercent } from "@/src/lib/share/formatShareSummaryText";
-import type { ShareCardModel } from "@/src/lib/share/types/shareCardModel";
+import { formatShareLine } from "@/src/lib/domains/share/formatShareLine";
+import { resolveShareHitRatePercent } from "@/src/lib/domains/share/formatShareSummaryText";
+import type { ShareCardModel } from "@/src/lib/domains/share/types/shareCardModel";
 
 import { ShareHitStrip } from "./ShareHitStrip";
 import { HoverateMascot3d } from "../../../_app/components/HoverateMascot3d";
@@ -33,32 +33,32 @@ export const ShareCard = (props: ShareCardProps): ReactElement => {
   const lineText = formatShareLine(model.line);
 
   return (
-    <ShareCardRoot data-prophover-share-card="">
+    <ShareCardRoot data-hoverate-share-card="">
       <ShareCardHeader>
         <BrandLockup>
           <HoverateMascot3d sizePx={32} />
-          <Wordmark data-prophover-share-wordmark="">{shareWordmarkText}</Wordmark>
+          <Wordmark data-hoverate-share-wordmark="">{shareWordmarkText}</Wordmark>
         </BrandLockup>
-        <LeagueWindowLabel data-prophover-share-window="">
+        <LeagueWindowLabel data-hoverate-share-window="">
           NBA · LAST {model.n}
         </LeagueWindowLabel>
       </ShareCardHeader>
       <div>
-        <PlayerName data-prophover-share-player="">{model.playerName}</PlayerName>
-        <PropLine data-prophover-share-prop="">
+        <PlayerName data-hoverate-share-player="">{model.playerName}</PlayerName>
+        <PropLine data-hoverate-share-prop="">
           {model.stat} · over {lineText}
         </PropLine>
       </div>
       <HeroRow>
-        <PercentBadge data-prophover-share-percent="" aria-hidden="true">
+        <PercentBadge data-hoverate-share-percent="" aria-hidden="true">
           {percentLabel}
         </PercentBadge>
-        <HitsLabel data-prophover-share-hits="">
+        <HitsLabel data-hoverate-share-hits="">
           {model.hits}/{model.n} hits
         </HitsLabel>
       </HeroRow>
       <ShareHitStrip gameHits={model.gameHits} />
-      <Disclaimer data-prophover-share-disclaimer="">
+      <Disclaimer data-hoverate-share-disclaimer="">
         {shareDisclaimerText}
       </Disclaimer>
     </ShareCardRoot>

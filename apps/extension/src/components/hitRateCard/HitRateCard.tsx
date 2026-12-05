@@ -1,6 +1,6 @@
 import { useForm, useStore } from "@tanstack/react-form";
-import { resolveHitRateThresholdFill } from "psp_course_work/shared/design/resolveHitRateThresholdFill";
-import { designTokens } from "psp_course_work/shared/design/tokens";
+import { resolveHitRateThresholdFill } from "hoverate/shared/design/resolveHitRateThresholdFill";
+import { designTokens } from "hoverate/shared/design/tokens";
 import {
   useState,
   type CSSProperties,
@@ -215,7 +215,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
   const renderHero = (): ReactElement => {
     if (viewStatus === "loading") {
       return (
-        <SkeletonHero data-prophover-summary="" data-prophover-state={viewStatus}>
+        <SkeletonHero data-hoverate-summary="" data-hoverate-state={viewStatus}>
           <VisuallyHidden>{summaryText}</VisuallyHidden>
           <SkeletonBlock $height="56px" $width="88px" />
           <SkeletonMetaColumn>
@@ -228,7 +228,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
 
     if (viewStatus === "error") {
       return (
-        <ErrorRow data-prophover-summary="" data-prophover-state={viewStatus}>
+        <ErrorRow data-hoverate-summary="" data-hoverate-state={viewStatus}>
           <ErrorIcon aria-hidden="true">!</ErrorIcon>
           <StateMessage>{HIT_RATE_CARD_ERROR_TEXT}</StateMessage>
         </ErrorRow>
@@ -237,7 +237,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
 
     if (viewStatus === "empty") {
       return (
-        <HitRateHeroRow data-prophover-summary="" data-prophover-state={viewStatus}>
+        <HitRateHeroRow data-hoverate-summary="" data-hoverate-state={viewStatus}>
           <VisuallyHidden>{summaryText}</VisuallyHidden>
           <HitRateBadge $fill="muted" aria-hidden="true">
             —
@@ -255,7 +255,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
         hitRatePercent === null ? "—" : `${hitRatePercent}%`;
 
       return (
-        <HitRateHeroRow data-prophover-summary="" data-prophover-state={viewStatus}>
+        <HitRateHeroRow data-hoverate-summary="" data-hoverate-state={viewStatus}>
           <VisuallyHidden>{summaryText}</VisuallyHidden>
           <HitRateBadge $fill={thresholdFill} aria-hidden="true">
             {percentLabel}
@@ -271,7 +271,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
     }
 
     return (
-      <SkeletonHero data-prophover-summary="" data-prophover-state="loading">
+      <SkeletonHero data-hoverate-summary="" data-hoverate-state="loading">
         <VisuallyHidden>{summaryText}</VisuallyHidden>
         <SkeletonBlock $height="56px" $width="88px" />
       </SkeletonHero>
@@ -282,8 +282,8 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
     <CardAnchor style={{ top: anchorTop, left: anchorLeft }}>
       <HitRateCardGlobalStyle />
       <Panel
-        data-prophover-card=""
-        data-prophover-client-id={clientIdForData}
+        data-hoverate-card=""
+        data-hoverate-client-id={clientIdForData}
         $isError={viewStatus === "error"}
         onClick={stop}
         onMouseDown={stop}
@@ -295,30 +295,30 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
         onPointerUp={stop}
       >
         {!auth.signedIn ? (
-          <SignInPanel data-prophover-sign-in-panel="">
+          <SignInPanel data-hoverate-sign-in-panel="">
             <HoverateMascot3d sizePx={designTokens.mascotSignInPx} />
             <SignInTitle
-              data-prophover-summary=""
-              data-prophover-state={viewStatus}
+              data-hoverate-summary=""
+              data-hoverate-state={viewStatus}
             >
               {summaryText}
             </SignInTitle>
-            <SignInPlayerMeta data-prophover-player-context="">
+            <SignInPlayerMeta data-hoverate-player-context="">
               {player} · {stat} over {formatLineValue(propLine)}
             </SignInPlayerMeta>
             {auth.sessionExpired ? (
-              <HelperText data-prophover-token-ttl-hint="">
+              <HelperText data-hoverate-token-ttl-hint="">
                 {HIT_RATE_CARD_TOKEN_TTL_HINT}
               </HelperText>
             ) : null}
             {signInLaunchFailed ? (
-              <HelperText data-prophover-sign-in-error="">
+              <HelperText data-hoverate-sign-in-error="">
                 {SIGN_IN_LAUNCH_FAILED_HINT}
               </HelperText>
             ) : null}
             <SignInButton
               type="button"
-              data-prophover-sign-in=""
+              data-hoverate-sign-in=""
               onClick={(event) => {
                 event.preventDefault();
                 stop(event);
@@ -337,7 +337,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
           <>
             <TopRow>
               <HeaderStack>
-                <PlayerName data-prophover-player-context="">{player}</PlayerName>
+                <PlayerName data-hoverate-player-context="">{player}</PlayerName>
                 <PropMeta>
                   {stat} · over {formatLineValue(propLine)}
                 </PropMeta>
@@ -356,12 +356,12 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
             />
             <FilterSection>
               <FilterHeading>Window</FilterHeading>
-              <ToggleRow data-prophover-last-n-toggle="">
+              <ToggleRow data-hoverate-last-n-toggle="">
                 {HIT_RATE_LAST_N_OPTIONS.map((value) => (
                   <ToggleButton
                     key={value}
                     type="button"
-                    data-prophover-last-n={value}
+                    data-hoverate-last-n={value}
                     $selected={lastN === value}
                     aria-pressed={lastN === value}
                     onClick={(event) => {
@@ -377,11 +377,11 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
             </FilterSection>
             <form.Field name="line">
               {(field) => (
-                <LineControl data-prophover-line-control="">
+                <LineControl data-hoverate-line-control="">
                   Line
                   <LineSlider
                     type="range"
-                    data-prophover-line-slider=""
+                    data-hoverate-line-slider=""
                     min={lineMin}
                     max={lineMax}
                     step={lineStep}
@@ -417,23 +417,23 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                     onTouchEnd={stop}
                     onTouchMove={stop}
                   />
-                  <LineValue data-prophover-line-value="">
+                  <LineValue data-hoverate-line-value="">
                     {formatLineValue(field.state.value)}
                   </LineValue>
                 </LineControl>
               )}
             </form.Field>
-            <div data-prophover-filters="">
+            <div data-hoverate-filters="">
               <FilterSection>
                 <FilterHeading>Opponent</FilterHeading>
                 <form.Field name="opponent">
                   {(field) => (
-                    <ToggleRow data-prophover-opponent-toggle="">
+                    <ToggleRow data-hoverate-opponent-toggle="">
                       {opponentOptions.map((option) => (
                         <ToggleButton
                           key={option.value || "all"}
                           type="button"
-                          data-prophover-opponent={option.value || "all"}
+                          data-hoverate-opponent={option.value || "all"}
                           $selected={field.state.value === option.value}
                           aria-pressed={field.state.value === option.value}
                           onClick={(event) => {
@@ -453,12 +453,12 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
                 <FilterHeading>Venue</FilterHeading>
                 <form.Field name="venue">
                   {(field) => (
-                    <ToggleRow data-prophover-venue-toggle="">
+                    <ToggleRow data-hoverate-venue-toggle="">
                       {HIT_RATE_VENUE_FILTER_OPTIONS.map((option) => (
                         <ToggleButton
                           key={option.value || "all"}
                           type="button"
-                          data-prophover-venue={option.value || "all"}
+                          data-hoverate-venue={option.value || "all"}
                           $selected={field.state.value === option.value}
                           aria-pressed={field.state.value === option.value}
                           onClick={(event) => {

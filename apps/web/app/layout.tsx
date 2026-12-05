@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 
 import { webFontVariableClassName } from "./_app/fonts/webFonts";
 import { Providers } from "./_app/Providers";
-import { webSiteMetadata } from "../src/lib/design/webSiteMetadata";
+import { webSiteMetadata } from "@/src/lib/web/design/webSiteMetadata";
 
 export { webSiteMetadata as metadata };
 

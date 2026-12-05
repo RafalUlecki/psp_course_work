@@ -1,7 +1,7 @@
 import { okFailure, okSuccess } from "hoverate/shared/result/okResult";
 import { z } from "zod";
 
-import { firstZodErrorMessage } from "../zod/firstZodIssueMessage";
+import { firstZodErrorMessage } from "../../platform/zod/firstZodIssueMessage";
 import { DEFAULT_TRENDING_LIMIT, MAX_TRENDING_LIMIT } from "./constants";
 import { INVALID_TRENDING_LIMIT_ERROR } from "./errors";
 import type {

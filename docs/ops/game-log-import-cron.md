@@ -23,7 +23,7 @@ Default `--since` is the **last two UTC days** including today.
 When the Docker stack from PH-48 is live, add a **host** crontab entry (UTC):
 
 ```cron
-0 */3 * * * cd /path/to/psp_course_work && docker compose run --rm prophover-web npm run import >> /var/log/prophover-import.log 2>&1
+0 */3 * * * cd /path/to/hoverate && docker compose run --rm hoverate-web npm run import >> /var/log/hoverate-import.log 2>&1
 ```
 
 Use the same image and env file as the web container. Inspect output via the cron log or `docker compose` logs.

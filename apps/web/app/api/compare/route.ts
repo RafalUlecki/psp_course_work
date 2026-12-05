@@ -1,5 +1,5 @@
-import { getCompare } from "@/src/lib/compare/getCompare";
-import { withRateLimit } from "@/src/lib/rateLimit";
+import { getCompare } from "@/src/lib/domains/compare/getCompare";
+import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 export const GET = async (request: Request): Promise<Response> =>
   withRateLimit({

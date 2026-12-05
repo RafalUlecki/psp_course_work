@@ -1,7 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 
-import { DEV_USERS } from "../src/lib/auth/devUsers";
-import { hashPassword } from "../src/lib/auth/passwordHash";
+import { DEV_USERS } from "../src/lib/platform/auth/devUsers";
+import { hashPassword } from "../src/lib/platform/auth/passwordHash";
 
 interface SeedDevUsersProps {
   db: PrismaClient;

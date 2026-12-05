@@ -1,6 +1,6 @@
 import { isRequireAuthOk, requireAuth } from "../auth/requireAuth";
 import type { RequireAuthSuccess } from "../auth/types/requireAuth";
-import { withRateLimit } from "../rateLimit";
+import { withRateLimit } from "../rateLimit/rateLimit";
 
 import type { JsonHttpPayload } from "./extensionApiRoute";
 import { jsonHttpResponse } from "./extensionApiRoute";

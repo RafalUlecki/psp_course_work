@@ -1,5 +1,5 @@
 import type { DataRefreshRunWriter } from "../../dataRefreshRuns/types/recordRefreshRun";
-import type { SettlePredictionsResult } from "../../predictionLog/settlePredictions";
+import type { SettlePredictionsResult } from "../../../domains/predictionLog/settlePredictions";
 import type { EspnGameLogProvider } from "./espnProvider";
 
 export type ImportRunOutcome = "ok" | "failed" | "locked";

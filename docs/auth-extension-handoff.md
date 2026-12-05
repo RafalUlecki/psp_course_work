@@ -17,7 +17,7 @@ The web app preserves `ext`, `state`, and `extId` on redirect to `/auth/success`
 ## Login and storage
 
 1. The sign-in form posts to `POST /api/auth/login` (PH-63).
-2. On success, the raw token is stored in `localStorage` under `prophoverAuthToken` (not shown in the DOM, URL, or logs).
+2. On success, the raw token is stored in `localStorage` under `hoverateAuthToken` (not shown in the DOM, URL, or logs).
 3. The browser navigates to `/auth/success` with the same `ext`, `state`, and `extId` query params.
 
 ## Handoff on success
@@ -27,7 +27,7 @@ When `ext=1` on `/auth/success`, the page sends the token to the extension:
 ```typescript
 chrome.runtime.sendMessage(
   extensionId,
-  { type: "prophover:auth-token", token, state },
+  { type: "hoverate:auth-token", token, state },
   callback,
 );
 ```
@@ -38,4 +38,4 @@ chrome.runtime.sendMessage(
 
 ## Extension listener (PH-44)
 
-Implement `chrome.runtime.onMessageExternal` (or equivalent) to handle `type: "prophover:auth-token"`, validate `state` against the value you opened the tab with, persist the token, and call `sendResponse({ ok: true })`.
+Implement `chrome.runtime.onMessageExternal` (or equivalent) to handle `type: "hoverate:auth-token"`, validate `state` against the value you opened the tab with, persist the token, and call `sendResponse({ ok: true })`.

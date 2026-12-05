@@ -44,7 +44,7 @@ export const HitRateGameLogSection = (
 
   if (viewStatus === "loading") {
     return (
-      <GameLogSection data-prophover-game-log="" aria-busy="true">
+      <GameLogSection data-hoverate-game-log="" aria-busy="true">
         <GameLogHeader>
           <span>Game log</span>
           <span>{statHeaderLabel(stat, line)}</span>
@@ -67,13 +67,13 @@ export const HitRateGameLogSection = (
     games === undefined ? [] : mapHitRateGameLogRows({ games, line });
 
   return (
-    <GameLogSection data-prophover-game-log="">
+    <GameLogSection data-hoverate-game-log="">
       <GameLogHeader>
         <span>Game log</span>
         <span>{statHeaderLabel(stat, line)}</span>
       </GameLogHeader>
       {viewStatus === "empty" ? (
-        <GameLogEmpty data-prophover-game-log-empty="">
+        <GameLogEmpty data-hoverate-game-log-empty="">
           {HIT_RATE_GAME_LOG_EMPTY_TEXT}
         </GameLogEmpty>
       ) : (
@@ -81,8 +81,8 @@ export const HitRateGameLogSection = (
           {rows.map((row) => (
             <GameLogRow
               key={row.key}
-              data-prophover-game-log-row=""
-              data-prophover-game-log-hit={row.isHit ? "true" : "false"}
+              data-hoverate-game-log-row=""
+              data-hoverate-game-log-hit={row.isHit ? "true" : "false"}
             >
               <GameLogDate>{row.dateLabel}</GameLogDate>
               <GameLogOpponent>{row.opponentLabel}</GameLogOpponent>

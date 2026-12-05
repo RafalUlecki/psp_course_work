@@ -1,4 +1,4 @@
-import { normalizePlayerName } from "../../../../web/src/lib/players/normalizePlayerName";
+import { normalizePlayerName } from "../../../../web/src/lib/domains/players/normalizePlayerName";
 import playersJson from "../../../data/players.json";
 
 export { normalizePlayerName };

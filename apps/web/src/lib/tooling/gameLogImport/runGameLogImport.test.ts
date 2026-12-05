@@ -4,8 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 
-import { createMemoryDataRefreshRunStore } from "../dataRefreshRuns/memoryDataRefreshRunStore";
-import { buildPlayerNameMap } from "../players/playerNameMap";
+import { createMemoryDataRefreshRunStore } from "../../tooling/dataRefreshRuns/memoryDataRefreshRunStore";
+import { buildPlayerNameMap } from "../../domains/players/playerNameMap";
 import { createMemoryGameLogImportDb } from "./memoryGameLogImportDb";
 import { runGameLogImport } from "./runGameLogImport";
 import type { EspnGameLogProvider } from "./types/espnProvider";

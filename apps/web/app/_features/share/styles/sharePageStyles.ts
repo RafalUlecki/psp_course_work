@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-import { designTokens } from "psp_course_work/shared/design/tokens";
+import { designTokens } from "hoverate/shared/design/tokens";
 
 export const SharePageFrame = styled.main`
   min-height: 100vh;

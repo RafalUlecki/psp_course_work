@@ -3,7 +3,7 @@ export const AUTH_REFRESH_TOKEN_STORAGE_KEY = "authRefreshToken";
 export const AUTH_ACCESS_EXPIRES_AT_STORAGE_KEY = "authAccessExpiresAt";
 export const AUTH_SESSION_EXPIRED_STORAGE_KEY = "authSessionExpired";
 
-export const AUTH_TOKEN_MESSAGE_TYPE = "prophover:auth-token" as const;
+export const AUTH_TOKEN_MESSAGE_TYPE = "hoverate:auth-token" as const;
 
 export const START_SIGN_IN_MESSAGE = "PROPHOVER_START_SIGN_IN" as const;
 export const SIGN_OUT_MESSAGE = "PROPHOVER_SIGN_OUT" as const;

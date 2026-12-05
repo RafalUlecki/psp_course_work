@@ -55,7 +55,7 @@ Compose ir web konteineris skaito **šaknies** `.env` (pavyzdys committed: `.env
 | `AUTH_TOKEN_TTL_DAYS` | Prisijungimo žetono galiojimas dienomis. Trūksta → 14. Ne skaičius arba `< 1` → startas nutrūksta |
 | `AUTH_REQUIRED` | Ar privatūs `/api` maršrutai reikalauja Bearer žetono (numatytai `true`). `POST /api/auth/login` visada viešas |
 | `NEXT_PUBLIC_API_BASE_URL` | Viešas API URL naršyklei |
-| `EXTENSION_API_KEY` | Numatyta `X-PropHover-Key` reikšmė plėtinio API užklausoms (**gynybos gylis**; Bearer žetonas vis tiek privalomas) |
+| `EXTENSION_API_KEY` | Numatyta `X-Hoverate-Key` reikšmė plėtinio API užklausoms (**gynybos gylis**; Bearer žetonas vis tiek privalomas) |
 | `EXTENSION_ALLOWED_ORIGINS` | Kableliais atskirti leidžiami `Origin` (pvz. `chrome-extension://<id>` iš `chrome://extensions`) |
 
 ### Plėtinio API raktas ir sukimas (PH-60)
@@ -87,10 +87,10 @@ Pasirink **Client A** arba **B**: Hoverate → Details → Extension options.
 **1. Postgres** (jei nenaudoji `docker compose`; Docker pavyzdys):
 
 ```bash
-docker run --name prophover-postgres \
-  -e POSTGRES_USER=prophover \
-  -e POSTGRES_PASSWORD=prophover \
-  -e POSTGRES_DB=prophover \
+docker run --name hoverate-postgres \
+  -e POSTGRES_USER=hoverate \
+  -e POSTGRES_PASSWORD=hoverate \
+  -e POSTGRES_DB=hoverate \
   -p 5432:5432 -d postgres:16
 ```
 
@@ -105,7 +105,7 @@ cp apps/extension/.env.example apps/extension/.env
 
 `apps/web/.env` — nustatyk `DATABASE_URL`, pvz.:
 
-`postgresql://prophover:prophover@localhost:5432/prophover`
+`postgresql://hoverate:hoverate@localhost:5432/hoverate`
 
 `apps/extension/.env` — `VITE_HIT_RATE_API_BASE="http://localhost:3000"` ir `VITE_EXTENSION_API_KEY` (tas pats kaip serverio `EXTENSION_API_KEY`).
 
@@ -129,10 +129,10 @@ npm run seed:demo
 
 | Email | Slaptažodis | Klientas | Rolė |
 |-------|-------------|----------|------|
-| `admin-a@prophover.local` | `password-admin-a` | A | admin |
-| `member-a@prophover.local` | `password-member-a` | A | member |
-| `admin-b@prophover.local` | `password-admin-b` | B | admin |
-| `member-b@prophover.local` | `password-member-b` | B | member |
+| `admin-a@hoverate.local` | `password-admin-a` | A | admin |
+| `member-a@hoverate.local` | `password-member-a` | A | member |
+| `admin-b@hoverate.local` | `password-admin-b` | B | admin |
+| `member-b@hoverate.local` | `password-member-b` | B | member |
 
 **5. Plėtinys Chrome**
 
@@ -193,18 +193,18 @@ Produkcinis web (be hot reload): `cd apps/web && npm run build && npm run start`
 # 1. Login as client A admin
 TOKEN_A=$(curl -s http://localhost:3000/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin-a@prophover.local","password":"password-admin-a"}' \
+  -d '{"email":"admin-a@hoverate.local","password":"password-admin-a"}' \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
 # 2. Login as A-member (same client) and as B-admin
 TOKEN_A_MEMBER=$(curl -s http://localhost:3000/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"member-a@prophover.local","password":"password-member-a"}' \
+  -d '{"email":"member-a@hoverate.local","password":"password-member-a"}' \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
 TOKEN_B=$(curl -s http://localhost:3000/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin-b@prophover.local","password":"password-admin-b"}' \
+  -d '{"email":"admin-b@hoverate.local","password":"password-admin-b"}' \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
 A_ITEM_ID=$(curl -s http://localhost:3000/api/watchlist \
@@ -275,7 +275,7 @@ curl -s -w '\nHTTP %{http_code}\n' \
 # Wrong password — expect 401 {"error":"invalid_credentials"} (same body for unknown email)
 curl -s -w '\nHTTP %{http_code}\n' http://localhost:3000/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin-a@prophover.local","password":"wrong"}'
+  -d '{"email":"admin-a@hoverate.local","password":"wrong"}'
 
 # Token A + X-Client-Id: B — still A's watchlist (header ignored)
 curl -s http://localhost:3000/api/watchlist \

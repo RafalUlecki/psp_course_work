@@ -10,7 +10,7 @@ import type {
   ParseCompareQueryProps,
   ParseCompareQueryResult,
 } from "./types/parseCompareQuery";
-import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
+import { firstZodErrorMessage } from "../../../platform/zod/firstZodIssueMessage";
 
 const INVALID_COMPARE_QUERY_FALLBACK = "Invalid request.";
 

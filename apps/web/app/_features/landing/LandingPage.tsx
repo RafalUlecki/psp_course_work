@@ -7,7 +7,7 @@ import {
   LANDING_HERO_SUBLINE,
   LANDING_HOW_IT_WORKS_STEPS,
   LANDING_SCOPE_LINE,
-} from "@/src/lib/landingWeb/landingPageContent";
+} from "@/src/lib/web/landing/landingPageContent";
 
 import { MarketingNav } from "../marketing/MarketingNav";
 import { LandingDemoHitRateCard } from "./LandingDemoHitRateCard";
@@ -32,18 +32,18 @@ import {
 
 export const LandingPage = (): ReactElement => {
   return (
-    <LandingPageShell data-prophover-landing="">
+    <LandingPageShell data-hoverate-landing="">
       <MarketingNav />
       <LandingMain>
-        <HeroSection data-prophover-landing-hero="">
+        <HeroSection data-hoverate-landing-hero="">
           <HeroCopy>
-            <HeroHeadline data-prophover-landing-headline="">
+            <HeroHeadline data-hoverate-landing-headline="">
               {LANDING_HERO_HEADLINE}
             </HeroHeadline>
-            <HeroSubline data-prophover-landing-subline="">
+            <HeroSubline data-hoverate-landing-subline="">
               {LANDING_HERO_SUBLINE}
             </HeroSubline>
-            <HeroScopeLine data-prophover-landing-scope="">
+            <HeroScopeLine data-hoverate-landing-scope="">
               {LANDING_SCOPE_LINE}
             </HeroScopeLine>
           </HeroCopy>
@@ -52,7 +52,7 @@ export const LandingPage = (): ReactElement => {
           </HeroCardWrap>
         </HeroSection>
 
-        <HowItWorksSection id="how-it-works" data-prophover-landing-how-it-works="">
+        <HowItWorksSection id="how-it-works" data-hoverate-landing-how-it-works="">
           <HowItWorksInner>
             <HowItWorksTitle id="how-it-works-heading">How it works</HowItWorksTitle>
             <StepsGrid aria-labelledby="how-it-works-heading">

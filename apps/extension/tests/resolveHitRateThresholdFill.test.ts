@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { resolveHitRateThresholdFill } from "psp_course_work/shared/design/resolveHitRateThresholdFill";
+import { resolveHitRateThresholdFill } from "hoverate/shared/design/resolveHitRateThresholdFill";
 
 describe("resolveHitRateThresholdFill", () => {
   it("should return success when percent is at least 60", () => {

@@ -1,10 +1,10 @@
-import { jsonHttpOk } from "../http/jsonHttpResult";
-import { prismaUserStore } from "../auth/prismaUserStore";
+import { jsonHttpOk } from "../../platform/http/jsonHttpResult";
+import { prismaUserStore } from "../../platform/auth/prismaUserStore";
 import {
   isRequireAdminSessionOk,
   requireAdminSession,
-} from "../auth/requireAdminSession";
-import type { UserStore } from "../auth/types/userStore";
+} from "../../platform/auth/requireAdminSession";
+import type { UserStore } from "../../platform/auth/types/userStore";
 import { prismaWatchlistStore } from "../watchlist/prismaWatchlistStore";
 import type { WatchlistStore } from "../watchlist/types/watchlistStore";
 import type {

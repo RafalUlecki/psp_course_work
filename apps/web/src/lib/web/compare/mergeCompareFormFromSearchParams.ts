@@ -1,6 +1,6 @@
 import { isStatKey } from "hoverate/shared/hitRate/statKey";
 
-import { CompareQueryParam } from "../compare/query/compareQueryParam";
+import { CompareQueryParam } from "../../domains/compare/query/compareQueryParam";
 import type { CompareFormValues } from "./compareFormSchema";
 import { COMPARE_DEMO_FORM_DEFAULTS } from "./demoDefaults";
 

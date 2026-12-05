@@ -1,5 +1,5 @@
-import { handleLoginRequest } from "@/src/lib/auth/handleLoginRequest";
-import { withRateLimit } from "@/src/lib/rateLimit";
+import { handleLoginRequest } from "@/src/lib/platform/auth/handleLoginRequest";
+import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const loginCorsHeaders = {
   "Access-Control-Allow-Origin": "*",

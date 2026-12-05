@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../clients/constants";
+import { TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../../domains/clients/constants";
 import { createMemoryUserStore } from "./memoryUserStore";
 import { resolveAuthSession } from "./resolveAuthSession";
 

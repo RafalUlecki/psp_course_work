@@ -8,7 +8,7 @@ import { okSuccess } from "hoverate/shared/result/okResult";
 import {
   EMAIL_ALREADY_REGISTERED_ERROR,
   INVALID_REGISTER_BODY_ERROR,
-} from "@/src/lib/auth/errors";
+} from "@/src/lib/platform/auth/errors";
 
 import { REGISTER_API_PATH } from "hoverate/shared/api/paths";
 import type {

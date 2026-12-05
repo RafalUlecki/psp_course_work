@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { TEST_CLIENT_A_ID } from "../clients/constants";
+import { TEST_CLIENT_A_ID } from "../../domains/clients/constants";
 import { MS_PER_MINUTE } from "./constants";
 import { createAuthTokenPair } from "./createAuthTokenPair";
 import { handleAuthRevokeRequest } from "./handleAuthRevokeRequest";

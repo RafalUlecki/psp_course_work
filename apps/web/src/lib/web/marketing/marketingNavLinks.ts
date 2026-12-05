@@ -1,4 +1,4 @@
-import { WATCHLIST_PATH } from "../watchlistWeb/constants";
+import { WATCHLIST_PATH } from "../watchlist/constants";
 
 export const MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF = "/#how-it-works";
 

@@ -1,5 +1,5 @@
-import { createSessionApiRouteHandlers } from "@/src/lib/http/sessionApiRoute";
-import { handleUserPreferencesRequest } from "@/src/lib/userPreferences/handleUserPreferencesRequest";
+import { createSessionApiRouteHandlers } from "@/src/lib/platform/http/sessionApiRoute";
+import { handleUserPreferencesRequest } from "@/src/lib/domains/userPreferences/handleUserPreferencesRequest";
 
 const userPreferencesHandlers = createSessionApiRouteHandlers({
   allowMethods: "GET, PATCH, OPTIONS",

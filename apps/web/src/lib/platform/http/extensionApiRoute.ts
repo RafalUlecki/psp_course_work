@@ -8,7 +8,7 @@ import {
 } from "../auth/types/requireExtensionClient";
 import type { RequireAuthSuccess } from "../auth/types/requireAuth";
 import type { GuardExtensionApiAccessResult } from "../auth/types/requireExtensionClient";
-import { withRateLimit } from "../rateLimit";
+import { withRateLimit } from "../rateLimit/rateLimit";
 
 export const extensionApiAllowHeaders = (props: {
   includeContentType?: boolean;

@@ -10,7 +10,7 @@ import { resolvePropRowFromPointerTarget } from "../../lib/genericProp/resolvePr
 import type {
   AttachPropRowScanProps,
   MutationRequestsRescanProps,
-} from "./types/genericPropHover";
+} from "./types/lineHover";
 
 const MUTATION_ATTRIBUTE_FILTER = [
   "aria-selected",

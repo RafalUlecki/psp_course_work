@@ -1,6 +1,6 @@
-import type { CompareSuccessResponse } from "../compare/types/api";
-import type { FetchJsonApiResult } from "../apiWeb/fetchJsonApiResult";
-import { fetchJsonGet } from "../apiWeb/fetchJsonGet";
+import type { CompareSuccessResponse } from "../../domains/compare/types/api";
+import type { FetchJsonApiResult } from "../api/fetchJsonApiResult";
+import { fetchJsonGet } from "../api/fetchJsonGet";
 
 export type FetchCompareResult = FetchJsonApiResult<CompareSuccessResponse>;
 

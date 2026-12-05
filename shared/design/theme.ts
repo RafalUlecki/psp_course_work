@@ -1,6 +1,6 @@
 import { designTokens } from "./tokens";
 
-export interface ProphoverTheme {
+export interface HoverateTheme {
   background: string;
   foreground: string;
   muted: string;
@@ -29,7 +29,7 @@ export interface ProphoverTheme {
   spacingLg: string;
 }
 
-export const prophoverTheme: ProphoverTheme = {
+export const hoverateTheme: HoverateTheme = {
   background: designTokens.colors.background,
   foreground: designTokens.colors.foreground,
   muted: designTokens.colors.muted,

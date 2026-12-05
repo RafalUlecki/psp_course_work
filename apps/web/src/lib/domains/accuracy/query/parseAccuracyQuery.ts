@@ -8,7 +8,7 @@ import type {
   ParseAccuracyQueryProps,
   ParseAccuracyQueryResult,
 } from "./types/parseAccuracyQuery";
-import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
+import { firstZodErrorMessage } from "../../../platform/zod/firstZodIssueMessage";
 
 const INVALID_ACCURACY_QUERY_FALLBACK = "Invalid request.";
 

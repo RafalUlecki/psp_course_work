@@ -1,16 +1,16 @@
 import {
   isRequireAdminSessionOk,
   requireAdminSession,
-} from "../auth/requireAdminSession";
+} from "../../platform/auth/requireAdminSession";
 import {
   badRequestJson,
   jsonHttpOk,
   methodNotAllowedJson,
-} from "../http/jsonHttpResult";
+} from "../../platform/http/jsonHttpResult";
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "../auth/requireAuthenticatedSession";
+} from "../../platform/auth/requireAuthenticatedSession";
 import { DEFAULT_CLIENT_LAST_N } from "./constants";
 import { parseClientSettingsBody } from "./parseClientSettingsBody";
 import { prismaClientSettingsStore } from "./prismaClientSettingsStore";

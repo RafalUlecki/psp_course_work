@@ -3,13 +3,13 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { collectMachineConditions } from "../src/lib/perf/collectConditions";
+import { collectMachineConditions } from "../src/lib/tooling/perf/collectConditions";
 import {
   PERF_COMMAND,
   PERF_REPORT_RELATIVE_PATH,
-} from "../src/lib/perf/constants";
-import { parsePerfArgs } from "../src/lib/perf/parsePerfArgs";
-import { runHitRatePerf } from "../src/lib/perf/runHitRatePerf";
+} from "../src/lib/tooling/perf/constants";
+import { parsePerfArgs } from "../src/lib/tooling/perf/parsePerfArgs";
+import { runHitRatePerf } from "../src/lib/tooling/perf/runHitRatePerf";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.join(scriptDir, "..");

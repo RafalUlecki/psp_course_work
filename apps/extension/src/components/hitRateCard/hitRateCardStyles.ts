@@ -1,7 +1,7 @@
 import styled, { createGlobalStyle, css, keyframes } from "styled-components";
 
-import { designTokens } from "psp_course_work/shared/design/tokens";
-import type { HitRateThresholdFill } from "psp_course_work/shared/design/resolveHitRateThresholdFill";
+import { designTokens } from "hoverate/shared/design/tokens";
+import type { HitRateThresholdFill } from "hoverate/shared/design/resolveHitRateThresholdFill";
 
 export const HitRateCardGlobalStyle = createGlobalStyle`
   :host {

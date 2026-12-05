@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 
-import { HOVERATE_MASCOT_3D_ASPECT_RATIO } from "psp_course_work/shared/design/hoverateMascot3d";
+import { HOVERATE_MASCOT_3D_ASPECT_RATIO } from "hoverate/shared/design/hoverateMascot3d";
 
 const mascot3dSrc = new URL(
   "../../public/brand/mascot-3d-512.png",

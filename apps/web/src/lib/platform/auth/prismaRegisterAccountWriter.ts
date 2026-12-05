@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { USER_ROLE_ADMIN } from "hoverate/shared/auth/userRole";
 
-import { DEFAULT_CLIENT_LAST_N } from "../clientSettings/constants";
-import { DEFAULT_USER_LAST_N } from "../userPreferences/constants";
-import { prisma } from "../prisma";
+import { DEFAULT_CLIENT_LAST_N } from "../../domains/clientSettings/constants";
+import { DEFAULT_USER_LAST_N } from "../../domains/userPreferences/constants";
+import { prisma } from "../../prisma";
 import type {
   RegisterAccountInput,
   RegisterAccountResult,

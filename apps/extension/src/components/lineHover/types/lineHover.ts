@@ -8,7 +8,7 @@ export interface ActiveProp {
   anchor: { top: number; left: number };
 }
 
-export interface GenericPropHoverRootProps {
+export interface LineHoverRootProps {
   overlayHost: HTMLElement;
 }
 

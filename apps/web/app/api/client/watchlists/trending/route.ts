@@ -1,5 +1,5 @@
-import { handleTrendingWatchlistsRequest } from "@/src/lib/clients/handleTrendingWatchlistsRequest";
-import { createSessionApiRouteHandlers } from "@/src/lib/http/sessionApiRoute";
+import { handleTrendingWatchlistsRequest } from "@/src/lib/domains/clients/handleTrendingWatchlistsRequest";
+import { createSessionApiRouteHandlers } from "@/src/lib/platform/http/sessionApiRoute";
 
 const trendingHandlers = createSessionApiRouteHandlers({
   allowMethods: "GET, OPTIONS",

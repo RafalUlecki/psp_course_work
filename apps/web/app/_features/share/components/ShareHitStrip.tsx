@@ -13,7 +13,7 @@ export const ShareHitStrip = (props: ShareHitStripProps): ReactElement => {
   const { gameHits } = props;
 
   return (
-    <HitStripRow data-prophover-share-hit-strip="">
+    <HitStripRow data-hoverate-share-hit-strip="">
       {gameHits.map((hit, index) => (
         <HitStripCell
           key={`${index}-${hit ? "1" : "0"}`}

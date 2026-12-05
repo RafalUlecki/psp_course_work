@@ -1,1 +1,1 @@
-export const PROPHOVER_DISPLAY_NAME = "Hoverate";
+export const HOVERATE_DISPLAY_NAME = "Hoverate";

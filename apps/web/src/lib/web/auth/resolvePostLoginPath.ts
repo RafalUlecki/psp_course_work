@@ -1,4 +1,4 @@
-import { WATCHLIST_PATH } from "../watchlistWeb/constants";
+import { WATCHLIST_PATH } from "../watchlist/constants";
 import { AuthFlowQueryParam } from "./authFlowQueryParam";
 import { buildAuthSuccessPath } from "./buildAuthSuccessPath";
 import { isExtensionAuthFlow } from "./isExtensionAuthFlow";

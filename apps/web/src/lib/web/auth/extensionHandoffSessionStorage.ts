@@ -1,4 +1,4 @@
-const EXTENSION_HANDOFF_COMPLETE_KEY = "prophoverExtensionHandoffComplete";
+const EXTENSION_HANDOFF_COMPLETE_KEY = "hoverateExtensionHandoffComplete";
 
 export const markExtensionHandoffComplete = (): void => {
   if (typeof window === "undefined") {

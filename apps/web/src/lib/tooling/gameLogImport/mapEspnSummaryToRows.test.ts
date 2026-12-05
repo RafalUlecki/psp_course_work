@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 
-import { buildPlayerNameMap } from "../players/playerNameMap";
+import { buildPlayerNameMap } from "../../domains/players/playerNameMap";
 import { mapEspnSummaryToRows } from "./mapEspnSummaryToRows";
 
 const fixtureDir = path.dirname(fileURLToPath(import.meta.url));

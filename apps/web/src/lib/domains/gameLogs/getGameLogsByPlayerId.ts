@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import { toPlayerGame } from "./toPlayerGame";
 import type {
   GameLogReader,

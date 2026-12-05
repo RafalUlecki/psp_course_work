@@ -1,5 +1,5 @@
-import { handleClientSettingsRequest } from "@/src/lib/clientSettings/handleClientSettingsRequest";
-import { createSessionApiRouteHandlers } from "@/src/lib/http/sessionApiRoute";
+import { handleClientSettingsRequest } from "@/src/lib/domains/clientSettings/handleClientSettingsRequest";
+import { createSessionApiRouteHandlers } from "@/src/lib/platform/http/sessionApiRoute";
 
 const clientSettingsHandlers = createSessionApiRouteHandlers({
   allowMethods: "GET, PATCH, OPTIONS",

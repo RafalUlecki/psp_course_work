@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { CompareQueryParam } from "../compare/query/compareQueryParam";
+import { CompareQueryParam } from "../../domains/compare/query/compareQueryParam";
 import { COMPARE_DEMO_PLAYER_ID_B } from "./demoDefaults";
 import { mergeCompareFormFromSearchParams } from "./mergeCompareFormFromSearchParams";
 

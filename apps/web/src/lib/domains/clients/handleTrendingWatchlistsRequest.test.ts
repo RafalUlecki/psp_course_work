@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FORBIDDEN_ERROR } from "../auth/errors";
+import { FORBIDDEN_ERROR } from "../../platform/auth/errors";
 import type {
   RequireAuthAuthenticated,
   RequireAuthSkipped,
-} from "../auth/types/requireAuth";
+} from "../../platform/auth/types/requireAuth";
 import type { UserRole } from "hoverate/shared/auth/userRole";
 import type {
   WatchlistItemRecord,

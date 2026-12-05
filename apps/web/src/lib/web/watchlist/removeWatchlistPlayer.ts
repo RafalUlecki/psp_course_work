@@ -1,7 +1,7 @@
 import { WATCHLIST_API_PATH } from "hoverate/shared/api/paths";
 
-import type { FetchJsonApiResult } from "../apiWeb/fetchJsonApiResult";
-import { fetchJsonAuthDelete } from "../apiWeb/fetchJsonWithAuth";
+import type { FetchJsonApiResult } from "../api/fetchJsonApiResult";
+import { fetchJsonAuthDelete } from "../api/fetchJsonWithAuth";
 
 interface RemoveWatchlistPlayerProps {
   playerId: number;

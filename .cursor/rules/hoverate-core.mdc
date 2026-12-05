@@ -1,0 +1,14 @@
+---
+description: Hoverate project context — always apply for agents
+alwaysApply: true
+---
+
+# Hoverate core
+
+- Monorepo: `apps/web` (Next.js + Prisma), `apps/extension` (MV3), `shared/` (cross-app TS).
+- Business logic: `apps/web/src/lib/domains/<name>/` and `platform/`; browser adapters in `lib/web/`.
+- `domains/hitRate/` = pure rules on logs (filter, compute hit rate) + `query/` for URL → request; `domains/gameLogs/` = load `GameLog[]`.
+- Shared hit rule: `hoverate/shared/hitRate/isHit.ts`.
+- `apps/extension` = Vite-built MV3 content script; unit tests in `apps/extension/tests/`, run via `apps/web` `npm test`.
+- Read root `AGENTS.md` and `apps/web/src/lib/README.md` for layout and naming.
+- Do not commit `.env`. Do not add scope from the design doc unless the Linear task asks for it.

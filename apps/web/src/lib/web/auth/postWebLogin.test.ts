@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { INVALID_CREDENTIALS_ERROR } from "@/src/lib/auth/errors";
+import { INVALID_CREDENTIALS_ERROR } from "@/src/lib/platform/auth/errors";
 
 import { postWebLogin } from "./postWebLogin";
 

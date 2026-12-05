@@ -10,7 +10,7 @@ import type {
   ParseHitRateQueryProps,
   ParseHitRateQueryResult,
 } from "./types/parseHitRateQuery";
-import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
+import { firstZodErrorMessage } from "../../../platform/zod/firstZodIssueMessage";
 
 const INVALID_HIT_RATE_QUERY_FALLBACK = "Invalid request.";
 

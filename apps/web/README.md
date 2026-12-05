@@ -41,17 +41,17 @@ To run **web + Postgres together** from the repo root (migrate, idempotent demo 
 1. Run a local Postgres instance if you are **not** using Compose (Docker example; same image as CI):
 
 ```bash
-docker run --name prophover-postgres \
-  -e POSTGRES_USER=prophover \
-  -e POSTGRES_PASSWORD=prophover \
-  -e POSTGRES_DB=prophover \
+docker run --name hoverate-postgres \
+  -e POSTGRES_USER=hoverate \
+  -e POSTGRES_PASSWORD=hoverate \
+  -e POSTGRES_DB=hoverate \
   -p 5432:5432 -d postgres:16
 ```
 
 2. Copy `apps/web/.env.example` to `apps/web/.env` and set `DATABASE_URL` (host `localhost` when Postgres is published on the host; Compose uses the root `.env` with host `postgres`):
 
 ```bash
-DATABASE_URL="postgresql://prophover:prophover@localhost:5432/prophover"
+DATABASE_URL="postgresql://hoverate:hoverate@localhost:5432/hoverate"
 ```
 
 3. Apply migrations:

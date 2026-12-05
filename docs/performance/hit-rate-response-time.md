@@ -21,7 +21,7 @@ The script uses plain Node `fetch` and `performance.now()` (no paid tools). Requ
 | CPU | 4 × Intel(R) Xeon(R) Processor |
 | Memory | 15.6 GiB |
 | API | http://localhost:3000 (Docker Compose production Next.js) |
-| Auth | on (unauthenticated GET returned 401; timed requests used Bearer token from POST /api/auth/login as admin-a@prophover.local) |
+| Auth | on (unauthenticated GET returned 401; timed requests used Bearer token from POST /api/auth/login as admin-a@hoverate.local) |
 | Player | `203999` Nikola Jokic (demo seed) |
 | Query | `stat=pts`, `lastN=10`, `line` cycling 14.5–34.5 in steps of 0.5 |
 | Warm-up excluded | 10 requests |

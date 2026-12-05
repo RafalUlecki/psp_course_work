@@ -1,6 +1,6 @@
 import { PrismaClient, Venue } from "@prisma/client";
 
-import { buildPlayerNameMap } from "../players/playerNameMap";
+import { buildPlayerNameMap } from "../../domains/players/playerNameMap";
 import { ESPN_GAME_LOG_SOURCE } from "./constants";
 import type { ImportedGameLogRow } from "./types/importedGameLogRow";
 import type { GameLogImportDb } from "./types/runGameLogImport";

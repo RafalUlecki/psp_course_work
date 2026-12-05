@@ -1,5 +1,5 @@
-import { handleListClientWatchlistsRequest } from "@/src/lib/clients/handleListClientWatchlistsRequest";
-import { createSessionApiRouteHandlers } from "@/src/lib/http/sessionApiRoute";
+import { handleListClientWatchlistsRequest } from "@/src/lib/domains/clients/handleListClientWatchlistsRequest";
+import { createSessionApiRouteHandlers } from "@/src/lib/platform/http/sessionApiRoute";
 
 const clientWatchlistsHandlers = createSessionApiRouteHandlers({
   allowMethods: "GET, OPTIONS",

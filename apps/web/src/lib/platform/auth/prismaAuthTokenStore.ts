@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import { mapAuthTokenRecord } from "./mapAuthTokenRecord";
 import type { AuthTokenStore } from "./types/authTokenStore";
 

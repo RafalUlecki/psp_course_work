@@ -1,6 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
 
-import { DEV_USERS } from "../src/lib/auth/devUsers";
+import { DEV_USERS } from "../src/lib/platform/auth/devUsers";
 
 export const DEMO_WATCHLIST_PLAYER_ID = 203999;
 
@@ -10,8 +10,8 @@ interface SeedDevWatchlistItemsProps {
 }
 
 const ownerEmails: readonly string[] = [
-  "admin-a@prophover.local",
-  "admin-b@prophover.local",
+  "admin-a@hoverate.local",
+  "admin-b@hoverate.local",
 ];
 
 export const seedDevWatchlistItems = async (

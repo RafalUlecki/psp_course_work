@@ -1,5 +1,5 @@
-import type { RequireAuthAuthenticated } from "../auth/types/requireAuth";
-import type { RequireAuthSkipped } from "../auth/types/requireAuth";
+import type { RequireAuthAuthenticated } from "../../platform/auth/types/requireAuth";
+import type { RequireAuthSkipped } from "../../platform/auth/types/requireAuth";
 import type { UserRole } from "hoverate/shared/auth/userRole";
 import {
   TEST_CLIENT_A_ID,

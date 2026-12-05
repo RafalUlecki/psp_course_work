@@ -4,7 +4,7 @@ import styled from "styled-components";
 import {
   HOVERATE_MASCOT_3D_ASPECT_RATIO,
   HOVERATE_MASCOT_3D_WEB_SRC,
-} from "psp_course_work/shared/design/hoverateMascot3d";
+} from "hoverate/shared/design/hoverateMascot3d";
 
 interface HoverateMascot3dProps {
   sizePx: number;

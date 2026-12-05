@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import type { UserStore } from "./types/userStore";
 
 export const prismaUserStore: UserStore = {

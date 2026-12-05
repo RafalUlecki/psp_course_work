@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { GET } from "../../../app/api/watchlist/route";
-import { UNAUTHORIZED_ERROR } from "../auth/errors";
+import { GET } from "../../../../app/api/watchlist/route";
+import { UNAUTHORIZED_ERROR } from "../../platform/auth/errors";
 import { CLIENT_ID_HEADER, TEST_CLIENT_A_ID } from "../clients/constants";
 
 const TEST_KEY = "route-test-extension-api-key";

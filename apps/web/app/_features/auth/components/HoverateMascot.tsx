@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { HoverateMascot3d } from "../../../_app/components/HoverateMascot3d";
 import { authBrandTokens } from "../styles/authBrandTokens";
 
-interface PropHoverMascotProps {
+interface HoverateMascotProps {
   showCheckBadge?: boolean;
 }
 
@@ -33,8 +33,8 @@ const CheckBadge = styled.span`
   font-weight: 700;
 `;
 
-export const PropHoverMascot = (
-  props: PropHoverMascotProps,
+export const HoverateMascot = (
+  props: HoverateMascotProps,
 ): ReactElement => {
   const { showCheckBadge = false } = props;
 

@@ -1,16 +1,16 @@
-export interface PropHoverAuthTokenMessage {
-  type: "prophover:auth-token";
+export interface HoverateAuthTokenMessage {
+  type: "hoverate:auth-token";
   token: string;
   state: string;
   refreshToken: string | null;
   accessExpiresAt: string | null;
 }
 
-export interface PropHoverAuthTokenAck {
+export interface HoverateAuthTokenAck {
   ok: true;
 }
 
-export type ChromeRuntimeSendMessageResponse = PropHoverAuthTokenAck | null;
+export type ChromeRuntimeSendMessageResponse = HoverateAuthTokenAck | null;
 
 export interface ChromeRuntimeLastError {
   message?: string;
@@ -20,7 +20,7 @@ export interface ChromeRuntime {
   lastError?: ChromeRuntimeLastError;
   sendMessage: (
     extensionId: string,
-    message: PropHoverAuthTokenMessage,
+    message: HoverateAuthTokenMessage,
     responseCallback: (response: ChromeRuntimeSendMessageResponse) => void,
   ) => void;
 }

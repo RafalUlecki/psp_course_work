@@ -2,11 +2,11 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { settlePredictions } from "../src/lib/predictionLog/settlePredictions";
+import { settlePredictions } from "../src/lib/domains/predictionLog/settlePredictions";
 import {
   prismaSettleGameLogReader,
   prismaSettlePredictionStore,
-} from "../src/lib/predictionLog/prismaSettlePredictionStore";
+} from "../src/lib/domains/predictionLog/prismaSettlePredictionStore";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.join(scriptDir, "..");

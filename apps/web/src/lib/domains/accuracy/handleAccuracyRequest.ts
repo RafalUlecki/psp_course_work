@@ -1,4 +1,4 @@
-import { badRequestJson, jsonHttpOk } from "../http/jsonHttpResult";
+import { badRequestJson, jsonHttpOk } from "../../platform/http/jsonHttpResult";
 import { computeAccuracyMetrics } from "./computeAccuracy";
 import { prismaAccuracyReader } from "./prismaAccuracyReader";
 import { parseAccuracyQuery } from "./query/parseAccuracyQuery";

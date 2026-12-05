@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { REGISTRATION_MIN_PASSWORD_LENGTH } from "@/src/lib/auth/errors";
+import { REGISTRATION_MIN_PASSWORD_LENGTH } from "@/src/lib/platform/auth/errors";
 
 import {
   SIGN_IN_EMAIL_REQUIRED_ERROR,

@@ -1,5 +1,5 @@
 import { OVERLAY_HOST_ATTR } from "../../lib/genericProp/constants/genericPropConstants";
-import type { OverlayMount } from "./types/genericPropHover";
+import type { OverlayMount } from "./types/lineHover";
 
 const PAGE_EVENTS = [
   "click",

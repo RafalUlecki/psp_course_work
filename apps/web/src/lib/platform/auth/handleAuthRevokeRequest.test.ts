@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import { randomUUID } from "node:crypto";
 
-import { TEST_CLIENT_A_ID } from "../clients/constants";
+import { TEST_CLIENT_A_ID } from "../../domains/clients/constants";
 import { createToken } from "./createToken";
 import { UNAUTHORIZED_ERROR } from "./errors";
 import { handleAuthRevokeRequest } from "./handleAuthRevokeRequest";

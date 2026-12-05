@@ -1,14 +1,14 @@
-import { forbiddenResult } from "../auth/forbiddenResult";
+import { forbiddenResult } from "../../platform/auth/forbiddenResult";
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "../auth/requireAuthenticatedSession";
+} from "../../platform/auth/requireAuthenticatedSession";
 import {
   badRequestJson,
   jsonHttpOk,
   methodNotAllowedJson,
   notFoundJson,
-} from "../http/jsonHttpResult";
+} from "../../platform/http/jsonHttpResult";
 import { PLAYER_NOT_FOUND_ERROR, WATCHLIST_ITEM_NOT_FOUND_ERROR } from "./errors";
 import { prismaWatchlistStore } from "./prismaWatchlistStore";
 import { parseWatchlistItemIdQuery } from "./query/parseWatchlistItemId";

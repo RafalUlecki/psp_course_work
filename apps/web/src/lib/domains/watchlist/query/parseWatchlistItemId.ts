@@ -1,7 +1,7 @@
 import { okFailure, okSuccess } from "hoverate/shared/result/okResult";
 import { z } from "zod";
 
-import { firstZodErrorMessage } from "../../zod/firstZodIssueMessage";
+import { firstZodErrorMessage } from "../../../platform/zod/firstZodIssueMessage";
 import {
   INVALID_WATCHLIST_ITEM_ID_ERROR,
   MISSING_WATCHLIST_ITEM_ID_ERROR,

@@ -1,6 +1,6 @@
-import type { ForbiddenHttpResult } from "../../auth/types/forbiddenResult";
-import type { RequireAuthSuccess } from "../../auth/types/requireAuth";
-import type { UnauthorizedHttpResult } from "../../auth/types/unauthorizedResult";
+import type { ForbiddenHttpResult } from "../../../platform/auth/types/forbiddenResult";
+import type { RequireAuthSuccess } from "../../../platform/auth/types/requireAuth";
+import type { UnauthorizedHttpResult } from "../../../platform/auth/types/unauthorizedResult";
 import type { WatchlistPlayerCount } from "../../watchlist/types/watchlistStore";
 
 export interface HandleTrendingWatchlistsRequestProps {

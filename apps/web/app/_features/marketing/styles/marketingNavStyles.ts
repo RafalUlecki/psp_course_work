@@ -3,7 +3,7 @@
 import Link from "next/link";
 import styled from "styled-components";
 
-import { designTokens } from "psp_course_work/shared/design/tokens";
+import { designTokens } from "hoverate/shared/design/tokens";
 
 const NAV_HEIGHT_PX = 56;
 

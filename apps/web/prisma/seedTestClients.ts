@@ -1,12 +1,12 @@
 import type { PrismaClient } from "@prisma/client";
 
-import { DEFAULT_CLIENT_LAST_N } from "../src/lib/clientSettings/constants";
+import { DEFAULT_CLIENT_LAST_N } from "../src/lib/domains/clientSettings/constants";
 import {
   TEST_CLIENT_A_ID,
   TEST_CLIENT_A_NAME,
   TEST_CLIENT_B_ID,
   TEST_CLIENT_B_NAME,
-} from "../src/lib/clients/constants";
+} from "../src/lib/domains/clients/constants";
 
 interface SeedTestClientsProps {
   db: PrismaClient;

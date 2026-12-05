@@ -2,11 +2,11 @@ import { useEffect, type ReactElement } from "react";
 
 import { HitRateCard } from "../hitRateCard/HitRateCard";
 import { attachPropRowScan } from "./attachPropRowScan";
-import type { GenericPropHoverRootProps } from "./types/genericPropHover";
+import type { LineHoverRootProps } from "./types/lineHover";
 import { useHoverCardController } from "./useHoverCardController";
 
-export const GenericPropHoverRoot = (
-  props: GenericPropHoverRootProps,
+export const LineHoverRoot = (
+  props: LineHoverRootProps,
 ): ReactElement => {
   const { overlayHost } = props;
   const {

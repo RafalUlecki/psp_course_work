@@ -9,17 +9,17 @@ import type { ZodError } from "zod";
 import {
   STAT_KEYS,
   isStatKey,
-} from "psp_course_work/shared/hitRate/statKey";
+} from "hoverate/shared/hitRate/statKey";
 
 import {
   compareFormSchema,
   type CompareFormValues,
-} from "@/src/lib/compareWeb/compareFormSchema";
-import { fetchCompare } from "@/src/lib/compareWeb/fetchCompare";
-import { mergeCompareFormFromSearchParams } from "@/src/lib/compareWeb/mergeCompareFormFromSearchParams";
-import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
-import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
-import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
+} from "@/src/lib/web/compare/compareFormSchema";
+import { fetchCompare } from "@/src/lib/web/compare/fetchCompare";
+import { mergeCompareFormFromSearchParams } from "@/src/lib/web/compare/mergeCompareFormFromSearchParams";
+import { loadComparePlayerOptions } from "@/src/lib/web/compare/loadComparePlayerOptions";
+import { resolveComparePlayerLabel } from "@/src/lib/web/compare/resolveComparePlayerLabel";
+import { formFieldErrorMessage } from "@/src/lib/platform/zod/firstZodIssueMessage";
 
 import { MarketingNav } from "../marketing/MarketingNav";
 import { ComparePlayerCard } from "./ComparePlayerCard";
@@ -55,17 +55,6 @@ const pickFieldError = (
 
   const issue = formError.issues.find((item) => item.path[0] === fieldName);
   return issue?.message;
-};
-
-const syncCompareFormFields = (
-  form: ReturnType<typeof useForm>,
-  values: CompareFormValues,
-): void => {
-  form.setFieldValue("playerIdA", values.playerIdA);
-  form.setFieldValue("playerIdB", values.playerIdB);
-  form.setFieldValue("stat", values.stat);
-  form.setFieldValue("line", values.line);
-  form.setFieldValue("lastN", values.lastN);
 };
 
 export const ComparePage = (): ReactElement => {
@@ -123,8 +112,13 @@ export const ComparePage = (): ReactElement => {
   });
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset local query mirror when URL defaults change
     setQueryInput(formFromUrl);
-    syncCompareFormFields(form, formFromUrl);
+    form.setFieldValue("playerIdA", formFromUrl.playerIdA);
+    form.setFieldValue("playerIdB", formFromUrl.playerIdB);
+    form.setFieldValue("stat", formFromUrl.stat);
+    form.setFieldValue("line", formFromUrl.line);
+    form.setFieldValue("lastN", formFromUrl.lastN);
     // form is stable; sync when the URL-driven defaults change.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- sync form when URL query changes
   }, [formFromUrl]);
@@ -164,13 +158,13 @@ export const ComparePage = (): ReactElement => {
     <>
       <MarketingNav howItWorksHref="/#how-it-works" />
       <ComparePageFrame>
-      <CompareTitle data-prophover-compare-title="">Compare players</CompareTitle>
+      <CompareTitle data-hoverate-compare-title="">Compare players</CompareTitle>
       <CompareSubtitle>
         Side-by-side hit rates for the same prop line on Hoverate.
       </CompareSubtitle>
 
       <FilterForm
-        data-prophover-compare-form=""
+        data-hoverate-compare-form=""
         onSubmit={(event) => {
           event.preventDefault();
           void form.handleSubmit();
@@ -180,9 +174,9 @@ export const ComparePage = (): ReactElement => {
           <form.Field name="playerIdA">
             {(field) => (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-compare-player-a">Player A</FieldLabel>
+                <FieldLabel htmlFor="hoverate-compare-player-a">Player A</FieldLabel>
                 <SelectInput
-                  id="prophover-compare-player-a"
+                  id="hoverate-compare-player-a"
                   value={field.state.value}
                   onChange={(event) => {
                     field.handleChange(event.target.value);
@@ -206,9 +200,9 @@ export const ComparePage = (): ReactElement => {
           <form.Field name="playerIdB">
             {(field) => (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-compare-player-b">Player B</FieldLabel>
+                <FieldLabel htmlFor="hoverate-compare-player-b">Player B</FieldLabel>
                 <SelectInput
-                  id="prophover-compare-player-b"
+                  id="hoverate-compare-player-b"
                   value={field.state.value}
                   onChange={(event) => {
                     field.handleChange(event.target.value);
@@ -229,9 +223,9 @@ export const ComparePage = (): ReactElement => {
           <form.Field name="stat">
             {(field) => (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-compare-stat">Stat</FieldLabel>
+                <FieldLabel htmlFor="hoverate-compare-stat">Stat</FieldLabel>
                 <SelectInput
-                  id="prophover-compare-stat"
+                  id="hoverate-compare-stat"
                   value={field.state.value}
                   onChange={(event) => {
                     const next = event.target.value;
@@ -253,9 +247,9 @@ export const ComparePage = (): ReactElement => {
           <form.Field name="line">
             {(field) => (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-compare-line">Line</FieldLabel>
+                <FieldLabel htmlFor="hoverate-compare-line">Line</FieldLabel>
                 <TextInput
-                  id="prophover-compare-line"
+                  id="hoverate-compare-line"
                   type="number"
                   step="0.5"
                   value={field.state.value}
@@ -274,7 +268,7 @@ export const ComparePage = (): ReactElement => {
             {(field) => (
               <FieldBlock>
                 <FieldLabel>Window</FieldLabel>
-                <ToggleRow data-prophover-compare-last-n="">
+                <ToggleRow data-hoverate-compare-last-n="">
                   <ToggleButton
                     type="button"
                     $selected={field.state.value === 5}
@@ -305,26 +299,26 @@ export const ComparePage = (): ReactElement => {
       </FilterForm>
 
       {submitAttempted && formError ? (
-        <InlineError data-prophover-compare-form-error="">
+        <InlineError data-hoverate-compare-form-error="">
           {formFieldErrorMessage(formError.issues)}
         </InlineError>
       ) : null}
 
       {requestError ? (
-        <InlineError data-prophover-compare-error="">{requestError}</InlineError>
+        <InlineError data-hoverate-compare-error="">{requestError}</InlineError>
       ) : null}
 
       {loading ? <LoadingText>Loading compare…</LoadingText> : null}
 
       {compareData && !loading ? (
-        <CardsRow data-prophover-compare-results="">
+        <CardsRow data-hoverate-compare-results="">
           <ComparePlayerCard
             playerName={playerLabels.a}
             side={compareData.playerA}
             stat={compareData.stat}
             line={compareData.line}
             lastN={compareData.filters.lastN ?? queryInput.lastN}
-            dataProphoverCard="a"
+            dataHoverateCard="a"
           />
           <ComparePlayerCard
             playerName={playerLabels.b}
@@ -332,7 +326,7 @@ export const ComparePage = (): ReactElement => {
             stat={compareData.stat}
             line={compareData.line}
             lastN={compareData.filters.lastN ?? queryInput.lastN}
-            dataProphoverCard="b"
+            dataHoverateCard="b"
           />
         </CardsRow>
       ) : null}

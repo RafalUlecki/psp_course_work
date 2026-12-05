@@ -1,11 +1,11 @@
-import { handleRefreshRequest } from "@/src/lib/auth/handleRefreshRequest";
-import { PROPHOVER_EXTENSION_KEY_HEADER } from "@/src/lib/auth/types/requireExtensionClient";
-import { withRateLimit } from "@/src/lib/rateLimit";
+import { handleRefreshRequest } from "@/src/lib/platform/auth/handleRefreshRequest";
+import { HOVERATE_EXTENSION_KEY_HEADER } from "@/src/lib/platform/auth/types/requireExtensionClient";
+import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const refreshCorsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": `Content-Type, ${PROPHOVER_EXTENSION_KEY_HEADER}`,
+  "Access-Control-Allow-Headers": `Content-Type, ${HOVERATE_EXTENSION_KEY_HEADER}`,
 };
 
 export const OPTIONS = async (): Promise<Response> =>

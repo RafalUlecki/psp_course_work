@@ -2,12 +2,12 @@ import {
   badRequestJson,
   jsonHttpOk,
   methodNotAllowedJson,
-} from "../http/jsonHttpResult";
+} from "../../platform/http/jsonHttpResult";
 import { parseDefaultLastNBody } from "../clientSettings/parseDefaultLastNBody";
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "../auth/requireAuthenticatedSession";
+} from "../../platform/auth/requireAuthenticatedSession";
 import { DEFAULT_USER_LAST_N } from "./constants";
 import { prismaUserPreferencesStore } from "./prismaUserPreferencesStore";
 import type { UserPreferencesHttpResult } from "./types/api";

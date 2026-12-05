@@ -1,4 +1,4 @@
-import type { RequireAuthSuccess } from "../../auth/types/requireAuth";
+import type { RequireAuthSuccess } from "../../../platform/auth/types/requireAuth";
 
 export interface HandleUserPreferencesRequestProps {
   method: string;

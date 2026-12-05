@@ -1,14 +1,14 @@
 import styled from "styled-components";
 
-import { PROPHOVER_DISPLAY_NAME } from "psp_course_work/shared/brand/displayName";
+import { HOVERATE_DISPLAY_NAME } from "hoverate/shared/brand/displayName";
 
 import {
   SHARE_BADGE_SIZE_PX,
   SHARE_CARD_RADIUS_PX,
   SHARE_CARD_WIDTH_PX,
   SHARE_DISCLAIMER,
-} from "@/src/lib/share/constants/shareBrand";
-import { designTokens } from "psp_course_work/shared/design/tokens";
+} from "@/src/lib/domains/share/constants/shareBrand";
+import { designTokens } from "hoverate/shared/design/tokens";
 
 const ink = designTokens.colors.foreground;
 const paper = designTokens.colors.paper;
@@ -135,4 +135,4 @@ export const Disclaimer = styled.footer`
 `;
 
 export const shareDisclaimerText = SHARE_DISCLAIMER;
-export const shareWordmarkText = PROPHOVER_DISPLAY_NAME;
+export const shareWordmarkText = HOVERATE_DISPLAY_NAME;

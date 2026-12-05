@@ -32,8 +32,8 @@ export const WatchlistStar = (props: WatchlistStarProps): ReactElement => {
   return (
     <StarButton
       type="button"
-      data-prophover-watchlist-star=""
-      data-prophover-watched={watched ? "true" : "false"}
+      data-hoverate-watchlist-star=""
+      data-hoverate-watched={watched ? "true" : "false"}
       aria-label={watched ? "Remove from watchlist" : "Add to watchlist"}
       aria-pressed={watched}
       $watched={watched}

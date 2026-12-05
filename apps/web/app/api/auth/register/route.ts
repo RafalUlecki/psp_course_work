@@ -1,5 +1,5 @@
-import { handleRegisterRequest } from "@/src/lib/auth/handleRegisterRequest";
-import { withRateLimit } from "@/src/lib/rateLimit";
+import { handleRegisterRequest } from "@/src/lib/platform/auth/handleRegisterRequest";
+import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const registerCorsHeaders = {
   "Access-Control-Allow-Origin": "*",

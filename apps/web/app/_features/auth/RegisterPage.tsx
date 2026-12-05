@@ -4,25 +4,25 @@ import { useForm } from "@tanstack/react-form";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 
-import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
-import { buildAuthPathWithQuery } from "@/src/lib/authWeb/buildAuthPathWithQuery";
-import { finishWebAuthSession } from "@/src/lib/authWeb/finishWebAuthSession";
-import { REGISTER_API_PATH } from "psp_course_work/shared/api/paths";
+import { browserAuthTokenStorage } from "@/src/lib/web/auth/browserAuthTokenStorage";
+import { buildAuthPathWithQuery } from "@/src/lib/web/auth/buildAuthPathWithQuery";
+import { finishWebAuthSession } from "@/src/lib/web/auth/finishWebAuthSession";
+import { REGISTER_API_PATH } from "hoverate/shared/api/paths";
 
 import {
   AUTH_SIGN_IN_PATH,
   REGISTER_EMAIL_TAKEN_UI_ERROR,
   REGISTER_UNEXPECTED_UI_ERROR,
   SIGN_IN_NETWORK_UI_ERROR,
-} from "@/src/lib/authWeb/constants";
-import { getSignInRedirectTarget } from "@/src/lib/authWeb/getSignInRedirectTarget";
-import { postWebRegister } from "@/src/lib/authWeb/postWebRegister";
-import { registerFormSchema } from "@/src/lib/authWeb/registerFormSchema";
-import { resolvePostLoginPath } from "@/src/lib/authWeb/resolvePostLoginPath";
-import { formFieldErrorMessage } from "@/src/lib/zod/firstZodIssueMessage";
+} from "@/src/lib/web/auth/constants";
+import { getSignInRedirectTarget } from "@/src/lib/web/auth/getSignInRedirectTarget";
+import { postWebRegister } from "@/src/lib/web/auth/postWebRegister";
+import { registerFormSchema } from "@/src/lib/web/auth/registerFormSchema";
+import { resolvePostLoginPath } from "@/src/lib/web/auth/resolvePostLoginPath";
+import { formFieldErrorMessage } from "@/src/lib/platform/zod/firstZodIssueMessage";
 
 import { AuthPageFrame } from "./components/AuthPageFrame";
-import { PropHoverMascot } from "./components/PropHoverMascot";
+import { HoverateMascot } from "./components/HoverateMascot";
 import { getBrowserChromeRuntime } from "./utils/getBrowserChromeRuntime";
 import {
   AuthFooterText,
@@ -119,13 +119,13 @@ export const RegisterPage = (): ReactElement => {
 
   return (
     <AuthPageFrame>
-      <PropHoverMascot />
+      <HoverateMascot />
       <AuthTitle>Create account</AuthTitle>
       <AuthHelperText>
         Register to use Hoverate with your own workspace.
       </AuthHelperText>
       <AuthForm
-        data-prophover-register-form=""
+        data-hoverate-register-form=""
         onSubmit={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -150,9 +150,9 @@ export const RegisterPage = (): ReactElement => {
 
             return (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-register-email">Email</FieldLabel>
+                <FieldLabel htmlFor="hoverate-register-email">Email</FieldLabel>
                 <TextInput
-                  id="prophover-register-email"
+                  id="hoverate-register-email"
                   name={field.name}
                   type="email"
                   autoComplete="email"
@@ -193,11 +193,11 @@ export const RegisterPage = (): ReactElement => {
 
             return (
               <FieldBlock>
-                <FieldLabel htmlFor="prophover-register-password">
+                <FieldLabel htmlFor="hoverate-register-password">
                   Password
                 </FieldLabel>
                 <TextInput
-                  id="prophover-register-password"
+                  id="hoverate-register-password"
                   name={field.name}
                   type="password"
                   autoComplete="new-password"
@@ -221,14 +221,14 @@ export const RegisterPage = (): ReactElement => {
         </form.Field>
 
         {emailTaken ? (
-          <InlineErrorRow data-prophover-auth-error="">
+          <InlineErrorRow data-hoverate-auth-error="">
             <ErrorIcon>!</ErrorIcon>
             <span>{REGISTER_EMAIL_TAKEN_UI_ERROR}</span>
           </InlineErrorRow>
         ) : null}
 
         {submitError !== null ? (
-          <InlineErrorRow data-prophover-auth-error="">
+          <InlineErrorRow data-hoverate-auth-error="">
             <ErrorIcon>!</ErrorIcon>
             <span>{submitError}</span>
           </InlineErrorRow>

@@ -1,4 +1,4 @@
-import { prisma } from "../prisma";
+import { prisma } from "../../prisma";
 import { recordRefreshRun } from "./recordRefreshRun";
 import type { DataRefreshRunWriter } from "./types/recordRefreshRun";
 import type { LastUpdatedAtReader } from "./types/getLastUpdatedAt";

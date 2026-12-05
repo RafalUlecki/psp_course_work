@@ -1,4 +1,4 @@
-import { isUserRole } from "psp_course_work/shared/auth/userRole";
+import { isUserRole } from "hoverate/shared/auth/userRole";
 
 import type { MeProfile } from "./types/meProfile";
 

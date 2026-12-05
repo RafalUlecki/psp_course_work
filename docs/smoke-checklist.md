@@ -12,8 +12,8 @@ Demo logins (after `seed:demo`):
 
 | Email | Password |
 |-------|----------|
-| `admin-a@prophover.local` | `password-admin-a` |
-| `admin-b@prophover.local` | `password-admin-b` |
+| `admin-a@hoverate.local` | `password-admin-a` |
+| `admin-b@hoverate.local` | `password-admin-b` |
 
 Default extension/API key in examples: `dev-extension-api-key-change-me` (from `.env.example`).
 
@@ -24,8 +24,8 @@ Default extension/API key in examples: `dev-extension-api-key-change-me` (from `
 ### 1.1 Clone **MUST-PASS**
 
 ```bash
-git clone https://github.com/RafalUlecki/psp_course_work.git
-cd psp_course_work
+git clone https://github.com/RafalUlecki/hoverate.git
+cd hoverate
 ```
 
 **Expected:** Repository on `main` with `apps/web`, `apps/extension`, `docker-compose.yml`.
@@ -61,7 +61,7 @@ Set `VITE_HIT_RATE_API_BASE` and `VITE_WEB_APP_BASE` to `http://localhost:3000`.
 
 If you skip Compose, also copy `apps/web/.env.example` → `apps/web/.env` with:
 
-`DATABASE_URL="postgresql://prophover:prophover@localhost:5432/prophover"`
+`DATABASE_URL="postgresql://hoverate:hoverate@localhost:5432/hoverate"`
 
 Run Postgres (e.g. `docker compose up postgres` or the `docker run` one-liner in [README](../README.md)).
 
@@ -139,7 +139,7 @@ Chrome → Hoverate → **Reload** (after any `npm run build --prefix apps/exten
 
 ### 3.2 Web login **MUST-PASS**
 
-Use `admin-a@prophover.local` / `password-admin-a`.
+Use `admin-a@hoverate.local` / `password-admin-a`.
 
 **Expected:** Redirect to `/auth/success`; short success copy; token handed to extension via `chrome.runtime.sendMessage`.
 
@@ -163,7 +163,7 @@ Return to betsson; hover again.
 
 Hover a seeded player row ~1s.
 
-**Expected:** Overlay card (`data-prophover-card`); summary shows hit rate for **last 10** games by default (e.g. “X% over … (7/10)” style via `resolveHitRateCardSummary`).
+**Expected:** Overlay card (`data-hoverate-card`); summary shows hit rate for **last 10** games by default (e.g. “X% over … (7/10)” style via `resolveHitRateCardSummary`).
 
 ---
 
@@ -177,13 +177,13 @@ Drag line slider; wait for debounce (~200ms).
 
 ### 5.2 Last 5 / Last 10 **MUST-PASS**
 
-Toggle **5** and **10** (`data-prophover-last-n`).
+Toggle **5** and **10** (`data-hoverate-last-n`).
 
 **Expected:** Percent and hit fraction update (only 5 and 10 exist in UI).
 
 ### 5.3 Opponent filter **MUST-PASS**
 
-Use opponent toggles when options appear (`data-prophover-opponent`).
+Use opponent toggles when options appear (`data-hoverate-opponent`).
 
 **Expected:** Rate changes vs **All**.
 
@@ -231,7 +231,7 @@ While signed in, hover the **same** prop **3 times**, then change the **line onc
 **Query (Compose):**
 
 ```bash
-docker compose exec postgres psql -U prophover -d prophover -c \
+docker compose exec postgres psql -U hoverate -d hoverate -c \
   "SELECT user_id, player_id, stat, line, shown_date FROM prediction_logs ORDER BY id;"
 ```
 
@@ -280,14 +280,14 @@ curl -s 'http://localhost:3000/api/accuracy' | python3 -m json.tool
 
 ## 9. Security checks (defense)
 
-Extension routes (`/api/hit-rate`, `/api/watchlist`, `/api/me`, `/api/auth/revoke`) require **Bearer token**, **`X-PropHover-Key`**, and allowed **`Origin`**.
+Extension routes (`/api/hit-rate`, `/api/watchlist`, `/api/me`, `/api/auth/revoke`) require **Bearer token**, **`X-Hoverate-Key`**, and allowed **`Origin`**.
 
 ### 9.1 Missing extension key / origin **MUST-PASS**
 
 ```bash
 TOKEN=$(curl -s http://localhost:3000/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin-a@prophover.local","password":"password-admin-a"}' \
+  -d '{"email":"admin-a@hoverate.local","password":"password-admin-a"}' \
   | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
 curl -s -w '\nHTTP %{http_code}\n' \
@@ -303,7 +303,7 @@ With key but wrong origin (replace `YOUR_EXT_ID`):
 curl -s -w '\nHTTP %{http_code}\n' \
   'http://localhost:3000/api/hit-rate?playerId=203999&stat=PTS&line=24.5' \
   -H "Authorization: Bearer $TOKEN" \
-  -H 'X-PropHover-Key: dev-extension-api-key-change-me' \
+  -H 'X-Hoverate-Key: dev-extension-api-key-change-me' \
   -H 'Origin: chrome-extension://YOUR_EXT_ID'
 ```
 
@@ -317,7 +317,7 @@ curl -s -w '\nHTTP %{http_code}\n' \
 for i in $(seq 1 11); do
   curl -s -o /dev/null -w "%{http_code}\n" -X POST http://localhost:3000/api/auth/login \
     -H 'Content-Type: application/json' \
-    -d '{"email":"admin-a@prophover.local","password":"wrong"}'
+    -d '{"email":"admin-a@hoverate.local","password":"wrong"}'
 done
 ```
 

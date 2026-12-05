@@ -1,8 +1,8 @@
 import { USER_PREFERENCES_API_PATH } from "hoverate/shared/api/paths";
 import type { DefaultLastN } from "hoverate/shared/clientSettings/defaultLastN";
 
-import type { FetchJsonApiResult } from "../apiWeb/fetchJsonApiResult";
-import { fetchJsonAuthPatch } from "../apiWeb/fetchJsonWithAuth";
+import type { FetchJsonApiResult } from "../api/fetchJsonApiResult";
+import { fetchJsonAuthPatch } from "../api/fetchJsonWithAuth";
 import type { UserPreferencesDto } from "./fetchUserPreferences";
 
 interface PatchUserPreferencesProps {

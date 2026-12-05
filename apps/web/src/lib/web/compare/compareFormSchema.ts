@@ -1,7 +1,7 @@
 import { STAT_KEYS } from "hoverate/shared/hitRate/statKey";
 import { z } from "zod";
 
-import { defaultLastNSchema } from "../clientSettings/defaultLastNSchema";
+import { defaultLastNSchema } from "../../domains/clientSettings/defaultLastNSchema";
 
 const playerIdFieldSchema = z
   .string()
