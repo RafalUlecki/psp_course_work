@@ -1,4 +1,10 @@
+import {
+  parseAuthTokenPairJson,
+  type AuthTokenPairJsonFields,
+} from "psp_course_work/shared/auth/parseAuthTokenPairJson";
+import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
 import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 
 import {
   PERF_LOGIN_EMAIL,
@@ -6,13 +12,7 @@ import {
   PERF_LOGIN_PATH,
 } from "./constants";
 import { LOGIN_BODY_INVALID_ERROR, LOGIN_FAILED_ERROR } from "./errors";
-import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
 import type { LoginDemoUserProps, LoginDemoUserResult } from "./types/loginDemoUser";
-
-interface LoginJson {
-  token?: string;
-  error?: string;
-}
 
 export const loginDemoUser = async (
   props: LoginDemoUserProps,
@@ -28,14 +28,14 @@ export const loginDemoUser = async (
     }),
   });
   const bodyText = await response.text();
-  const parsed = parseJsonObject<LoginJson>(bodyText);
+  const json = parseJsonObject<AuthTokenPairJsonFields>(bodyText);
+  const parsed = parseAuthTokenPairJson(json);
 
-  if (response.status !== 200 || parsed === null || typeof parsed.token !== "string") {
-    return {
-      ok: false,
-      error: `${LOGIN_FAILED_ERROR} ${parsed?.error ?? LOGIN_BODY_INVALID_ERROR} (HTTP ${response.status})`,
-    };
+  if (response.status !== 200 || !parsed.ok) {
+    return okFailure(
+      `${LOGIN_FAILED_ERROR} ${json?.error ?? LOGIN_BODY_INVALID_ERROR} (HTTP ${response.status})`,
+    );
   }
 
-  return { ok: true, token: parsed.token };
+  return okSuccess({ token: parsed.token });
 };

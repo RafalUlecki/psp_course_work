@@ -1,3 +1,5 @@
+import { okFailureBare, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import { parseExternalAuthMessage } from "./parseExternalAuthMessage";
 import { isAllowedWebSenderOrigin } from "./resolveAllowedSenderOrigin";
 import type { AsyncPendingAuthStateStore } from "./pendingAuthState";
@@ -26,7 +28,7 @@ export const validateExternalAuthMessage = async (
     props;
 
   if (senderOrigin === undefined || senderOrigin.length === 0) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   if (
@@ -35,25 +37,24 @@ export const validateExternalAuthMessage = async (
       configuredWebOrigin,
     })
   ) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   const parsed = parseExternalAuthMessage(message);
 
   if (parsed === null) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   const stateAccepted = await pendingStates.consume(parsed.state, nowMs);
 
   if (!stateAccepted) {
-    return { ok: false };
+    return okFailureBare();
   }
 
-  return {
-    ok: true,
+  return okSuccess({
     token: parsed.token,
     refreshToken: parsed.refreshToken,
     accessExpiresAt: parsed.accessExpiresAt,
-  };
+  });
 };

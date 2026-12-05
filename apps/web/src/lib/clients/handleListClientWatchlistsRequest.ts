@@ -1,3 +1,4 @@
+import { jsonHttpOk } from "../http/jsonHttpResult";
 import { prismaUserStore } from "../auth/prismaUserStore";
 import {
   isRequireAdminSessionOk,
@@ -38,16 +39,13 @@ export const handleListClientWatchlistsRequest = async (
     }
   }
 
-  return {
-    status: 200,
-    body: {
-      clientId: admin.clientId,
-      watchlists: users.map((user) => ({
-        userId: user.id,
-        email: user.email,
-        role: user.role,
-        items: itemsByUserId.get(user.id) ?? [],
-      })),
-    },
-  };
+  return jsonHttpOk(200, {
+    clientId: admin.clientId,
+    watchlists: users.map((user) => ({
+      userId: user.id,
+      email: user.email,
+      role: user.role,
+      items: itemsByUserId.get(user.id) ?? [],
+    })),
+  });
 };

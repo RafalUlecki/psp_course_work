@@ -1,5 +1,6 @@
 import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 
+import { parsePositiveIntEnv } from "../env/parsePositiveIntEnv";
 import {
   AUTH_ACCESS_TOKEN_TTL_MINUTES_ENV,
   DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES,
@@ -15,21 +16,17 @@ export const parseAuthAccessTokenTtlMinutes = (
 ): ParseAuthAccessTokenTtlMinutesResult => {
   const { raw } = props;
 
-  if (raw === undefined) {
-    return okSuccess({ minutes: DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES });
+  const parsed = parsePositiveIntEnv({
+    raw,
+    defaultValue: DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES,
+    invalidError: INVALID_AUTH_ACCESS_TOKEN_TTL_MINUTES_ERROR,
+  });
+
+  if (!parsed.ok) {
+    return okFailure(parsed.error);
   }
 
-  const trimmed = raw.trim();
-  if (trimmed === "") {
-    return okSuccess({ minutes: DEFAULT_AUTH_ACCESS_TOKEN_TTL_MINUTES });
-  }
-
-  const minutes = Number(trimmed);
-  if (!Number.isFinite(minutes) || minutes < 1) {
-    return okFailure(INVALID_AUTH_ACCESS_TOKEN_TTL_MINUTES_ERROR);
-  }
-
-  return okSuccess({ minutes });
+  return okSuccess({ minutes: parsed.value });
 };
 
 export const getAuthAccessTokenTtlMinutes = (): number => {

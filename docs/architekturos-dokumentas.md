@@ -10,7 +10,7 @@
 
 ### Sistemos schema
 
-Užvedimo scenarijus — duomenų kelias nuo betsson.lt DOM iki Postgres ir atgal į kortelę. **Taisyklė, lemianti elgesį:** trūkstamas `lastN` → `ClientSettingsStore.getDefaultLastN(clientId)` ([`handleHitRateRequest.ts`](../apps/web/src/lib/hitRate/handleHitRateRequest.ts) `searchParamsWithClientLastN`); pataikymas — stat **>** linijos ([`isHit.ts`](../apps/web/src/lib/hitRate/isHit.ts)).
+Užvedimo scenarijus — duomenų kelias nuo betsson.lt DOM iki Postgres ir atgal į kortelę. **Taisyklė, lemianti elgesį:** trūkstamas `lastN` → `ClientSettingsStore.getDefaultLastN(clientId)` ([`handleHitRateRequest.ts`](../apps/web/src/lib/hitRate/handleHitRateRequest.ts) `searchParamsWithClientLastN`); pataikymas — stat **>** linijos ([`shared/hitRate/isHit.ts`](../shared/hitRate/isHit.ts), web reeksportas [`isHit.ts`](../apps/web/src/lib/hitRate/isHit.ts)).
 
 ```mermaid
 flowchart TD
@@ -50,6 +50,8 @@ flowchart TD
 | handleHitRateRequest | Įterpia tenant `defaultLastN`, jei query be `lastN` | [`handleHitRateRequest.ts`](../apps/web/src/lib/hitRate/handleHitRateRequest.ts) |
 | getHitRate + filterGames | Įkelia žurnalus, filtruoja `lastN`, skaičiuoja hit rate | [`getHitRate.ts`](../apps/web/src/lib/hitRate/getHitRate.ts), [`filterGames.ts`](../apps/web/src/lib/hitRate/filterGames.ts) |
 | Postgres GameLog | Rungtynių statistika pagal `playerId` | [`getGameLogsByPlayerId.ts`](../apps/web/src/lib/gameLogs/getGameLogsByPlayerId.ts), [`schema.prisma`](../apps/web/prisma/schema.prisma) |
+
+**Bendri rezultatų helperiai (refaktorinimas)** Ribose (HTTP, JSON parse, kliento `fetch`) naudojami vienodi helperiai, kad handleriai ir parseriai nekartotų `{ ok, error }` / `{ status, body }` struktūrų: `shared/result/okResult` (`okSuccess`, `okFailure`), `shared/http/parseJsonObject`, `shared/auth/parseAuthTokenPairJson`, `apps/web/src/lib/http/jsonHttpResult` (`badRequestJson`, `jsonHttpOk`, `methodNotAllowedJson`), `apps/web/src/lib/apiWeb/fetchJsonGet`. Verslo logika lieka `src/lib/<domain>/`; helperiai tik suformuoja atsakymus ir validacijos rezultatus.
 
 **Pasirinkimas ir jo pagrindimas** **Portų interfeisai** (`ClientSettingsStore`, `GameLogLoader`, `AuthTokenStore`, `WatchlistStore`) atskiria verslo taisykles nuo Prisma: handleriai priklauso nuo interfeisų, produkcijoje — Prisma adapteriai, testuose — atminties implementacijos. Tai palaiko **priklausomybių inversion** (DIP): hit-rate modulį galima testuoti be tikros DB keičiant tik `GameLogLoader` / `ClientSettingsStore` ([`types/clientSettingsStore.ts`](../apps/web/src/lib/clientSettings/types/clientSettingsStore.ts), [`memoryAuthTokenStore.ts`](../apps/web/src/lib/auth/memoryAuthTokenStore.ts)). Papildomai **grynos funkcijos** `isHit`, `computeHitRate`, `filterGames` išlaiko skaičiavimo taisykles atskirai nuo HTTP ([`computeHitRate.test.ts`](../apps/web/src/lib/hitRate/computeHitRate.test.ts)).
 

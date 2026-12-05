@@ -28,6 +28,7 @@ export type RequireExtensionClientResult =
 export interface GuardExtensionApiAccessProps extends RequireAuthProps {
   prophoverKeyHeader: string | null;
   originHeader: string | null;
+  extensionOriginHeader: string | null;
 }
 
 export interface GuardExtensionApiAccessDeps {

@@ -4,7 +4,7 @@ import {
 } from "../auth/requireAdminSession";
 import { prismaWatchlistStore } from "../watchlist/prismaWatchlistStore";
 import type { WatchlistStore } from "../watchlist/types/watchlistStore";
-import { badRequestJson } from "../http/jsonHttpResult";
+import { badRequestJson, jsonHttpOk } from "../http/jsonHttpResult";
 import { parseTrendingLimit } from "./parseTrendingLimit";
 import { rankTrendingPlayers } from "./rankTrendingPlayers";
 import type {
@@ -30,14 +30,11 @@ export const handleTrendingWatchlistsRequest = async (
 
   const rows = await watchlistStore.countPlayersByClientId(admin.clientId);
 
-  return {
-    status: 200,
-    body: {
-      clientId: admin.clientId,
-      players: rankTrendingPlayers({
-        rows,
-        limit: parsedLimit.limit,
-      }),
-    },
-  };
+  return jsonHttpOk(200, {
+    clientId: admin.clientId,
+    players: rankTrendingPlayers({
+      rows,
+      limit: parsedLimit.limit,
+    }),
+  });
 };

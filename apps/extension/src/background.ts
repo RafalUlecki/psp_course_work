@@ -32,7 +32,12 @@ import {
 } from "./auth/resolveApiUnauthorized";
 import { resolveWebOriginFromBase } from "./auth/resolveAllowedSenderOrigin";
 import { appendExtensionClientHeaders } from "./auth/buildExtensionApiHeaders";
+import {
+  apiMessageFailure,
+  apiMessageUnauthorized,
+} from "./auth/apiMessageFailure";
 import { validateExternalAuthMessage } from "./auth/validateExternalAuthMessage";
+import { okFailureBare } from "psp_course_work/shared/result/okResult";
 import type { FetchProfileResponse } from "./auth/types/runtimeMessages";
 import {
   FETCH_HIT_RATE_MESSAGE,
@@ -164,7 +169,7 @@ const fetchHitRateFromApi = async (
   const token = await readAuthToken();
 
   if (token === null) {
-    return { ok: false, unauthorized: true };
+    return apiMessageUnauthorized();
   }
 
   const { playerId, stat, line, lastN, opponent, venue } = message;
@@ -188,11 +193,11 @@ const fetchHitRateFromApi = async (
   );
 
   if (isUnauthorizedResponse(response)) {
-    return { ok: false, unauthorized: true };
+    return apiMessageUnauthorized();
   }
 
   if (!response.ok) {
-    return { ok: false };
+    return apiMessageFailure();
   }
 
   return { ok: true, body: await response.json() };
@@ -204,7 +209,7 @@ const fetchWatchlistFromApi = async (
   const token = await readAuthToken();
 
   if (token === null) {
-    return { ok: false, unauthorized: true };
+    return apiMessageUnauthorized();
   }
 
   const { method } = message;
@@ -223,11 +228,11 @@ const fetchWatchlistFromApi = async (
   const response = await apiFetch(url, init);
 
   if (isUnauthorizedResponse(response)) {
-    return { ok: false, unauthorized: true };
+    return apiMessageUnauthorized();
   }
 
   if (!response.ok) {
-    return { ok: false };
+    return apiMessageFailure();
   }
 
   return { ok: true, body: await response.json() };
@@ -237,13 +242,13 @@ const fetchMeProfile = async (): Promise<FetchProfileResponse> => {
   const token = await readAuthToken();
 
   if (token === null) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   const response = await apiFetch(`${API_BASE}${AUTH_ME_API_PATH}`);
 
   if (isUnauthorizedResponse(response)) {
-    return { ok: false };
+    return okFailureBare();
   }
 
   if (!response.ok) {
@@ -305,7 +310,7 @@ chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => 
     });
 
     if (!validated.ok) {
-      sendResponse({ ok: false });
+      sendResponse(okFailureBare());
       return;
     }
 
@@ -343,7 +348,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         sendResponse({ ok: true });
       })
       .catch(() => {
-        sendResponse({ ok: false });
+        sendResponse(okFailureBare());
       });
     return true;
   }
@@ -359,8 +364,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         sendResponse(result);
       })
       .catch(() => {
-        const failure: FetchProfileResponse = { ok: false };
-        sendResponse(failure);
+        sendResponse(okFailureBare());
       });
     return true;
   }
@@ -371,8 +375,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         sendResponse(result);
       })
       .catch(() => {
-        const failure: FetchHitRateResponse = { ok: false };
-        sendResponse(failure);
+        sendResponse(apiMessageFailure());
       });
     return true;
   }
@@ -383,8 +386,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         sendResponse(result);
       })
       .catch(() => {
-        const failure: WatchlistRequestResponse = { ok: false };
-        sendResponse(failure);
+        sendResponse(apiMessageFailure());
       });
     return true;
   }

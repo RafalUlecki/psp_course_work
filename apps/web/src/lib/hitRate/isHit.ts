@@ -1,1 +1,1 @@
-export const isHit = (stat: number, line: number): boolean => stat > line;
+export { isHit } from "psp_course_work/shared/hitRate/isHit";

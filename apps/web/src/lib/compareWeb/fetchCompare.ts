@@ -1,14 +1,8 @@
-import {
-  fetchBadResponseFailure,
-  fetchNetworkFailure,
-} from "psp_course_work/shared/result/fetchKindResult";
-import { fetchDataOk } from "psp_course_work/shared/result/fetchDataResult";
-
 import type { CompareSuccessResponse } from "../compare/types/api";
+import { fetchJsonGet } from "../apiWeb/fetchJsonGet";
+import type { FetchJsonGetResult } from "../apiWeb/fetchJsonGet";
 
-export type FetchCompareResult =
-  | { ok: true; data: CompareSuccessResponse }
-  | { ok: false; kind: "network" | "bad_response"; status?: number };
+export type FetchCompareResult = FetchJsonGetResult<CompareSuccessResponse>;
 
 interface FetchCompareProps {
   playerIdA: number;
@@ -39,18 +33,9 @@ export const fetchCompare = async (
     lastN: String(lastN),
   });
 
-  let response: Response;
-
-  try {
-    response = await fetchImpl(`/api/compare?${query.toString()}`);
-  } catch {
-    return fetchNetworkFailure();
-  }
-
-  if (!response.ok) {
-    return fetchBadResponseFailure(response.status);
-  }
-
-  const data = (await response.json()) as CompareSuccessResponse;
-  return fetchDataOk(data);
+  return fetchJsonGet<CompareSuccessResponse>({
+    path: "/api/compare",
+    query,
+    fetchImpl,
+  });
 };

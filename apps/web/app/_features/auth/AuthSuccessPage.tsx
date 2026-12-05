@@ -25,10 +25,14 @@ import {
 import { getBrowserChromeRuntime } from "./utils/getBrowserChromeRuntime";
 import { shouldShowExtensionHandoffNote } from "./utils/shouldShowExtensionHandoffNote";
 
-const initialHandoffState = (): ResolveAuthHandoffResult => ({
-  attempted: false,
-  handoff: null,
-});
+const initialHandoffState = (): ResolveAuthHandoffResult => {
+  if (readExtensionHandoffComplete()) {
+    clearExtensionHandoffComplete();
+    return { attempted: true, handoff: { ok: true } };
+  }
+
+  return { attempted: false, handoff: null };
+};
 
 export const AuthSuccessPage = (): ReactElement => {
   const router = useRouter();
@@ -57,20 +61,15 @@ export const AuthSuccessPage = (): ReactElement => {
       return;
     }
 
+    if (handoffResult.attempted) {
+      return;
+    }
+
     if (handoffStarted.current) {
       return;
     }
 
     handoffStarted.current = true;
-
-    if (readExtensionHandoffComplete()) {
-      clearExtensionHandoffComplete();
-      setHandoffResult({
-        attempted: true,
-        handoff: { ok: true },
-      });
-      return;
-    }
 
     void resolveAuthHandoff({
       ext,
@@ -87,7 +86,7 @@ export const AuthSuccessPage = (): ReactElement => {
       browserAuthAccessExpiresHandoffStorage.clearAccessExpiresAt();
       setHandoffResult(result);
     });
-  }, [ext, extId, router, searchParams, state]);
+  }, [ext, extId, handoffResult.attempted, router, searchParams, state]);
 
   const showExtensionNote = shouldShowExtensionHandoffNote(handoffResult);
 

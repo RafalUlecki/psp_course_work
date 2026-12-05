@@ -1,3 +1,5 @@
+import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
+
 import {
   PERF_DEFAULT_BASE_URL,
   PERF_DEFAULT_MEASURED_COUNT,
@@ -71,7 +73,7 @@ export const parsePerfArgs = (props: ParsePerfArgsProps): ParsePerfArgsResult =>
     if (arg === "--base-url") {
       const value = argv[index + 1];
       if (value === undefined) {
-        return { ok: false, error: MISSING_BASE_URL_VALUE_ERROR };
+        return okFailure(MISSING_BASE_URL_VALUE_ERROR);
       }
       args.baseUrl = value;
       index += 1;
@@ -80,11 +82,11 @@ export const parsePerfArgs = (props: ParsePerfArgsProps): ParsePerfArgsResult =>
     if (arg === "--n") {
       const value = argv[index + 1];
       if (value === undefined) {
-        return { ok: false, error: MISSING_N_VALUE_ERROR };
+        return okFailure(MISSING_N_VALUE_ERROR);
       }
       const parsed = parsePositiveInt(value);
       if (parsed === null) {
-        return { ok: false, error: INVALID_MEASURED_COUNT_ERROR };
+        return okFailure(INVALID_MEASURED_COUNT_ERROR);
       }
       args.measuredCount = parsed;
       index += 1;
@@ -93,18 +95,18 @@ export const parsePerfArgs = (props: ParsePerfArgsProps): ParsePerfArgsResult =>
     if (arg === "--warmup") {
       const value = argv[index + 1];
       if (value === undefined) {
-        return { ok: false, error: MISSING_WARMUP_VALUE_ERROR };
+        return okFailure(MISSING_WARMUP_VALUE_ERROR);
       }
       const parsed = parseNonNegativeInt(value);
       if (parsed === null) {
-        return { ok: false, error: INVALID_WARMUP_COUNT_ERROR };
+        return okFailure(INVALID_WARMUP_COUNT_ERROR);
       }
       args.warmupCount = parsed;
       index += 1;
       continue;
     }
-    return { ok: false, error: `${UNKNOWN_PERF_ARG_ERROR} ${arg}` };
+    return okFailure(`${UNKNOWN_PERF_ARG_ERROR} ${arg}`);
   }
 
-  return { ok: true, args };
+  return okSuccess({ args });
 };

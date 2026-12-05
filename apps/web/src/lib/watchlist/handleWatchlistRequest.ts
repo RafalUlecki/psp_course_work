@@ -1,11 +1,12 @@
 import { forbiddenResult } from "../auth/forbiddenResult";
 import { unauthorizedResult } from "../auth/unauthorizedResult";
-import { badRequestJson } from "../http/jsonHttpResult";
 import {
-  METHOD_NOT_ALLOWED_ERROR,
-  PLAYER_NOT_FOUND_ERROR,
-  WATCHLIST_ITEM_NOT_FOUND_ERROR,
-} from "./errors";
+  badRequestJson,
+  jsonHttpOk,
+  methodNotAllowedJson,
+  notFoundJson,
+} from "../http/jsonHttpResult";
+import { PLAYER_NOT_FOUND_ERROR, WATCHLIST_ITEM_NOT_FOUND_ERROR } from "./errors";
 import { prismaWatchlistStore } from "./prismaWatchlistStore";
 import { parseWatchlistItemIdQuery } from "./query/parseWatchlistItemId";
 import {
@@ -22,14 +23,11 @@ const listForOwner = async (
 ): Promise<WatchlistHttpResult> => {
   const rows = await store.listByOwner(owner);
 
-  return {
-    status: 200,
-    body: {
-      userId: owner.userId,
-      clientId: owner.clientId,
-      items: rows.map((row) => ({ id: row.id, playerId: row.playerId })),
-    },
-  };
+  return jsonHttpOk(200, {
+    userId: owner.userId,
+    clientId: owner.clientId,
+    items: rows.map((row) => ({ id: row.id, playerId: row.playerId })),
+  });
 };
 
 const itemBelongsToOwner = (
@@ -50,22 +48,19 @@ const getItemForOwner = async (
 
   const item = await store.findItemById(parsed.id);
   if (item === null) {
-    return { status: 404, body: { error: WATCHLIST_ITEM_NOT_FOUND_ERROR } };
+    return notFoundJson(WATCHLIST_ITEM_NOT_FOUND_ERROR);
   }
 
   if (!itemBelongsToOwner(item, owner)) {
     return forbiddenResult();
   }
 
-  return {
-    status: 200,
-    body: {
-      userId: item.userId,
-      clientId: item.clientId,
-      id: item.id,
-      playerId: item.playerId,
-    },
-  };
+  return jsonHttpOk(200, {
+    userId: item.userId,
+    clientId: item.clientId,
+    id: item.id,
+    playerId: item.playerId,
+  });
 };
 
 const addForOwner = async (
@@ -86,28 +81,22 @@ const addForOwner = async (
 
   const existing = await store.findItem(owner, parsed.playerId);
   if (existing !== null) {
-    return {
-      status: 200,
-      body: {
-        userId: owner.userId,
-        clientId: owner.clientId,
-        playerId: parsed.playerId,
-        id: existing.id,
-      },
-    };
+    return jsonHttpOk(200, {
+      userId: owner.userId,
+      clientId: owner.clientId,
+      playerId: parsed.playerId,
+      id: existing.id,
+    });
   }
 
   const created = await store.createItem(owner, parsed.playerId);
 
-  return {
-    status: 201,
-    body: {
-      userId: owner.userId,
-      clientId: owner.clientId,
-      playerId: parsed.playerId,
-      id: created.id,
-    },
-  };
+  return jsonHttpOk(201, {
+    userId: owner.userId,
+    clientId: owner.clientId,
+    playerId: parsed.playerId,
+    id: created.id,
+  });
 };
 
 const removeByPlayerId = async (
@@ -123,14 +112,11 @@ const removeByPlayerId = async (
 
   await store.deleteItem(owner, parsed.playerId);
 
-  return {
-    status: 200,
-    body: {
-      userId: owner.userId,
-      clientId: owner.clientId,
-      playerId: parsed.playerId,
-    },
-  };
+  return jsonHttpOk(200, {
+    userId: owner.userId,
+    clientId: owner.clientId,
+    playerId: parsed.playerId,
+  });
 };
 
 const removeByItemId = async (
@@ -146,7 +132,7 @@ const removeByItemId = async (
 
   const item = await store.findItemById(parsed.id);
   if (item === null) {
-    return { status: 404, body: { error: WATCHLIST_ITEM_NOT_FOUND_ERROR } };
+    return notFoundJson(WATCHLIST_ITEM_NOT_FOUND_ERROR);
   }
 
   if (!itemBelongsToOwner(item, owner)) {
@@ -155,15 +141,12 @@ const removeByItemId = async (
 
   await store.deleteItemById(item.id, owner);
 
-  return {
-    status: 200,
-    body: {
-      userId: owner.userId,
-      clientId: owner.clientId,
-      id: item.id,
-      playerId: item.playerId,
-    },
-  };
+  return jsonHttpOk(200, {
+    userId: owner.userId,
+    clientId: owner.clientId,
+    id: item.id,
+    playerId: item.playerId,
+  });
 };
 
 interface ResolvedWatchlistOwner {
@@ -226,5 +209,5 @@ export const handleWatchlistRequest = async (
     return removeByPlayerId({ owner, searchParams }, store);
   }
 
-  return { status: 405, body: { error: METHOD_NOT_ALLOWED_ERROR } };
+  return methodNotAllowedJson();
 };

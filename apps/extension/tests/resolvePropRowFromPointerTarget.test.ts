@@ -18,7 +18,11 @@ describe("resolvePropRowFromPointerTarget", () => {
         </div>
       </section>
     </body></html>`);
-    const over = dom.window.document.getElementById("over");
+    const { document, Element, HTMLElement } = dom.window;
+    globalThis.document = document;
+    globalThis.Element = Element;
+    globalThis.HTMLElement = HTMLElement;
+    const over = document.getElementById("over");
 
     assert.ok(over !== null);
     assert.equal(

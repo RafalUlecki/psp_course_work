@@ -32,9 +32,26 @@ if (testFiles.length === 0) {
   process.exit(1);
 }
 
-const result = spawnSync("npx", ["tsx", "--test", ...testFiles], {
-  stdio: "inherit",
-  shell: true,
-});
+const BATCH_SIZE = 20;
+const batchCount = Math.ceil(testFiles.length / BATCH_SIZE);
 
-process.exit(result.status ?? 1);
+for (let index = 0; index < testFiles.length; index += BATCH_SIZE) {
+  const batchNumber = Math.floor(index / BATCH_SIZE) + 1;
+  const batch = testFiles.slice(index, index + BATCH_SIZE);
+  const result = spawnSync("npx", ["tsx", "--test", ...batch], {
+    stdio: "inherit",
+    shell: true,
+  });
+
+  if (result.status !== 0) {
+    console.error(
+      `\nUnit tests failed in batch ${batchNumber}/${batchCount} (${batch.length} files). Fix the failures above and re-run: npm test\n`,
+    );
+    process.exit(result.status === null ? 1 : result.status);
+  }
+}
+
+console.log(
+  `\nAll ${testFiles.length} unit test file(s) passed in ${batchCount} batch(es).\n`,
+);
+process.exit(0);

@@ -1,4 +1,7 @@
+import { parseAuthTokenPairJson } from "psp_course_work/shared/auth/parseAuthTokenPairJson";
+import type { AuthTokenPairJsonFields } from "psp_course_work/shared/auth/parseAuthTokenPairJson";
 import { parseJsonObject } from "psp_course_work/shared/http/parseJsonObject";
+import { okFailureBare, okSuccess } from "psp_course_work/shared/result/okResult";
 
 import { extensionClientHeaderRecord } from "./buildExtensionApiHeaders";
 import { AUTH_REFRESH_API_PATH } from "psp_course_work/shared/api/paths";
@@ -6,12 +9,6 @@ import type {
   RefreshAuthSessionProps,
   RefreshAuthSessionResult,
 } from "./types/refreshAuthSession";
-
-interface RefreshJsonBody {
-  token?: string;
-  refreshToken?: string;
-  accessExpiresAt?: string;
-}
 
 export const refreshAuthSession = async (
   props: RefreshAuthSessionProps,
@@ -31,28 +28,23 @@ export const refreshAuthSession = async (
       body: JSON.stringify({ refreshToken }),
     });
   } catch {
-    return { ok: false };
+    return okFailureBare();
   }
 
   if (response.status !== 200) {
-    return { ok: false };
+    return okFailureBare();
   }
 
-  const parsed = parseJsonObject<RefreshJsonBody>(await response.text());
+  const json = parseJsonObject<AuthTokenPairJsonFields>(await response.text());
+  const pair = parseAuthTokenPairJson(json);
 
-  if (
-    parsed === null ||
-    typeof parsed.token !== "string" ||
-    typeof parsed.refreshToken !== "string" ||
-    typeof parsed.accessExpiresAt !== "string"
-  ) {
-    return { ok: false };
+  if (!pair.ok) {
+    return okFailureBare();
   }
 
-  return {
-    ok: true,
-    accessToken: parsed.token,
-    refreshToken: parsed.refreshToken,
-    accessExpiresAt: parsed.accessExpiresAt,
-  };
+  return okSuccess({
+    accessToken: pair.token,
+    refreshToken: pair.refreshToken,
+    accessExpiresAt: pair.accessExpiresAt,
+  });
 };

@@ -1,9 +1,20 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { refreshAuthSession } from "../src/auth/refreshAuthSession";
 
+const originalChrome = globalThis.chrome;
+
 describe("refreshAuthSession", () => {
+  beforeEach(() => {
+    globalThis.chrome = {
+      runtime: { id: "test-extension-id" },
+    } as typeof chrome;
+  });
+
+  afterEach(() => {
+    globalThis.chrome = originalChrome;
+  });
   it("should return tokens when the refresh API responds with 200", async () => {
     const result = await refreshAuthSession({
       apiBase: "http://localhost:3000",

@@ -8,7 +8,12 @@ describe("loginDemoUser", () => {
   it("should return the token when login succeeds", async () => {
     const fetchImpl: PerfFetch = async () => ({
       status: 200,
-      text: async () => JSON.stringify({ token: "demo-token" }),
+      text: async () =>
+        JSON.stringify({
+          token: "demo-token",
+          refreshToken: "demo-refresh",
+          accessExpiresAt: "2099-01-01T00:00:00.000Z",
+        }),
     });
     const result = await loginDemoUser({
       baseUrl: "http://localhost:3000",

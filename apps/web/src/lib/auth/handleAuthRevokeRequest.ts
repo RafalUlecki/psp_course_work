@@ -1,3 +1,4 @@
+import { jsonHttpOk } from "../http/jsonHttpResult";
 import { prismaAuthTokenStore } from "./prismaAuthTokenStore";
 import type { AuthTokenStore } from "./types/authTokenStore";
 import type {
@@ -24,5 +25,5 @@ export const handleAuthRevokeRequest = async (
     await store.revokeByTokenHash(auth.tokenHash, now);
   }
 
-  return { status: 200, body: { revoked: true } };
+  return jsonHttpOk(200, { revoked: true as const });
 };

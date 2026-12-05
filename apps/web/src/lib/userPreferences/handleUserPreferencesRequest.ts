@@ -1,8 +1,11 @@
 import { unauthorizedResult } from "../auth/unauthorizedResult";
-import { badRequestJson } from "../http/jsonHttpResult";
+import {
+  badRequestJson,
+  jsonHttpOk,
+  methodNotAllowedJson,
+} from "../http/jsonHttpResult";
 import { parseClientSettingsBody } from "../clientSettings/parseClientSettingsBody";
 import { DEFAULT_USER_LAST_N } from "./constants";
-import { METHOD_NOT_ALLOWED_ERROR } from "./errors";
 import { prismaUserPreferencesStore } from "./prismaUserPreferencesStore";
 import type { UserPreferencesHttpResult } from "./types/api";
 import type { HandleUserPreferencesRequestProps } from "./types/handleUserPreferencesRequest";
@@ -17,13 +20,10 @@ const readPreferencesForUser = async (
 ): Promise<UserPreferencesHttpResult> => {
   const row = await store.getByUserId(userId);
 
-  return {
-    status: 200,
-    body: {
-      userId,
-      defaultLastN: row?.defaultLastN ?? DEFAULT_USER_LAST_N,
-    },
-  };
+  return jsonHttpOk(200, {
+    userId,
+    defaultLastN: row?.defaultLastN ?? DEFAULT_USER_LAST_N,
+  });
 };
 
 const getForSession = async (
@@ -57,13 +57,10 @@ const patchForSession = async (
 
   const row = await store.upsertByUserId(auth.userId, parsed.defaultLastN);
 
-  return {
-    status: 200,
-    body: {
-      userId: row.userId,
-      defaultLastN: row.defaultLastN,
-    },
-  };
+  return jsonHttpOk(200, {
+    userId: row.userId,
+    defaultLastN: row.defaultLastN,
+  });
 };
 
 export const handleUserPreferencesRequest = async (
@@ -80,5 +77,5 @@ export const handleUserPreferencesRequest = async (
     return patchForSession(props, store);
   }
 
-  return { status: 405, body: { error: METHOD_NOT_ALLOWED_ERROR } };
+  return methodNotAllowedJson();
 };

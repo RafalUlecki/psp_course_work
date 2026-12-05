@@ -4,13 +4,9 @@ import { useForm } from "@tanstack/react-form";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 
-import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browserAuthAccessExpiresHandoffStorage";
-import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
-import { completeExtensionSignInHandoff } from "@/src/lib/authWeb/completeExtensionSignInHandoff";
-import { markExtensionHandoffComplete } from "@/src/lib/authWeb/extensionHandoffSessionStorage";
-import { AuthFlowQueryParam } from "@/src/lib/authWeb/authFlowQueryParam";
-import { isExtensionAuthFlow } from "@/src/lib/authWeb/isExtensionAuthFlow";
+import { buildAuthPathWithQuery } from "@/src/lib/authWeb/buildAuthPathWithQuery";
+import { finishWebAuthSession } from "@/src/lib/authWeb/finishWebAuthSession";
 import { LOGIN_API_PATH } from "psp_course_work/shared/api/paths";
 
 import {
@@ -42,15 +38,6 @@ import {
   SubmitButtonWrap,
   TextInput,
 } from "./styles/authLayoutStyles";
-
-const buildAuthPathWithQuery = (props: {
-  pathname: string;
-  searchParams: URLSearchParams;
-}): string => {
-  const { pathname, searchParams } = props;
-  const query = searchParams.toString();
-  return query.length > 0 ? `${pathname}?${query}` : pathname;
-};
 
 export const SignInPage = (): ReactElement => {
   const router = useRouter();
@@ -107,28 +94,13 @@ export const SignInPage = (): ReactElement => {
         return;
       }
 
-      browserAuthTokenStorage.writeToken(login.token);
-
-      if (
-        isExtensionAuthFlow(flowSearchParams.get(AuthFlowQueryParam.ext))
-      ) {
-        browserAuthRefreshHandoffStorage.writeRefreshToken(login.refreshToken);
-        browserAuthAccessExpiresHandoffStorage.writeAccessExpiresAt(
-          login.accessExpiresAt,
-        );
-        const handoff = await completeExtensionSignInHandoff({
-          searchParams: flowSearchParams,
-          token: login.token,
-          refreshToken: login.refreshToken,
-          accessExpiresAt: login.accessExpiresAt,
-          chromeRuntime: getBrowserChromeRuntime(),
-        });
-        browserAuthRefreshHandoffStorage.clearRefreshToken();
-        browserAuthAccessExpiresHandoffStorage.clearAccessExpiresAt();
-        if (handoff.handoff?.ok === true) {
-          markExtensionHandoffComplete();
-        }
-      }
+      await finishWebAuthSession({
+        flowSearchParams,
+        token: login.token,
+        refreshToken: login.refreshToken,
+        accessExpiresAt: login.accessExpiresAt,
+        chromeRuntime: getBrowserChromeRuntime(),
+      });
 
       router.replace(
         resolvePostLoginPath({ searchParams: flowSearchParams }),

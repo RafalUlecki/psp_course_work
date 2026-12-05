@@ -1,5 +1,5 @@
 import type { HitRateGame } from "../types/hitRateApi";
-import { isHit } from "./isHit";
+import { isHit } from "psp_course_work/shared/hitRate/isHit";
 
 export interface HitRateGameLogRow {
   key: string;

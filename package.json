@@ -8,11 +8,14 @@
     "./shared/design/hoverateMascot3d": "./shared/design/hoverateMascot3d.ts",
     "./shared/api/paths": "./shared/api/paths.ts",
     "./shared/hitRate/statKey": "./shared/hitRate/statKey.ts",
+    "./shared/hitRate/isHit": "./shared/hitRate/isHit.ts",
     "./shared/hitRate/hitStripCell": "./shared/hitRate/hitStripCell.ts",
     "./shared/gameLogs/venue": "./shared/gameLogs/venue.ts",
+    "./shared/auth/parseAuthTokenPairJson": "./shared/auth/parseAuthTokenPairJson.ts",
     "./shared/auth/userRole": "./shared/auth/userRole.ts",
     "./shared/clientSettings/defaultLastN": "./shared/clientSettings/defaultLastN.ts",
     "./shared/brand/displayName": "./shared/brand/displayName.ts",
+    "./shared/http/errors": "./shared/http/errors.ts",
     "./shared/http/jsonRequest": "./shared/http/jsonRequest.ts",
     "./shared/http/parseJsonObject": "./shared/http/parseJsonObject.ts",
     "./shared/result/okResult": "./shared/result/okResult.ts",
@@ -20,7 +23,8 @@
     "./shared/result/fetchKindResult": "./shared/result/fetchKindResult.ts"
   },
   "scripts": {
-    "start": "concurrently -n web,ext -c cyan,magenta \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/extension\""
+    "start": "concurrently -n web,ext -c cyan,magenta \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/extension\"",
+    "test": "npm test --prefix apps/web"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

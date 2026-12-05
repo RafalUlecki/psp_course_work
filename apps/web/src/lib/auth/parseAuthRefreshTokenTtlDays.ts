@@ -1,5 +1,6 @@
 import { okFailure, okSuccess } from "psp_course_work/shared/result/okResult";
 
+import { parsePositiveIntEnv } from "../env/parsePositiveIntEnv";
 import {
   AUTH_REFRESH_TOKEN_TTL_DAYS_ENV,
   DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS,
@@ -15,21 +16,17 @@ export const parseAuthRefreshTokenTtlDays = (
 ): ParseAuthRefreshTokenTtlDaysResult => {
   const { raw } = props;
 
-  if (raw === undefined) {
-    return okSuccess({ days: DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS });
+  const parsed = parsePositiveIntEnv({
+    raw,
+    defaultValue: DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS,
+    invalidError: INVALID_AUTH_REFRESH_TOKEN_TTL_DAYS_ERROR,
+  });
+
+  if (!parsed.ok) {
+    return okFailure(parsed.error);
   }
 
-  const trimmed = raw.trim();
-  if (trimmed === "") {
-    return okSuccess({ days: DEFAULT_AUTH_REFRESH_TOKEN_TTL_DAYS });
-  }
-
-  const days = Number(trimmed);
-  if (!Number.isFinite(days) || days < 1) {
-    return okFailure(INVALID_AUTH_REFRESH_TOKEN_TTL_DAYS_ERROR);
-  }
-
-  return okSuccess({ days });
+  return okSuccess({ days: parsed.value });
 };
 
 export const getAuthRefreshTokenTtlDays = (): number => {

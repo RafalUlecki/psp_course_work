@@ -2,10 +2,13 @@ import {
   isRequireAdminSessionOk,
   requireAdminSession,
 } from "../auth/requireAdminSession";
-import { badRequestJson } from "../http/jsonHttpResult";
+import {
+  badRequestJson,
+  jsonHttpOk,
+  methodNotAllowedJson,
+} from "../http/jsonHttpResult";
 import { unauthorizedResult } from "../auth/unauthorizedResult";
 import { DEFAULT_CLIENT_LAST_N } from "./constants";
-import { METHOD_NOT_ALLOWED_ERROR } from "./errors";
 import { parseClientSettingsBody } from "./parseClientSettingsBody";
 import { prismaClientSettingsStore } from "./prismaClientSettingsStore";
 import type { ClientSettingsHttpResult } from "./types/api";
@@ -21,13 +24,10 @@ const readSettingsForClient = async (
 ): Promise<ClientSettingsHttpResult> => {
   const row = await store.getByClientId(clientId);
 
-  return {
-    status: 200,
-    body: {
-      clientId,
-      defaultLastN: row?.defaultLastN ?? DEFAULT_CLIENT_LAST_N,
-    },
-  };
+  return jsonHttpOk(200, {
+    clientId,
+    defaultLastN: row?.defaultLastN ?? DEFAULT_CLIENT_LAST_N,
+  });
 };
 
 const getForSession = async (
@@ -62,13 +62,10 @@ const patchForAdmin = async (
 
   const row = await store.upsertByClientId(admin.clientId, parsed.defaultLastN);
 
-  return {
-    status: 200,
-    body: {
-      clientId: row.clientId,
-      defaultLastN: row.defaultLastN,
-    },
-  };
+  return jsonHttpOk(200, {
+    clientId: row.clientId,
+    defaultLastN: row.defaultLastN,
+  });
 };
 
 export const handleClientSettingsRequest = async (
@@ -85,5 +82,5 @@ export const handleClientSettingsRequest = async (
     return patchForAdmin(props, store);
   }
 
-  return { status: 405, body: { error: METHOD_NOT_ALLOWED_ERROR } };
+  return methodNotAllowedJson();
 };

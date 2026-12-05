@@ -4,11 +4,9 @@ import { useForm } from "@tanstack/react-form";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 
-import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browserAuthAccessExpiresHandoffStorage";
-import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
-import { completeExtensionSignInHandoff } from "@/src/lib/authWeb/completeExtensionSignInHandoff";
-import { markExtensionHandoffComplete } from "@/src/lib/authWeb/extensionHandoffSessionStorage";
+import { buildAuthPathWithQuery } from "@/src/lib/authWeb/buildAuthPathWithQuery";
+import { finishWebAuthSession } from "@/src/lib/authWeb/finishWebAuthSession";
 import { REGISTER_API_PATH } from "psp_course_work/shared/api/paths";
 
 import {
@@ -18,8 +16,6 @@ import {
   SIGN_IN_NETWORK_UI_ERROR,
 } from "@/src/lib/authWeb/constants";
 import { getSignInRedirectTarget } from "@/src/lib/authWeb/getSignInRedirectTarget";
-import { AuthFlowQueryParam } from "@/src/lib/authWeb/authFlowQueryParam";
-import { isExtensionAuthFlow } from "@/src/lib/authWeb/isExtensionAuthFlow";
 import { postWebRegister } from "@/src/lib/authWeb/postWebRegister";
 import { registerFormSchema } from "@/src/lib/authWeb/registerFormSchema";
 import { resolvePostLoginPath } from "@/src/lib/authWeb/resolvePostLoginPath";
@@ -42,15 +38,6 @@ import {
   SubmitButtonWrap,
   TextInput,
 } from "./styles/authLayoutStyles";
-
-const buildAuthPathWithQuery = (props: {
-  pathname: string;
-  searchParams: URLSearchParams;
-}): string => {
-  const { pathname, searchParams } = props;
-  const query = searchParams.toString();
-  return query.length > 0 ? `${pathname}?${query}` : pathname;
-};
 
 export const RegisterPage = (): ReactElement => {
   const router = useRouter();
@@ -113,30 +100,13 @@ export const RegisterPage = (): ReactElement => {
         return;
       }
 
-      browserAuthTokenStorage.writeToken(registered.token);
-
-      if (
-        isExtensionAuthFlow(flowSearchParams.get(AuthFlowQueryParam.ext))
-      ) {
-        browserAuthRefreshHandoffStorage.writeRefreshToken(
-          registered.refreshToken,
-        );
-        browserAuthAccessExpiresHandoffStorage.writeAccessExpiresAt(
-          registered.accessExpiresAt,
-        );
-        const handoff = await completeExtensionSignInHandoff({
-          searchParams: flowSearchParams,
-          token: registered.token,
-          refreshToken: registered.refreshToken,
-          accessExpiresAt: registered.accessExpiresAt,
-          chromeRuntime: getBrowserChromeRuntime(),
-        });
-        browserAuthRefreshHandoffStorage.clearRefreshToken();
-        browserAuthAccessExpiresHandoffStorage.clearAccessExpiresAt();
-        if (handoff.handoff?.ok === true) {
-          markExtensionHandoffComplete();
-        }
-      }
+      await finishWebAuthSession({
+        flowSearchParams,
+        token: registered.token,
+        refreshToken: registered.refreshToken,
+        accessExpiresAt: registered.accessExpiresAt,
+        chromeRuntime: getBrowserChromeRuntime(),
+      });
 
       router.replace(
         resolvePostLoginPath({ searchParams: flowSearchParams }),
