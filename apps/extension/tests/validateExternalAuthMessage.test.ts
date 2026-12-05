@@ -2,18 +2,23 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { AUTH_TOKEN_MESSAGE_TYPE } from "../src/auth/constants";
-import { createPendingAuthStateStore } from "../src/auth/pendingAuthState";
+import {
+  asAsyncPendingAuthStateStore,
+  createPendingAuthStateStore,
+} from "../src/auth/pendingAuthState";
 import { validateExternalAuthMessage } from "../src/auth/validateExternalAuthMessage";
 
 describe("validateExternalAuthMessage", () => {
-  it("should accept a valid message from localhost when the state matches", () => {
-    const pendingStates = createPendingAuthStateStore(60_000);
+  it("should accept a valid message from localhost when the state matches", async () => {
+    const pendingStates = asAsyncPendingAuthStateStore(
+      createPendingAuthStateStore(60_000),
+    );
     const nowMs = 10_000;
     const state = "pending-state";
 
-    pendingStates.register(state, nowMs);
+    await pendingStates.register(state, nowMs);
 
-    const result = validateExternalAuthMessage({
+    const result = await validateExternalAuthMessage({
       message: {
         type: AUTH_TOKEN_MESSAGE_TYPE,
         token: "token-value",
@@ -33,13 +38,15 @@ describe("validateExternalAuthMessage", () => {
     });
   });
 
-  it("should ignore a message when the origin is not allowed", () => {
-    const pendingStates = createPendingAuthStateStore(60_000);
+  it("should ignore a message when the origin is not allowed", async () => {
+    const pendingStates = asAsyncPendingAuthStateStore(
+      createPendingAuthStateStore(60_000),
+    );
     const state = "state-c";
 
-    pendingStates.register(state, 1_000);
+    await pendingStates.register(state, 1_000);
 
-    const result = validateExternalAuthMessage({
+    const result = await validateExternalAuthMessage({
       message: {
         type: AUTH_TOKEN_MESSAGE_TYPE,
         token: "token-value",
@@ -54,10 +61,12 @@ describe("validateExternalAuthMessage", () => {
     assert.deepEqual(result, { ok: false });
   });
 
-  it("should ignore a message when the state was never registered", () => {
-    const pendingStates = createPendingAuthStateStore(60_000);
+  it("should ignore a message when the state was never registered", async () => {
+    const pendingStates = asAsyncPendingAuthStateStore(
+      createPendingAuthStateStore(60_000),
+    );
 
-    const result = validateExternalAuthMessage({
+    const result = await validateExternalAuthMessage({
       message: {
         type: AUTH_TOKEN_MESSAGE_TYPE,
         token: "token-value",
@@ -72,14 +81,16 @@ describe("validateExternalAuthMessage", () => {
     assert.deepEqual(result, { ok: false });
   });
 
-  it("should ignore a message when the pending state has expired", () => {
-    const pendingStates = createPendingAuthStateStore(1_000);
+  it("should ignore a message when the pending state has expired", async () => {
+    const pendingStates = asAsyncPendingAuthStateStore(
+      createPendingAuthStateStore(1_000),
+    );
     const state = "state-expired";
     const nowMs = 3_000;
 
-    pendingStates.register(state, nowMs);
+    await pendingStates.register(state, nowMs);
 
-    const result = validateExternalAuthMessage({
+    const result = await validateExternalAuthMessage({
       message: {
         type: AUTH_TOKEN_MESSAGE_TYPE,
         token: "token-value",
@@ -94,14 +105,16 @@ describe("validateExternalAuthMessage", () => {
     assert.deepEqual(result, { ok: false });
   });
 
-  it("should ignore a message when the type is not prophover auth", () => {
-    const pendingStates = createPendingAuthStateStore(60_000);
+  it("should ignore a message when the type is not prophover auth", async () => {
+    const pendingStates = asAsyncPendingAuthStateStore(
+      createPendingAuthStateStore(60_000),
+    );
     const state = "state-type";
     const nowMs = 4_000;
 
-    pendingStates.register(state, nowMs);
+    await pendingStates.register(state, nowMs);
 
-    const result = validateExternalAuthMessage({
+    const result = await validateExternalAuthMessage({
       message: {
         type: "wrong-type",
         token: "token-value",
@@ -116,15 +129,17 @@ describe("validateExternalAuthMessage", () => {
     assert.deepEqual(result, { ok: false });
   });
 
-  it("should ignore a message when the state was already consumed", () => {
-    const pendingStates = createPendingAuthStateStore(60_000);
+  it("should ignore a message when the state was already consumed", async () => {
+    const pendingStates = asAsyncPendingAuthStateStore(
+      createPendingAuthStateStore(60_000),
+    );
     const state = "state-once";
     const nowMs = 2_000;
 
-    pendingStates.register(state, nowMs);
-    pendingStates.consume(state, nowMs + 1);
+    await pendingStates.register(state, nowMs);
+    await pendingStates.consume(state, nowMs + 1);
 
-    const result = validateExternalAuthMessage({
+    const result = await validateExternalAuthMessage({
       message: {
         type: AUTH_TOKEN_MESSAGE_TYPE,
         token: "token-value",

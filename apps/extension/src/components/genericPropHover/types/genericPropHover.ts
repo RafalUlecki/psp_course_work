@@ -20,6 +20,7 @@ export interface HoverCardController {
   showRow: (row: HTMLElement, prop: PropRow) => void;
   setHoveringCard: (hovering: boolean) => void;
   setLineSliderActive: (active: boolean) => void;
+  registerCardInteraction: () => void;
 }
 
 export interface BindPropRowProps {

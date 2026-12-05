@@ -29,11 +29,17 @@ export const createOverlayMount = (): OverlayMount => {
   overlayHost.style.zIndex = "2147483647";
   isolateOverlayEvents(overlayHost);
 
-  const shadow = overlayHost.attachShadow({ mode: "open" });
   const styleTarget = document.createElement("div");
   const mountElement = document.createElement("div");
   mountElement.style.pointerEvents = "auto";
-  shadow.append(styleTarget, mountElement);
+
+  try {
+    const shadow = overlayHost.attachShadow({ mode: "open" });
+    shadow.append(styleTarget, mountElement);
+  } catch {
+    overlayHost.append(styleTarget, mountElement);
+  }
+
   document.body.append(overlayHost);
 
   return { overlayHost, styleTarget, mountElement };

@@ -1,4 +1,6 @@
+import { WATCHLIST_PATH } from "../watchlistWeb/constants";
 import { buildAuthSuccessPath } from "./buildAuthSuccessPath";
+import { isExtensionAuthFlow } from "./isExtensionAuthFlow";
 import { isSafeInternalReturnPath } from "./isSafeInternalReturnPath";
 
 interface ResolvePostLoginPathProps {
@@ -8,11 +10,16 @@ interface ResolvePostLoginPathProps {
 export const resolvePostLoginPath = (
   props: ResolvePostLoginPathProps,
 ): string => {
-  const next = props.searchParams.get("next");
+  const { searchParams } = props;
+  const next = searchParams.get("next");
 
   if (next !== null && isSafeInternalReturnPath(next)) {
     return next;
   }
 
-  return buildAuthSuccessPath({ searchParams: props.searchParams });
+  if (isExtensionAuthFlow(searchParams.get("ext"))) {
+    return buildAuthSuccessPath({ searchParams });
+  }
+
+  return WATCHLIST_PATH;
 };

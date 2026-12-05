@@ -4,7 +4,8 @@
   "exports": {
     "./shared/design/tokens": "./shared/design/tokens.ts",
     "./shared/design/theme": "./shared/design/theme.ts",
-    "./shared/design/resolveHitRateThresholdFill": "./shared/design/resolveHitRateThresholdFill.ts"
+    "./shared/design/resolveHitRateThresholdFill": "./shared/design/resolveHitRateThresholdFill.ts",
+    "./shared/design/hoverateMascot3d": "./shared/design/hoverateMascot3d.ts"
   },
   "scripts": {
     "start": "concurrently -n web,ext -c cyan,magenta \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/extension\""

@@ -73,14 +73,39 @@ const writeManifestPlugin = (apiBase: string, webAppBase: string): Plugin => ({
       ]),
     ];
     manifest.externally_connectable.matches = [
-      "http://localhost:*/*",
-      hostedWebMatch,
+      ...new Set([
+        "http://localhost:*/*",
+        "http://127.0.0.1:*/*",
+        ...(hostedWebMatch.startsWith("http") &&
+        !hostedWebMatch.includes("YOUR_HOSTED")
+          ? [hostedWebMatch]
+          : []),
+      ]),
     ];
 
     writeFileSync(
       resolve(distDir, "manifest.json"),
       `${JSON.stringify(manifest, null, 2)}\n`,
     );
+
+    const contentPath = resolve(distDir, "content.js");
+    const bundledContent = readFileSync(contentPath, "utf8");
+    const wrappedContent = `(() => {
+  const frameTag = window.top === window ? "top" : "frame";
+  console.info("[Hoverate] content script injected (" + frameTag + ")", location.href);
+  try {
+${bundledContent}
+    console.info("[Hoverate] content.js main bundle executed");
+  } catch (hoverateContentLoadError) {
+    console.error(
+      "[Hoverate] content.js failed during load",
+      hoverateContentLoadError,
+    );
+  }
+})();
+`;
+    writeFileSync(contentPath, wrappedContent);
+
     copyFileSync(
       resolve(__dirname, "options.html"),
       resolve(distDir, "options.html"),
@@ -141,7 +166,11 @@ export default defineConfig(({ mode }) => {
       bundleOptionsPlugin(devOptions),
       writeManifestPlugin(apiBase, webAppBase),
     ],
+    define: {
+      "process.env.NODE_ENV": JSON.stringify("production"),
+    },
     build: {
+      target: "chrome114",
       outDir: "dist",
       emptyOutDir: true,
       rollupOptions: {
@@ -151,6 +180,8 @@ export default defineConfig(({ mode }) => {
         output: {
           entryFileNames: "[name].js",
           chunkFileNames: "chunks/[name].js",
+          format: "iife",
+          inlineDynamicImports: true,
         },
       },
     },

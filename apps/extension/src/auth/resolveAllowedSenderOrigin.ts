@@ -10,7 +10,10 @@ export const isAllowedWebSenderOrigin = (props: {
 
   try {
     const parsed = new URL(origin);
-    return parsed.protocol === "http:" && parsed.hostname === "localhost";
+    if (parsed.protocol !== "http:") {
+      return false;
+    }
+    return parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
   } catch {
     return false;
   }
@@ -23,5 +26,9 @@ export const resolveWebOriginFromBase = (webAppBase: string): string => {
     return "http://localhost:3000";
   }
 
-  return new URL(trimmed).origin;
+  try {
+    return new URL(trimmed).origin;
+  } catch {
+    return "http://localhost:3000";
+  }
 };

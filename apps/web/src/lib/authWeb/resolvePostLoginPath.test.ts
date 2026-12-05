@@ -11,12 +11,22 @@ describe("resolvePostLoginPath", () => {
     assert.equal(resolvePostLoginPath({ searchParams: params }), "/watchlist");
   });
 
-  it("should fall back to the auth success path when next is unsafe", () => {
+  it("should fall back to watchlist when next is unsafe", () => {
     const params = new URLSearchParams({ next: "//evil.example" });
+
+    assert.equal(resolvePostLoginPath({ searchParams: params }), "/watchlist");
+  });
+
+  it("should return auth success when extension sign-in flow is active", () => {
+    const params = new URLSearchParams({
+      ext: "1",
+      state: "abc",
+      extId: "abababababababababababababababab",
+    });
 
     assert.equal(
       resolvePostLoginPath({ searchParams: params }),
-      AUTH_SUCCESS_PATH,
+      `${AUTH_SUCCESS_PATH}?ext=1&state=abc&extId=abababababababababababababababab`,
     );
   });
 });

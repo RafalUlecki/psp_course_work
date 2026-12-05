@@ -38,6 +38,7 @@ describe("API route auth guard", () => {
   it("should list every public API route explicitly", () => {
     assert.deepEqual(PUBLIC_API_ROUTES, [
       "/api/auth/login",
+      "/api/auth/register",
       "/api/auth/refresh",
       "/api/accuracy",
       "/api/compare",

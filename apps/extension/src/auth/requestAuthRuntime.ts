@@ -29,8 +29,26 @@ export const requestSignOut = async (): Promise<void> => {
   await chrome.runtime.sendMessage({ type: SIGN_OUT_MESSAGE });
 };
 
-export const requestFetchProfile = async (): Promise<FetchProfileResponse> => {
-  return (await chrome.runtime.sendMessage({
-    type: FETCH_PROFILE_MESSAGE,
-  })) as FetchProfileResponse;
-};
+export const requestFetchProfile = (): Promise<FetchProfileResponse> =>
+  new Promise((resolve) => {
+    chrome.runtime.sendMessage({ type: FETCH_PROFILE_MESSAGE }, (response) => {
+      const lastError = chrome.runtime.lastError;
+
+      if (lastError !== undefined) {
+        console.error("[Hoverate] fetch profile:", lastError.message);
+        resolve({ ok: false });
+        return;
+      }
+
+      if (
+        typeof response === "object" &&
+        response !== null &&
+        "ok" in response
+      ) {
+        resolve(response as FetchProfileResponse);
+        return;
+      }
+
+      resolve({ ok: false });
+    });
+  });

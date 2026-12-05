@@ -7,4 +7,5 @@ export interface HitRateCardProps {
   rowElement: HTMLElement;
   onLineSliderActiveChange: (active: boolean) => void;
   onRequestHide: () => void;
+  onCardInteraction: () => void;
 }

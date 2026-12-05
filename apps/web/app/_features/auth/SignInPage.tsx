@@ -7,8 +7,11 @@ import { useEffect, useMemo, useState, type ReactElement } from "react";
 import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browserAuthAccessExpiresHandoffStorage";
 import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
+import { completeExtensionSignInHandoff } from "@/src/lib/authWeb/completeExtensionSignInHandoff";
+import { markExtensionHandoffComplete } from "@/src/lib/authWeb/extensionHandoffSessionStorage";
 import { isExtensionAuthFlow } from "@/src/lib/authWeb/isExtensionAuthFlow";
 import {
+  AUTH_REGISTER_PATH,
   LOGIN_API_PATH,
   SIGN_IN_NETWORK_UI_ERROR,
   SIGN_IN_UNEXPECTED_UI_ERROR,
@@ -21,20 +24,33 @@ import { signInFormSchema } from "@/src/lib/authWeb/signInFormSchema";
 
 import { AuthPageFrame } from "./components/AuthPageFrame";
 import { PropHoverMascot } from "./components/PropHoverMascot";
+import { getBrowserChromeRuntime } from "./utils/getBrowserChromeRuntime";
 import {
+  AuthFooterText,
   AuthForm,
   AuthHelperText,
+  AuthInlineLink,
   AuthTitle,
   ErrorIcon,
   FieldBlock,
   FieldLabel,
   InlineErrorRow,
   SubmitButton,
+  SubmitButtonWrap,
   TextInput,
 } from "./styles/authLayoutStyles";
 
 const firstSchemaError = (issues: { message: string }[]): string =>
   issues[0]?.message ?? "Invalid value.";
+
+const buildAuthPathWithQuery = (props: {
+  pathname: string;
+  searchParams: URLSearchParams;
+}): string => {
+  const { pathname, searchParams } = props;
+  const query = searchParams.toString();
+  return query.length > 0 ? `${pathname}?${query}` : pathname;
+};
 
 export const SignInPage = (): ReactElement => {
   const router = useRouter();
@@ -98,12 +114,29 @@ export const SignInPage = (): ReactElement => {
         browserAuthAccessExpiresHandoffStorage.writeAccessExpiresAt(
           login.accessExpiresAt,
         );
+        const handoff = await completeExtensionSignInHandoff({
+          searchParams: flowSearchParams,
+          token: login.token,
+          refreshToken: login.refreshToken,
+          accessExpiresAt: login.accessExpiresAt,
+          chromeRuntime: getBrowserChromeRuntime(),
+        });
+        browserAuthRefreshHandoffStorage.clearRefreshToken();
+        browserAuthAccessExpiresHandoffStorage.clearAccessExpiresAt();
+        if (handoff.handoff?.ok === true) {
+          markExtensionHandoffComplete();
+        }
       }
 
       router.replace(
         resolvePostLoginPath({ searchParams: flowSearchParams }),
       );
     },
+  });
+
+  const registerHref = buildAuthPathWithQuery({
+    pathname: AUTH_REGISTER_PATH,
+    searchParams: flowSearchParams,
   });
 
   const fieldHasError = (fieldErrors: string[]): boolean =>
@@ -114,7 +147,7 @@ export const SignInPage = (): ReactElement => {
       <PropHoverMascot />
       <AuthTitle>Sign in</AuthTitle>
       <AuthHelperText>
-        Use your Hoverate account to sign in on betsson.lt.
+        Use your Hoverate account to sign in.
       </AuthHelperText>
       <AuthForm
         data-prophover-sign-in-form=""
@@ -228,12 +261,18 @@ export const SignInPage = (): ReactElement => {
 
         <form.Subscribe selector={(state) => state.isSubmitting}>
           {(isSubmitting) => (
-            <SubmitButton type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Signing in…" : "Sign in"}
-            </SubmitButton>
+            <SubmitButtonWrap>
+              <SubmitButton type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Signing in…" : "Sign in"}
+              </SubmitButton>
+            </SubmitButtonWrap>
           )}
         </form.Subscribe>
       </AuthForm>
+      <AuthFooterText>
+        No account?{" "}
+        <AuthInlineLink href={registerHref}>Create one</AuthInlineLink>
+      </AuthFooterText>
     </AuthPageFrame>
   );
 };

@@ -427,6 +427,7 @@ export const GameLogHeader = styled.div`
 export const GameLogList = styled.div`
   display: flex;
   flex-direction: column;
+  min-height: 168px;
   max-height: 168px;
   overflow-y: auto;
   margin: 0 calc(-1 * ${(props) => props.theme.spacingXs});

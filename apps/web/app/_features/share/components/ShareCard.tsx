@@ -5,7 +5,7 @@ import { resolveShareHitRatePercent } from "@/src/lib/share/formatShareSummaryTe
 import type { ShareCardModel } from "@/src/lib/share/types/shareCardModel";
 
 import { ShareHitStrip } from "./ShareHitStrip";
-import { ShareKeylineMascot } from "./ShareKeylineMascot";
+import { HoverateMascot3d } from "../../../_app/components/HoverateMascot3d";
 import {
   BrandLockup,
   Disclaimer,
@@ -36,7 +36,7 @@ export const ShareCard = (props: ShareCardProps): ReactElement => {
     <ShareCardRoot data-prophover-share-card="">
       <ShareCardHeader>
         <BrandLockup>
-          <ShareKeylineMascot width={32} height={32} />
+          <HoverateMascot3d sizePx={32} />
           <Wordmark data-prophover-share-wordmark="">{shareWordmarkText}</Wordmark>
         </BrandLockup>
         <LeagueWindowLabel data-prophover-share-window="">

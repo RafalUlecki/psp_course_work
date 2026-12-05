@@ -1,29 +1,15 @@
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
+import "@fontsource/jetbrains-mono/600.css";
+import "@fontsource/jetbrains-mono/700.css";
+import "@fontsource/space-grotesk/400.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/space-grotesk/700.css";
 
-/** CSS variables consumed by `createWebTheme` and global web styles. */
-export const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--ph-font-sans",
-});
-
-export const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--ph-font-display",
-});
-
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--ph-font-mono",
-});
-
-export const webFontVariableClassName = [
-  inter.variable,
-  spaceGrotesk.variable,
-  jetbrainsMono.variable,
-].join(" ");
+/** Class on `<html>`; CSS variables are set in `WebGlobalStyle`. */
+export const webFontVariableClassName = "hoverate-web-fonts";

@@ -13,13 +13,36 @@ const formatDisplayName = (normalizedName: string): string =>
     })
     .join(" ");
 
+const compareNormalizedPlayerNames = (
+  leftName: string,
+  rightName: string,
+): number => {
+  if (leftName < rightName) {
+    return -1;
+  }
+
+  if (leftName > rightName) {
+    return 1;
+  }
+
+  return 0;
+};
+
 export const loadComparePlayerOptions = (): ComparePlayerOption[] => {
   const entries = Object.entries(playersJson as Record<string, number>);
 
   return entries
+    .sort(([nameA, idA], [nameB, idB]) => {
+      const byName = compareNormalizedPlayerNames(nameA, nameB);
+
+      if (byName !== 0) {
+        return byName;
+      }
+
+      return idA - idB;
+    })
     .map(([normalizedName, id]) => ({
       id,
       label: formatDisplayName(normalizedName),
-    }))
-    .sort((left, right) => left.label.localeCompare(right.label));
+    }));
 };

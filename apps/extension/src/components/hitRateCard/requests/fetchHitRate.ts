@@ -1,3 +1,4 @@
+import { sendRuntimeMessage } from "../../../runtime/sendRuntimeMessage";
 import { FETCH_HIT_RATE_MESSAGE } from "../../../lib/genericProp/constants/genericPropConstants";
 import type {
   FetchHitRateMessage,
@@ -32,9 +33,11 @@ export const fetchHitRate = async (
     opponent,
     venue,
   };
-  const response = (await chrome.runtime.sendMessage(
-    message,
-  )) as FetchHitRateResponse;
+  const response = await sendRuntimeMessage<FetchHitRateResponse>(message);
+
+  if (response === null) {
+    throw new Error("Hit rate request failed");
+  }
 
   if (!isOkResponse(response)) {
     if (response.unauthorized) {

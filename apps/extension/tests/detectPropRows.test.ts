@@ -122,6 +122,23 @@ describe("markProcessed", () => {
 });
 
 describe("detectPointsPropRow", () => {
+  it("should format the player name when the row text is glued with odds labels", () => {
+    const document = documentFrom(`
+      <section>
+        <header><div>Žaidėjo pelnyti taškai</div></header>
+        <div id="row">Daniss Jenkins Daugiau 14.51.85Mažiau 14.51.90</div>
+      </section>
+    `);
+    const row = document.getElementById("row");
+
+    assert.equal(
+      row === null
+        ? null
+        : detectPointsPropRow({ row, playersByNormalizedName })?.player,
+      "Daniss Jenkins",
+    );
+  });
+
   it("should return a PTS prop when a team title sits between the row and the points header", () => {
     const document = documentFrom(`
       <section>
@@ -324,9 +341,11 @@ describe("findMarketContextText", () => {
 });
 
 describe("manifest", () => {
-  it("should match only betsson.lt in content_scripts.matches", () => {
+  it("should match betsson.lt hostnames in content_scripts.matches", () => {
     assert.deepEqual(readManifest().content_scripts[0]?.matches, [
       "https://www.betsson.lt/*",
+      "https://betsson.lt/*",
+      "https://*.betsson.lt/*",
     ]);
   });
 

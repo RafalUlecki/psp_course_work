@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import styled from "styled-components";
 
 import { authBrandTokens } from "./authBrandTokens";
@@ -65,6 +66,7 @@ export const AuthForm = styled.form`
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: 1rem;
   text-align: left;
 `;
@@ -85,6 +87,7 @@ interface TextInputProps {
 }
 
 export const TextInput = styled.input<TextInputProps>`
+  box-sizing: border-box;
   width: 100%;
   height: 2.75rem;
   padding: 0 0.75rem;
@@ -106,8 +109,14 @@ export const TextInput = styled.input<TextInputProps>`
   }
 `;
 
-export const SubmitButton = styled.button`
+export const SubmitButtonWrap = styled.div`
+  width: 100%;
   margin-top: 0.25rem;
+`;
+
+export const SubmitButton = styled.button`
+  box-sizing: border-box;
+  display: block;
   width: 100%;
   height: 2.75rem;
   border: none;
@@ -166,4 +175,25 @@ export const ExtensionNote = styled.p`
   font-size: 0.875rem;
   line-height: 1.5;
   color: ${authBrandTokens.muted};
+`;
+
+export const AuthFooterText = styled.p`
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: ${authBrandTokens.muted};
+  text-align: center;
+`;
+
+export const AuthInlineLink = styled(Link)`
+  color: ${authBrandTokens.ink};
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:focus-visible {
+    outline: 2px solid ${authBrandTokens.ink};
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 `;

@@ -5,6 +5,21 @@ export interface PendingAuthStateStore {
   consume: (state: string, nowMs: number) => boolean;
 }
 
+export interface AsyncPendingAuthStateStore {
+  register: (state: string, nowMs: number) => Promise<void>;
+  consume: (state: string, nowMs: number) => Promise<boolean>;
+}
+
+export const asAsyncPendingAuthStateStore = (
+  store: PendingAuthStateStore,
+): AsyncPendingAuthStateStore => ({
+  register: async (state: string, nowMs: number): Promise<void> => {
+    store.register(state, nowMs);
+  },
+  consume: async (state: string, nowMs: number): Promise<boolean> =>
+    store.consume(state, nowMs),
+});
+
 export const createPendingAuthStateStore = (
   ttlMs: number = PENDING_AUTH_STATE_TTL_MS,
 ): PendingAuthStateStore => {

@@ -19,15 +19,14 @@ import { ensureFreshAccessToken } from "./auth/ensureFreshAccessToken";
 import { refreshAuthSession } from "./auth/refreshAuthSession";
 import { buildSignInUrl } from "./auth/buildSignInUrl";
 import { parseMeProfile } from "./auth/parseMeProfile";
-import {
-  createPendingAuthStateStore,
-  generateAuthState,
-} from "./auth/pendingAuthState";
+import { generateAuthState } from "./auth/pendingAuthState";
+import { createChromePendingAuthStateStore } from "./auth/pendingAuthStateChrome";
 import {
   handleUnauthorizedResponse,
   isUnauthorizedResponse,
 } from "./auth/resolveApiUnauthorized";
 import { resolveWebOriginFromBase } from "./auth/resolveAllowedSenderOrigin";
+import { appendExtensionClientHeaders } from "./auth/buildExtensionApiHeaders";
 import { validateExternalAuthMessage } from "./auth/validateExternalAuthMessage";
 import type { FetchProfileResponse } from "./auth/types/runtimeMessages";
 import {
@@ -51,9 +50,22 @@ const WEB_APP_BASE =
   import.meta.env.VITE_WEB_APP_BASE || API_BASE;
 const CONFIGURED_WEB_ORIGIN = resolveWebOriginFromBase(WEB_APP_BASE);
 const EXTENSION_API_KEY = import.meta.env.VITE_EXTENSION_API_KEY ?? "";
-const PROPHOVER_EXTENSION_KEY_HEADER = "X-PropHover-Key";
 
-const pendingAuthStates = createPendingAuthStateStore();
+const pendingAuthStates = createChromePendingAuthStateStore();
+
+const logServiceWorkerReady = (): void => {
+  console.info("[Hoverate] service worker ready", {
+    extensionId: chrome.runtime.id,
+    apiBase: API_BASE,
+    webAppBase: WEB_APP_BASE,
+  });
+};
+
+chrome.runtime.onInstalled.addListener(() => {
+  logServiceWorkerReady();
+});
+
+logServiceWorkerReady();
 
 const isFetchHitRateMessage = (
   message: FetchHitRateMessage | WatchlistRequestMessage | { type?: string },
@@ -74,9 +86,7 @@ const buildAuthorizedHeaders = (
     next.set("Authorization", `Bearer ${token}`);
   }
 
-  if (EXTENSION_API_KEY.length > 0) {
-    next.set(PROPHOVER_EXTENSION_KEY_HEADER, EXTENSION_API_KEY);
-  }
+  appendExtensionClientHeaders(next, EXTENSION_API_KEY);
 
   return next;
 };
@@ -254,21 +264,24 @@ const revokeTokenOnServer = async (): Promise<void> => {
 };
 
 const startSignInFlow = (): void => {
-  const state = generateAuthState();
-  pendingAuthStates.register(state, Date.now());
+  void clearAuthSessionExpired().then(() => {
+    const state = generateAuthState();
+    const nowMs = Date.now();
+    void pendingAuthStates.register(state, nowMs).then(() => {
+      const url = buildSignInUrl({
+        webAppBase: WEB_APP_BASE,
+        state,
+        extensionId: chrome.runtime.id,
+      });
 
-  const url = buildSignInUrl({
-    webAppBase: WEB_APP_BASE,
-    state,
-    extensionId: chrome.runtime.id,
-  });
+      chrome.tabs.create({ url }, () => {
+        const lastError = chrome.runtime.lastError;
 
-  chrome.tabs.create({ url }, () => {
-    const lastError = chrome.runtime.lastError;
-
-    if (lastError !== undefined) {
-      console.error("[PropHover] open sign-in tab:", lastError.message);
-    }
+        if (lastError !== undefined) {
+          console.error("[PropHover] open sign-in tab:", lastError.message);
+        }
+      });
+    });
   });
 };
 
@@ -279,25 +292,27 @@ const signOutFlow = async (): Promise<void> => {
 };
 
 chrome.runtime.onMessageExternal.addListener((message, sender, sendResponse) => {
-  const validated = validateExternalAuthMessage({
-    message,
-    senderOrigin: sender.origin,
-    configuredWebOrigin: CONFIGURED_WEB_ORIGIN,
-    pendingStates: pendingAuthStates,
-    nowMs: Date.now(),
-  });
+  void (async () => {
+    const validated = await validateExternalAuthMessage({
+      message,
+      senderOrigin: sender.origin,
+      configuredWebOrigin: CONFIGURED_WEB_ORIGIN,
+      pendingStates: pendingAuthStates,
+      nowMs: Date.now(),
+    });
 
-  if (!validated.ok) {
-    return;
-  }
+    if (!validated.ok) {
+      sendResponse({ ok: false });
+      return;
+    }
 
-  void writeAuthSession({
-    accessToken: validated.token,
-    refreshToken: validated.refreshToken,
-    accessExpiresAt: validated.accessExpiresAt,
-  }).then(() => {
+    await writeAuthSession({
+      accessToken: validated.token,
+      refreshToken: validated.refreshToken,
+      accessExpiresAt: validated.accessExpiresAt,
+    });
     sendResponse({ ok: true });
-  });
+  })();
 
   return true;
 });

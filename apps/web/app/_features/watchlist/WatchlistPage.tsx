@@ -4,12 +4,11 @@ import { useForm } from "@tanstack/react-form";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import type { ZodError } from "zod";
 
-import { AUTH_TOKEN_STORAGE_KEY } from "@/src/lib/authWeb/constants";
+import { useBrowserAuthToken } from "@/app/_app/hooks/useBrowserAuthToken";
 import { MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } from "@/src/lib/marketingWeb/marketingNavLinks";
-import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import { buildSignInPathWithReturn } from "@/src/lib/authWeb/buildSignInPathWithReturn";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
 import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
@@ -56,22 +55,6 @@ const USER_PREFERENCES_QUERY_KEY = ["user-preferences"] as const;
 
 const playerOptions = loadComparePlayerOptions();
 
-const subscribeAuthToken = (onStoreChange: () => void): (() => void) => {
-  const onStorage = (event: StorageEvent): void => {
-    if (event.key === null || event.key === AUTH_TOKEN_STORAGE_KEY) {
-      onStoreChange();
-    }
-  };
-
-  window.addEventListener("storage", onStorage);
-  return () => {
-    window.removeEventListener("storage", onStorage);
-  };
-};
-
-const readAuthTokenSnapshot = (): string | null => browserAuthTokenStorage.readToken();
-const serverAuthTokenSnapshot = (): string | null => null;
-
 const pickDefaultLastNError = (formError: ZodError | null): string | undefined => {
   if (formError === null) {
     return undefined;
@@ -84,11 +67,7 @@ const pickDefaultLastNError = (formError: ZodError | null): string | undefined =
 export const WatchlistPage = (): ReactElement => {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const authToken = useSyncExternalStore(
-    subscribeAuthToken,
-    readAuthTokenSnapshot,
-    serverAuthTokenSnapshot,
-  );
+  const authToken = useBrowserAuthToken();
   const authReady = authToken !== null;
   const [prefsSubmitAttempted, setPrefsSubmitAttempted] = useState(false);
   const [prefsSaveError, setPrefsSaveError] = useState<string | null>(null);
@@ -292,7 +271,8 @@ export const WatchlistPage = (): ReactElement => {
         <EmptyState data-prophover-watchlist-empty="">
           <EmptyTitle>No starred players yet</EmptyTitle>
           <EmptyCopy>
-            Star players on betsson.lt with the Hoverate extension. They will
+            Star players with the Hoverate extension on a supported event page.
+            They will
             show up here for quick compare and remove — hit rates stay on the
             hover card only.
           </EmptyCopy>
@@ -336,8 +316,8 @@ export const WatchlistPage = (): ReactElement => {
       ) : null}
 
       <WatchlistSubtitle as="p" style={{ marginTop: 24 }}>
-        <Link href="/compare">Open compare</Link> or sign in on betsson.lt to
-        manage stars from the hover card.
+        <Link href="/compare">Open compare</Link> or use the extension hover
+        card to manage stars.
       </WatchlistSubtitle>
       </WatchlistPageFrame>
     </>

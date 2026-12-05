@@ -1,4 +1,5 @@
 import {
+  BET_ROW_LABEL_MARKS,
   COMBO_HEADER_MARK,
   DECIMAL_NUMBER_PATTERN,
   GLUED_LINE_AND_ODDS_PATTERN,
@@ -409,16 +410,53 @@ export const findMarketContextText = (
   return findLeafPointsMarketLabelInRoot(documentRoot);
 };
 
-const displayNameFromRow = (row: HTMLElement): string => {
-  for (const line of (row.textContent ?? "").split("\n")) {
-    const trimmed = line.trim();
+export const formatPlayerDisplayName = (normalizedName: string): string =>
+  normalizedName
+    .split(" ")
+    .map((part) => {
+      if (part.length === 0) {
+        return part;
+      }
 
-    if (trimmed.length > 0) {
-      return trimmed;
-    }
+      return `${part.charAt(0).toUpperCase()}${part.slice(1)}`;
+    })
+    .join(" ");
+
+const isLikelyPlayerNameOnly = (text: string): boolean => {
+  const lower = text.toLowerCase();
+
+  if (BET_ROW_LABEL_MARKS.some((mark) => lower.includes(mark))) {
+    return false;
   }
 
-  return "";
+  return parseFirstDecimalLine(text) === null;
+};
+
+const resolvePlayerDisplayName = (
+  row: HTMLElement,
+  normalizedName: string,
+): string => {
+  const elements: Element[] = [row, ...row.querySelectorAll("*")];
+
+  for (const element of elements) {
+    const text = (element.textContent ?? "").trim();
+
+    if (text.length === 0) {
+      continue;
+    }
+
+    if (normalizePlayerName(text) !== normalizedName) {
+      continue;
+    }
+
+    if (!isLikelyPlayerNameOnly(text)) {
+      continue;
+    }
+
+    return text;
+  }
+
+  return formatPlayerDisplayName(normalizedName);
 };
 
 export const detectPointsPropRow = (
@@ -444,7 +482,7 @@ export const detectPointsPropRow = (
   }
 
   return {
-    player: displayNameFromRow(row) || match.normalizedName,
+    player: resolvePlayerDisplayName(row, match.normalizedName),
     playerId: String(match.playerId),
     stat: POINTS_STAT,
     line: match.line,
