@@ -27,6 +27,7 @@ export const guardWatchlistApiAccess = async (
       method: props.method,
       prophoverKeyHeader: props.prophoverKeyHeader,
       originHeader: props.originHeader,
+      extensionOriginHeader: props.extensionOriginHeader,
     },
     deps.extensionConfig,
   );

@@ -57,6 +57,7 @@ describe("requireExtensionClient", () => {
       {
         prophoverKeyHeader: null,
         originHeader: TEST_ORIGIN,
+        extensionOriginHeader: null,
         method: "GET",
       },
       testConfig,
@@ -70,6 +71,7 @@ describe("requireExtensionClient", () => {
       {
         prophoverKeyHeader: TEST_KEY,
         originHeader: "chrome-extension://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        extensionOriginHeader: null,
         method: "GET",
       },
       testConfig,
@@ -83,6 +85,21 @@ describe("requireExtensionClient", () => {
       {
         prophoverKeyHeader: TEST_KEY,
         originHeader: TEST_ORIGIN,
+        extensionOriginHeader: null,
+        method: "GET",
+      },
+      testConfig,
+    );
+
+    assert.equal(isExtensionClientOk(result), true);
+  });
+
+  it("should return ok when the extension origin header matches and Origin is missing", () => {
+    const result = requireExtensionClient(
+      {
+        prophoverKeyHeader: TEST_KEY,
+        originHeader: null,
+        extensionOriginHeader: TEST_ORIGIN,
         method: "GET",
       },
       testConfig,
@@ -101,6 +118,7 @@ describe("guardExtensionApiAccess", () => {
         authorizationHeader: bearer(rawToken),
         prophoverKeyHeader: "wrong-key",
         originHeader: TEST_ORIGIN,
+        extensionOriginHeader: null,
         now: NOW,
         method: "GET",
         pathname: "/api/hit-rate",
@@ -114,7 +132,7 @@ describe("guardExtensionApiAccess", () => {
     assert.deepEqual(result, unauthorized);
   });
 
-  it("should return unauthorized when the key is valid but the origin is missing", async () => {
+  it("should return unauthorized when the key is valid but both origin headers are missing", async () => {
     const { rawToken, tokenStore, userStore } = await seedAuth();
 
     const result = await guardExtensionApiAccess(
@@ -122,6 +140,7 @@ describe("guardExtensionApiAccess", () => {
         authorizationHeader: bearer(rawToken),
         prophoverKeyHeader: TEST_KEY,
         originHeader: null,
+        extensionOriginHeader: null,
         now: NOW,
         method: "GET",
         pathname: "/api/hit-rate",
@@ -133,6 +152,28 @@ describe("guardExtensionApiAccess", () => {
     );
 
     assert.deepEqual(result, unauthorized);
+  });
+
+  it("should accept the extension origin header when Origin is missing", async () => {
+    const { rawToken, tokenStore, userStore } = await seedAuth();
+
+    const result = await guardExtensionApiAccess(
+      {
+        authorizationHeader: bearer(rawToken),
+        prophoverKeyHeader: TEST_KEY,
+        originHeader: null,
+        extensionOriginHeader: TEST_ORIGIN,
+        now: NOW,
+        method: "GET",
+        pathname: "/api/hit-rate",
+        authRequired: true,
+      },
+      { extensionConfig: testConfig },
+      tokenStore,
+      userStore,
+    );
+
+    assert.equal(isGuardExtensionApiAccessOk(result), true);
   });
 
   it("should return unauthorized when the key and origin are valid but the token is missing", async () => {
@@ -144,6 +185,7 @@ describe("guardExtensionApiAccess", () => {
         authorizationHeader: null,
         prophoverKeyHeader: TEST_KEY,
         originHeader: TEST_ORIGIN,
+        extensionOriginHeader: null,
         now: NOW,
         method: "GET",
         pathname: "/api/hit-rate",
@@ -177,6 +219,7 @@ describe("guardExtensionApiAccess", () => {
         authorizationHeader: bearer(rawToken),
         prophoverKeyHeader: TEST_KEY,
         originHeader: TEST_ORIGIN,
+        extensionOriginHeader: null,
         now: NOW,
         method: "GET",
         pathname: "/api/hit-rate",
@@ -210,6 +253,7 @@ describe("guardExtensionApiAccess", () => {
         authorizationHeader: bearer(rawToken),
         prophoverKeyHeader: TEST_KEY,
         originHeader: TEST_ORIGIN,
+        extensionOriginHeader: null,
         now: AFTER_DAY_14,
         method: "GET",
         pathname: "/api/hit-rate",

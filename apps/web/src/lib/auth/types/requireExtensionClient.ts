@@ -3,6 +3,7 @@ import type { RequireAuthResult } from "./requireAuth";
 import type { UnauthorizedHttpResult } from "./unauthorizedResult";
 
 export const PROPHOVER_EXTENSION_KEY_HEADER = "X-PropHover-Key";
+export const PROPHOVER_EXTENSION_ORIGIN_HEADER = "X-PropHover-Extension-Origin";
 
 export interface ExtensionClientConfig {
   extensionApiKey: string;
@@ -13,6 +14,7 @@ export interface RequireExtensionClientProps {
   method?: string;
   prophoverKeyHeader: string | null;
   originHeader: string | null;
+  extensionOriginHeader: string | null;
 }
 
 export interface RequireExtensionClientSuccess {

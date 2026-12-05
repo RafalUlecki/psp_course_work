@@ -6,6 +6,11 @@ export const INVALID_LOGIN_BODY_ERROR = "Invalid login body.";
 export const MISSING_EMAIL_ERROR = "Missing email.";
 export const INVALID_EMAIL_ERROR = "Invalid email.";
 export const MISSING_PASSWORD_ERROR = "Missing password.";
+export const PASSWORD_TOO_SHORT_ERROR =
+  "Password must be at least 8 characters.";
+export const REGISTRATION_MIN_PASSWORD_LENGTH = 8;
+export const INVALID_REGISTER_BODY_ERROR = "Invalid registration body.";
+export const EMAIL_ALREADY_REGISTERED_ERROR = "email_already_registered";
 export const INVALID_AUTH_TOKEN_TTL_DAYS_ERROR =
   "AUTH_TOKEN_TTL_DAYS must be a number of days greater than or equal to 1.";
 export const INVALID_AUTH_ACCESS_TOKEN_TTL_MINUTES_ERROR =

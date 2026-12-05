@@ -1,7 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import type { ReactElement } from "react";
 
+import { useBrowserAuthToken } from "@/app/_app/hooks/useBrowserAuthToken";
+import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import {
   MARKETING_NAV_COMPARE_HREF,
   MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF,
@@ -19,6 +22,7 @@ import {
   MarketingNavLink,
   MarketingNavLinks,
   MarketingNavLockup,
+  MarketingNavSignOutButton,
 } from "./styles/marketingNavStyles";
 
 interface MarketingNavProps {
@@ -27,6 +31,14 @@ interface MarketingNavProps {
 
 export const MarketingNav = (props: MarketingNavProps): ReactElement => {
   const { howItWorksHref = MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF } = props;
+  const router = useRouter();
+  const authToken = useBrowserAuthToken();
+  const signedIn = authToken !== null;
+
+  const signOut = (): void => {
+    browserAuthTokenStorage.clearToken();
+    router.push("/");
+  };
 
   return (
     <MarketingNavBar data-prophover-marketing-nav="">
@@ -61,12 +73,22 @@ export const MarketingNav = (props: MarketingNavProps): ReactElement => {
             </MarketingNavLink>
           </MarketingNavItem>
           <MarketingNavItem>
-            <MarketingNavCta
-              href={MARKETING_NAV_SIGN_IN_HREF}
-              data-prophover-marketing-sign-in=""
-            >
-              Sign in
-            </MarketingNavCta>
+            {signedIn ? (
+              <MarketingNavSignOutButton
+                type="button"
+                data-prophover-marketing-sign-out=""
+                onClick={signOut}
+              >
+                Sign out
+              </MarketingNavSignOutButton>
+            ) : (
+              <MarketingNavCta
+                href={MARKETING_NAV_SIGN_IN_HREF}
+                data-prophover-marketing-sign-in=""
+              >
+                Sign in
+              </MarketingNavCta>
+            )}
           </MarketingNavItem>
         </MarketingNavLinks>
       </MarketingNavInner>

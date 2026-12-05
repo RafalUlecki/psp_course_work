@@ -15,6 +15,7 @@
   "externally_connectable": {
     "matches": [
       "http://localhost:*/*",
+      "http://127.0.0.1:*/*",
       "https://YOUR_HOSTED_WEB_ORIGIN.example/*"
     ]
   },
@@ -26,8 +27,19 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://www.betsson.lt/*"],
-      "js": ["content.js"]
+      "matches": [
+        "https://www.betsson.lt/*",
+        "https://betsson.lt/*",
+        "https://*.betsson.lt/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["brand/*", "assets/*", "icons/*"],
+      "matches": ["https://www.betsson.lt/*", "https://betsson.lt/*"]
     }
   ]
 }

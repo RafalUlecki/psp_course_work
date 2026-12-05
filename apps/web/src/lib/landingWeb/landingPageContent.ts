@@ -1,9 +1,9 @@
 export const LANDING_HERO_HEADLINE = "Hover any line. See the hit rate.";
 
 export const LANDING_HERO_SUBLINE =
-  "Hoverate shows how often a player clears the points line — right on betsson.lt.";
+  "Hoverate shows how often a player clears the points line — right on the sportsbook page.";
 
-export const LANDING_SCOPE_LINE = "Today: NBA points props on betsson.lt";
+export const LANDING_SCOPE_LINE = "Today: NBA player points props in Chrome";
 
 export interface LandingHowItWorksStep {
   title: string;
@@ -12,7 +12,7 @@ export interface LandingHowItWorksStep {
 
 export const LANDING_HOW_IT_WORKS_STEPS: LandingHowItWorksStep[] = [
   {
-    title: "Open player points on betsson.lt",
+    title: "Open player points on your sportsbook",
     body: "Browse an NBA event and find the player points market Hoverate supports today.",
   },
   {

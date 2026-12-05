@@ -31,7 +31,7 @@ import {
   type HitRateGameLogViewStatus,
 } from "./components/HitRateGameLogSection";
 import { HitRateLastUpdatedFooter } from "./components/HitRateLastUpdatedFooter";
-import { PropHoverMascotFlat } from "./components/PropHoverMascotFlat";
+import { HoverateMascot3d } from "../HoverateMascot3d";
 import { useHitRateQuery } from "./requests/useHitRateQuery";
 import type { HitRateCardProps } from "./types/hitRateCard";
 import {
@@ -103,6 +103,7 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
     anchorLeft,
     onLineSliderActiveChange,
     onRequestHide,
+    onCardInteraction,
     rowElement,
   } = props;
 
@@ -287,12 +288,15 @@ export const HitRateCard = (props: HitRateCardProps): ReactElement => {
         onClick={stop}
         onMouseDown={stop}
         onMouseUp={stop}
-        onPointerDown={stop}
+        onPointerDown={(event) => {
+          stop(event);
+          onCardInteraction();
+        }}
         onPointerUp={stop}
       >
         {!auth.signedIn ? (
           <SignInPanel data-prophover-sign-in-panel="">
-            <PropHoverMascotFlat sizePx={designTokens.mascotSignInPx} />
+            <HoverateMascot3d sizePx={designTokens.mascotSignInPx} />
             <SignInTitle
               data-prophover-summary=""
               data-prophover-state={viewStatus}

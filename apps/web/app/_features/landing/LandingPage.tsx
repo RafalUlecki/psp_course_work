@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactElement } from "react";
 
 import {
@@ -31,8 +30,6 @@ import {
   StepTitle,
 } from "./styles/landingPageStyles";
 
-const BETSSON_HOME_URL = "https://betsson.lt";
-
 export const LandingPage = (): ReactElement => {
   return (
     <LandingPageShell data-prophover-landing="">
@@ -47,8 +44,7 @@ export const LandingPage = (): ReactElement => {
               {LANDING_HERO_SUBLINE}
             </HeroSubline>
             <HeroScopeLine data-prophover-landing-scope="">
-              {LANDING_SCOPE_LINE.replace("betsson.lt", "").trimEnd()}{" "}
-              <Link href={BETSSON_HOME_URL}>betsson.lt</Link>
+              {LANDING_SCOPE_LINE}
             </HeroScopeLine>
           </HeroCopy>
           <HeroCardWrap>

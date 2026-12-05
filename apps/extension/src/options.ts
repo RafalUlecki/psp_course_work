@@ -148,7 +148,7 @@ const setupDevClientPicker = async (): Promise<void> => {
 };
 
 const main = async (): Promise<void> => {
-  versionLine().textContent = `Settings · v${__PROPHOVER_EXTENSION_VERSION__}`;
+  versionLine().textContent = `Settings · v${__PROPHOVER_EXTENSION_VERSION__} · Extension ID ${chrome.runtime.id} (set EXTENSION_ALLOWED_ORIGINS to chrome-extension://${chrome.runtime.id} in apps/web/.env)`;
   bindActions();
   await refreshAccountSection();
   await setupDevClientPicker();

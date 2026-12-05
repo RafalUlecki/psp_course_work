@@ -1,12 +1,12 @@
 import { parseExternalAuthMessage } from "./parseExternalAuthMessage";
 import { isAllowedWebSenderOrigin } from "./resolveAllowedSenderOrigin";
-import type { PendingAuthStateStore } from "./pendingAuthState";
+import type { AsyncPendingAuthStateStore } from "./pendingAuthState";
 
 export interface ValidateExternalAuthMessageProps {
   message: unknown;
   senderOrigin: string | undefined;
   configuredWebOrigin: string;
-  pendingStates: PendingAuthStateStore;
+  pendingStates: AsyncPendingAuthStateStore;
   nowMs: number;
 }
 
@@ -19,9 +19,9 @@ export type ValidateExternalAuthMessageResult =
     }
   | { ok: false };
 
-export const validateExternalAuthMessage = (
+export const validateExternalAuthMessage = async (
   props: ValidateExternalAuthMessageProps,
-): ValidateExternalAuthMessageResult => {
+): Promise<ValidateExternalAuthMessageResult> => {
   const { message, senderOrigin, configuredWebOrigin, pendingStates, nowMs } =
     props;
 
@@ -44,7 +44,9 @@ export const validateExternalAuthMessage = (
     return { ok: false };
   }
 
-  if (!pendingStates.consume(parsed.state, nowMs)) {
+  const stateAccepted = await pendingStates.consume(parsed.state, nowMs);
+
+  if (!stateAccepted) {
     return { ok: false };
   }
 

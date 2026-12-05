@@ -1,3 +1,4 @@
+import { sendRuntimeMessage } from "../../../runtime/sendRuntimeMessage";
 import { WATCHLIST_REQUEST_MESSAGE } from "../../../lib/genericProp/constants/genericPropConstants";
 import type {
   WatchlistListBody,
@@ -19,9 +20,13 @@ const isListSuccess = (
 const sendWatchlistMessage = async (
   message: WatchlistRequestMessage,
 ): Promise<WatchlistRequestResponse> => {
-  const response = (await chrome.runtime.sendMessage(
-    message,
-  )) as WatchlistRequestResponse;
+  const response =
+    await sendRuntimeMessage<WatchlistRequestResponse>(message);
+
+  if (response === null) {
+    return { ok: false };
+  }
+
   return response;
 };
 

@@ -4,7 +4,7 @@ import {
 } from "psp_course_work/shared/design/theme";
 import { designTokens } from "psp_course_work/shared/design/tokens";
 
-/** Theme for the web app: next/font CSS variables with token fallbacks. */
+/** Theme for the web app: web font CSS variables with token fallbacks. */
 export const createWebTheme = (): ProphoverTheme => ({
   ...prophoverTheme,
   fontSans: `var(--ph-font-sans), ${designTokens.typography.fontSans}`,

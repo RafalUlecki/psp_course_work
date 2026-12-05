@@ -17,6 +17,7 @@ export const GenericPropHoverRoot = (
     cancelHide,
     setHoveringCard,
     setLineSliderActive,
+    registerCardInteraction,
   } = useHoverCardController();
 
   useEffect(() => {
@@ -49,6 +50,7 @@ export const GenericPropHoverRoot = (
         rowElement={active.row}
         onLineSliderActiveChange={setLineSliderActive}
         onRequestHide={hideCard}
+        onCardInteraction={registerCardInteraction}
       />
     </div>
   );

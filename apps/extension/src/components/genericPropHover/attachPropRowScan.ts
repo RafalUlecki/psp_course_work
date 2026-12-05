@@ -1,20 +1,15 @@
 import {
   SCAN_DEBOUNCE_MS,
-  SCAN_RETRY_DELAYS_MS,
 } from "../../lib/genericProp/constants/genericPropConstants";
 import {
   detectPointsPropRow,
-  findSmallestPlayerLineRows,
   isTabSelectionMutationTarget,
-  markProcessed,
 } from "../../lib/genericProp/detectPropRows";
 import { loadPlayerNameMap } from "../../lib/genericProp/playerNameMap";
+import { resolvePropRowFromPointerTarget } from "../../lib/genericProp/resolvePropRowFromPointerTarget";
 import type {
   AttachPropRowScanProps,
-  BindPropRowProps,
-  BindPropRowsProps,
   MutationRequestsRescanProps,
-  ScanPropRowsProps,
 } from "./types/genericPropHover";
 
 const MUTATION_ATTRIBUTE_FILTER = [
@@ -23,83 +18,6 @@ const MUTATION_ATTRIBUTE_FILTER = [
   "aria-pressed",
   "class",
 ] as const;
-
-const bindPropRow = (props: BindPropRowProps): void => {
-  const {
-    row,
-    playersByNormalizedName,
-    hoveringRowRef,
-    showRow,
-    hideCard,
-  } = props;
-
-  row.addEventListener("mouseenter", () => {
-    const prop = detectPointsPropRow({
-      row,
-      playersByNormalizedName,
-    });
-
-    if (prop === null) {
-      hoveringRowRef.current = false;
-      hideCard();
-      return;
-    }
-
-    showRow(row, prop);
-  });
-
-  row.addEventListener("mouseleave", () => {
-    hoveringRowRef.current = false;
-    hideCard();
-  });
-};
-
-const bindPropRows = (props: BindPropRowsProps): void => {
-  const {
-    rows,
-    playersByNormalizedName,
-    hoveringRowRef,
-    showRow,
-    hideCard,
-  } = props;
-
-  for (const row of rows) {
-    markProcessed(row);
-    bindPropRow({
-      row,
-      playersByNormalizedName,
-      hoveringRowRef,
-      showRow,
-      hideCard,
-    });
-  }
-};
-
-const scanPropRows = (props: ScanPropRowsProps): void => {
-  const {
-    root,
-    overlayHost,
-    playersByNormalizedName,
-    hoveringRowRef,
-    showRow,
-    hideCard,
-  } = props;
-
-  if (root instanceof Node && overlayHost.contains(root)) {
-    return;
-  }
-
-  bindPropRows({
-    rows: findSmallestPlayerLineRows({
-      root,
-      playersByNormalizedName,
-    }),
-    playersByNormalizedName,
-    hoveringRowRef,
-    showRow,
-    hideCard,
-  });
-};
 
 const mutationRequestsRescan = (
   props: MutationRequestsRescanProps,
@@ -124,37 +42,85 @@ export const attachPropRowScan = (
   props: AttachPropRowScanProps,
 ): (() => void) => {
   const { overlayHost, hoveringRowRef, showRow, hideCard, cancelHide } = props;
+
+  if (document.body === null) {
+    return () => {
+      cancelHide();
+    };
+  }
+
   const playersByNormalizedName = loadPlayerNameMap();
 
-  const scanBody = (): void => {
-    scanPropRows({
-      root: document.body,
-      overlayHost,
+  const handleMouseOver = (event: MouseEvent): void => {
+    const row = resolvePropRowFromPointerTarget({
+      target: event.target,
       playersByNormalizedName,
-      hoveringRowRef,
-      showRow,
-      hideCard,
     });
+
+    if (row === null) {
+      return;
+    }
+
+    const prop = detectPointsPropRow({
+      row,
+      playersByNormalizedName,
+    });
+
+    if (prop === null) {
+      return;
+    }
+
+    showRow(row, prop);
   };
 
-  scanBody();
+  const handleMouseOut = (event: MouseEvent): void => {
+    const row = resolvePropRowFromPointerTarget({
+      target: event.target,
+      playersByNormalizedName,
+    });
+
+    if (row === null) {
+      return;
+    }
+
+    const related = event.relatedTarget;
+
+    if (related instanceof Node && row.contains(related)) {
+      return;
+    }
+
+    hoveringRowRef.current = false;
+    hideCard();
+  };
+
+  document.body.addEventListener("mouseover", handleMouseOver);
+  document.body.addEventListener("mouseout", handleMouseOut);
 
   let debounceTimer = 0;
-  const retryTimers: number[] = [];
 
-  const scheduleScan = (): void => {
+  const scheduleDomChangeHide = (): void => {
     window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(scanBody, SCAN_DEBOUNCE_MS);
+    debounceTimer = window.setTimeout(() => {
+      hoveringRowRef.current = false;
+      hideCard();
+    }, SCAN_DEBOUNCE_MS);
   };
-
-  for (const delayMs of SCAN_RETRY_DELAYS_MS) {
-    retryTimers.push(window.setTimeout(scanBody, delayMs));
-  }
 
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutationRequestsRescan({ mutation, overlayHost })) {
-        scheduleScan();
+        cancelHide();
+        hoveringRowRef.current = false;
+        hideCard();
+        return;
+      }
+
+      if (
+        mutation.type === "childList" &&
+        mutation.addedNodes.length > 0 &&
+        !overlayHost.contains(mutation.target)
+      ) {
+        scheduleDomChangeHide();
         return;
       }
     }
@@ -168,11 +134,10 @@ export const attachPropRowScan = (
   });
 
   return () => {
+    document.body.removeEventListener("mouseover", handleMouseOver);
+    document.body.removeEventListener("mouseout", handleMouseOut);
     observer.disconnect();
     window.clearTimeout(debounceTimer);
-    for (const timer of retryTimers) {
-      window.clearTimeout(timer);
-    }
     cancelHide();
   };
 };

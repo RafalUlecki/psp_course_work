@@ -101,3 +101,22 @@ export const MarketingNavCta = styled(Link)`
     outline-offset: 3px;
   }
 `;
+
+export const MarketingNavSignOutButton = styled.button`
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: ${(props) => props.theme.foreground};
+  background: transparent;
+  border: 1px solid ${(props) => props.theme.border};
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: ${(props) => props.theme.radius};
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid ${(props) => props.theme.primary};
+    outline-offset: 3px;
+  }
+`;

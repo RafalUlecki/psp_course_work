@@ -1,19 +1,10 @@
 import type { ReactElement } from "react";
+import { HOVERATE_MASCOT_3D_MIN_SIZE_PX } from "psp_course_work/shared/design/hoverateMascot3d";
+
+import { HoverateMascot3d } from "../../../_app/components/HoverateMascot3d";
+
+const LOCKUP_ICON_SIZE_PX = HOVERATE_MASCOT_3D_MIN_SIZE_PX;
 
 export const AuthChromeLockupIcon = (): ReactElement => (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-    <path
-      d="M8 12h8M12 8v8"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-  </svg>
+  <HoverateMascot3d sizePx={LOCKUP_ICON_SIZE_PX} />
 );

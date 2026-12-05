@@ -7,20 +7,25 @@ import type {
 } from "./types/genericPropHover";
 
 const HIDE_CARD_DELAY_MS = 50;
+const CARD_INTERACTION_GRACE_MS = 600;
 
 export const useHoverCardController = (): HoverCardController => {
   const [active, setActive] = useState<ActiveProp | null>(null);
   const hoveringRowRef = useRef(false);
   const hoveringCardRef = useRef(false);
   const lineSliderActiveRef = useRef(false);
+  const interactionGraceUntilRef = useRef(0);
   const hideTimerRef = useRef(0);
+
+  const isInteractionGraceActive = (): boolean =>
+    Date.now() < interactionGraceUntilRef.current;
 
   const cancelHide = useCallback((): void => {
     window.clearTimeout(hideTimerRef.current);
   }, []);
 
   const hideCard = useCallback((): void => {
-    if (lineSliderActiveRef.current) {
+    if (lineSliderActiveRef.current || isInteractionGraceActive()) {
       return;
     }
 
@@ -54,6 +59,10 @@ export const useHoverCardController = (): HoverCardController => {
 
   const setHoveringCard = useCallback(
     (hovering: boolean): void => {
+      if (!hovering && isInteractionGraceActive()) {
+        return;
+      }
+
       hoveringCardRef.current = hovering;
       if (hovering) {
         cancelHide();
@@ -64,6 +73,12 @@ export const useHoverCardController = (): HoverCardController => {
     },
     [cancelHide, hideCard],
   );
+
+  const registerCardInteraction = useCallback((): void => {
+    hoveringCardRef.current = true;
+    cancelHide();
+    interactionGraceUntilRef.current = Date.now() + CARD_INTERACTION_GRACE_MS;
+  }, [cancelHide]);
 
   const setLineSliderActive = useCallback((sliderActive: boolean): void => {
     lineSliderActiveRef.current = sliderActive;
@@ -77,5 +92,6 @@ export const useHoverCardController = (): HoverCardController => {
     showRow,
     setHoveringCard,
     setLineSliderActive,
+    registerCardInteraction,
   };
 };

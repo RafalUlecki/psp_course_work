@@ -22,4 +22,12 @@ describe("getSignInRedirectTarget", () => {
       "/auth/success?ext=1&state=abc&extId=abababababababababababababababab",
     );
   });
+
+  it("should redirect to watchlist when a token exists without extension flow", () => {
+    const target = getSignInRedirectTarget({
+      hasStoredToken: true,
+      searchParams: new URLSearchParams(),
+    });
+    assert.equal(target, "/watchlist");
+  });
 });

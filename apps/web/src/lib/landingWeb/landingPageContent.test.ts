@@ -17,9 +17,8 @@ test("should list exactly three how-it-works steps when landingPageContent is de
   assert.equal(LANDING_HOW_IT_WORKS_STEPS.length, 3);
 });
 
-test("should limit the scope line to NBA points on betsson.lt when landingPageContent is defined", () => {
-  assert.match(LANDING_SCOPE_LINE, /NBA points props/);
-  assert.match(LANDING_SCOPE_LINE, /betsson\.lt/);
+test("should limit the scope line to NBA points when landingPageContent is defined", () => {
+  assert.match(LANDING_SCOPE_LINE, /NBA player points props/);
   assert.doesNotMatch(LANDING_SCOPE_LINE, /watchlist/i);
 });
 
@@ -30,8 +29,8 @@ test("should align demo hit strip length with n when landing demo card model is 
   );
 });
 
-test("should keep hero copy on betsson.lt when landingPageContent is defined", () => {
-  assert.match(LANDING_HERO_SUBLINE, /betsson\.lt/);
+test("should describe sportsbook context in hero subline when landingPageContent is defined", () => {
+  assert.match(LANDING_HERO_SUBLINE, /sportsbook page/);
 });
 
 test("should use Hoverate in hero subline when landingPageContent is defined", () => {

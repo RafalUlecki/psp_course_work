@@ -19,6 +19,20 @@ import { unauthorizedResult } from "./unauthorizedResult";
 
 const OPTIONS_METHOD = "OPTIONS";
 
+export const resolveExtensionRequestOrigin = (props: {
+  originHeader: string | null;
+  extensionOriginHeader: string | null;
+}): string => {
+  const { originHeader, extensionOriginHeader } = props;
+  const fromExtension = (extensionOriginHeader ?? "").trim();
+
+  if (fromExtension.length > 0) {
+    return fromExtension;
+  }
+
+  return originHeader ?? "";
+};
+
 const extensionClientOk = (): RequireExtensionClientSuccess => ({
   ok: true,
 });
@@ -36,7 +50,8 @@ export const requireExtensionClient = (
   props: RequireExtensionClientProps,
   config: ExtensionClientConfig = readExtensionClientConfig(),
 ): RequireExtensionClientResult => {
-  const { method, prophoverKeyHeader, originHeader } = props;
+  const { method, prophoverKeyHeader, originHeader, extensionOriginHeader } =
+    props;
 
   if (method === OPTIONS_METHOD) {
     return extensionClientOk();
@@ -51,7 +66,10 @@ export const requireExtensionClient = (
     return unauthorizedResult();
   }
 
-  const origin = originHeader ?? "";
+  const origin = resolveExtensionRequestOrigin({
+    originHeader,
+    extensionOriginHeader,
+  });
   if (!config.allowedOrigins.includes(origin)) {
     return unauthorizedResult();
   }
@@ -68,6 +86,7 @@ export const guardExtensionApiAccess = async (
   const {
     prophoverKeyHeader,
     originHeader,
+    extensionOriginHeader,
     authorizationHeader,
     now,
     method,
@@ -81,6 +100,7 @@ export const guardExtensionApiAccess = async (
       method,
       prophoverKeyHeader,
       originHeader,
+      extensionOriginHeader,
     },
     deps.extensionConfig,
   );

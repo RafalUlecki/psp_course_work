@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import styled from "styled-components";
 
+import { HoverateMascot3d } from "../../../_app/components/HoverateMascot3d";
 import { authBrandTokens } from "../styles/authBrandTokens";
 
 interface PropHoverMascotProps {
@@ -11,19 +12,9 @@ const MascotWrap = styled.div`
   position: relative;
   width: ${authBrandTokens.mascotSizePx}px;
   height: ${authBrandTokens.mascotSizePx}px;
-`;
-
-const MascotCircle = styled.div`
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #f4f4f6 0%, #e8e8ed 100%);
-  border: 2px solid ${authBrandTokens.ink};
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
-  line-height: 1;
 `;
 
 const CheckBadge = styled.span`
@@ -49,7 +40,7 @@ export const PropHoverMascot = (
 
   return (
     <MascotWrap aria-hidden="true">
-      <MascotCircle>🏀</MascotCircle>
+      <HoverateMascot3d sizePx={authBrandTokens.mascotSizePx} />
       {showCheckBadge ? <CheckBadge>✓</CheckBadge> : null}
     </MascotWrap>
   );

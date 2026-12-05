@@ -1,6 +1,8 @@
 export const LOGIN_API_PATH = "/api/auth/login";
+export const REGISTER_API_PATH = "/api/auth/register";
 
 export const AUTH_SIGN_IN_PATH = "/auth/sign-in";
+export const AUTH_REGISTER_PATH = "/auth/register";
 export const AUTH_SUCCESS_PATH = "/auth/success";
 
 export const AUTH_TOKEN_STORAGE_KEY = "prophoverAuthToken";
@@ -24,5 +26,11 @@ export const SIGN_IN_NETWORK_UI_ERROR =
 export const SIGN_IN_UNEXPECTED_UI_ERROR =
   "Sign-in failed. Try again in a moment.";
 
+export const REGISTER_EMAIL_TAKEN_UI_ERROR =
+  "An account with this email already exists.";
+
+export const REGISTER_UNEXPECTED_UI_ERROR =
+  "Registration failed. Try again in a moment.";
+
 export const EXTENSION_UNREACHABLE_NOTE =
-  "We could not reach the Hoverate extension. You can close this tab and return to betsson.lt; if sign-in still fails in the extension, try again from the extension’s Sign in button.";
+  "We could not reach the Hoverate extension. Close this tab, return to your event page, and try Sign in from the hover card again.";

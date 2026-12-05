@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 
@@ -8,6 +7,10 @@ import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browse
 import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import { AUTH_SIGN_IN_PATH, EXTENSION_UNREACHABLE_NOTE } from "@/src/lib/authWeb/constants";
+import {
+  clearExtensionHandoffComplete,
+  readExtensionHandoffComplete,
+} from "@/src/lib/authWeb/extensionHandoffSessionStorage";
 import { resolveAuthHandoff } from "@/src/lib/authWeb/resolveAuthHandoff";
 import type { ResolveAuthHandoffResult } from "@/src/lib/authWeb/resolveAuthHandoff";
 
@@ -20,8 +23,6 @@ import {
 } from "./styles/authLayoutStyles";
 import { getBrowserChromeRuntime } from "./utils/getBrowserChromeRuntime";
 import { shouldShowExtensionHandoffNote } from "./utils/shouldShowExtensionHandoffNote";
-
-const BETSSON_URL = "https://betsson.lt";
 
 const initialHandoffState = (): ResolveAuthHandoffResult => ({
   attempted: false,
@@ -59,6 +60,15 @@ export const AuthSuccessPage = (): ReactElement => {
 
     handoffStarted.current = true;
 
+    if (readExtensionHandoffComplete()) {
+      clearExtensionHandoffComplete();
+      setHandoffResult({
+        attempted: true,
+        handoff: { ok: true },
+      });
+      return;
+    }
+
     void resolveAuthHandoff({
       ext,
       state,
@@ -83,8 +93,8 @@ export const AuthSuccessPage = (): ReactElement => {
       <PropHoverMascot showCheckBadge />
       <AuthTitle>Signed in</AuthTitle>
       <SuccessCopy data-prophover-auth-success="">
-        Signed in, you can close this tab and go back to{" "}
-        <Link href={BETSSON_URL}>betsson.lt</Link>
+        You are signed in. Close this tab and return to the page where you opened
+        Hoverate — the extension will load your hit rates.
       </SuccessCopy>
       {showExtensionNote ? (
         <ExtensionNote data-prophover-extension-handoff-note="">

@@ -1,10 +1,9 @@
+import { extensionClientHeaderRecord } from "./buildExtensionApiHeaders";
 import { AUTH_REFRESH_API_PATH } from "./constants";
 import type {
   RefreshAuthSessionProps,
   RefreshAuthSessionResult,
 } from "./types/refreshAuthSession";
-
-const PROPHOVER_EXTENSION_KEY_HEADER = "X-PropHover-Key";
 
 interface RefreshJsonBody {
   token?: string;
@@ -30,11 +29,8 @@ export const refreshAuthSession = async (
   const { apiBase, extensionApiKey, refreshToken, fetchImpl } = props;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    ...extensionClientHeaderRecord(extensionApiKey),
   };
-
-  if (extensionApiKey.length > 0) {
-    headers[PROPHOVER_EXTENSION_KEY_HEADER] = extensionApiKey;
-  }
 
   let response: Response;
 

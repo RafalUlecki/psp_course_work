@@ -1,4 +1,4 @@
-import { buildAuthSuccessPath } from "./buildAuthSuccessPath";
+import { resolvePostLoginPath } from "./resolvePostLoginPath";
 
 interface GetSignInRedirectTargetProps {
   hasStoredToken: boolean;
@@ -14,5 +14,5 @@ export const getSignInRedirectTarget = (
     return null;
   }
 
-  return buildAuthSuccessPath({ searchParams });
+  return resolvePostLoginPath({ searchParams });
 };
