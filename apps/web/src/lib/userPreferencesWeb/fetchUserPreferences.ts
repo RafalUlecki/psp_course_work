@@ -1,6 +1,6 @@
 import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
-import type { DefaultLastN } from "../clientSettings/types/defaultLastN";
-import { USER_PREFERENCES_API_PATH } from "./constants";
+import { USER_PREFERENCES_API_PATH } from "psp_course_work/shared/api/paths";
+import type { DefaultLastN } from "psp_course_work/shared/clientSettings/defaultLastN";
 
 export interface UserPreferencesDto {
   userId: string;

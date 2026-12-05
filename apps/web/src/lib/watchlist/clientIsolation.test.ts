@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { RequireAuthAuthenticated } from "../auth/types/requireAuth";
-import type { UserRole } from "../auth/types/userRole";
+import type { UserRole } from "psp_course_work/shared/auth/userRole";
 import {
   CLIENT_ID_HEADER,
   TEST_CLIENT_A_ID,

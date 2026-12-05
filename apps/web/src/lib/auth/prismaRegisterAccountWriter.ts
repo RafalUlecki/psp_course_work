@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { USER_ROLE_ADMIN } from "psp_course_work/shared/auth/userRole";
 
 import { DEFAULT_CLIENT_LAST_N } from "../clientSettings/constants";
 import { DEFAULT_USER_LAST_N } from "../userPreferences/constants";
@@ -40,7 +41,7 @@ export const prismaRegisterAccountWriter: RegisterAccountWriter = {
           email,
           passwordHash,
           clientId,
-          role: "admin",
+          role: USER_ROLE_ADMIN,
         },
       });
       await tx.userPreferences.create({

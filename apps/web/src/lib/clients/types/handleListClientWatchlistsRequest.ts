@@ -1,7 +1,7 @@
 import type { ForbiddenHttpResult } from "../../auth/types/forbiddenResult";
 import type { RequireAuthSuccess } from "../../auth/types/requireAuth";
 import type { UnauthorizedHttpResult } from "../../auth/types/unauthorizedResult";
-import type { UserRole } from "../../auth/types/userRole";
+import type { UserRole } from "psp_course_work/shared/auth/userRole";
 
 export interface HandleListClientWatchlistsRequestProps {
   auth: RequireAuthSuccess;

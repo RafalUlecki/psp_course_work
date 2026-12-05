@@ -1,6 +1,8 @@
+import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
+
 import { INVALID_CREDENTIALS_ERROR } from "@/src/lib/auth/errors";
 
-import { LOGIN_API_PATH } from "./constants";
+import { LOGIN_API_PATH } from "psp_course_work/shared/api/paths";
 import type {
   PostWebLoginProps,
   PostWebLoginResult,
@@ -36,7 +38,7 @@ export const postWebLogin = async (
   try {
     response = await fetchImpl(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: JSON_REQUEST_HEADERS,
       body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
     });
   } catch {

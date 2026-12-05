@@ -1,6 +1,3 @@
-export const LOGIN_API_PATH = "/api/auth/login";
-export const REGISTER_API_PATH = "/api/auth/register";
-
 export const AUTH_SIGN_IN_PATH = "/auth/sign-in";
 export const AUTH_REGISTER_PATH = "/auth/register";
 export const AUTH_SUCCESS_PATH = "/auth/success";

@@ -1,4 +1,6 @@
-export type HitRateGameVenue = "home" | "away";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
+
+export type HitRateGameVenue = GameVenue;
 
 export interface HitRateGame {
   gameDate: string;

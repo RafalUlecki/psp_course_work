@@ -9,14 +9,16 @@ import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthR
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import { completeExtensionSignInHandoff } from "@/src/lib/authWeb/completeExtensionSignInHandoff";
 import { markExtensionHandoffComplete } from "@/src/lib/authWeb/extensionHandoffSessionStorage";
+import { REGISTER_API_PATH } from "psp_course_work/shared/api/paths";
+
 import {
   AUTH_SIGN_IN_PATH,
-  REGISTER_API_PATH,
   REGISTER_EMAIL_TAKEN_UI_ERROR,
   REGISTER_UNEXPECTED_UI_ERROR,
   SIGN_IN_NETWORK_UI_ERROR,
 } from "@/src/lib/authWeb/constants";
 import { getSignInRedirectTarget } from "@/src/lib/authWeb/getSignInRedirectTarget";
+import { AuthFlowQueryParam } from "@/src/lib/authWeb/authFlowQueryParam";
 import { isExtensionAuthFlow } from "@/src/lib/authWeb/isExtensionAuthFlow";
 import { postWebRegister } from "@/src/lib/authWeb/postWebRegister";
 import { registerFormSchema } from "@/src/lib/authWeb/registerFormSchema";
@@ -115,7 +117,9 @@ export const RegisterPage = (): ReactElement => {
 
       browserAuthTokenStorage.writeToken(registered.token);
 
-      if (isExtensionAuthFlow(flowSearchParams.get("ext"))) {
+      if (
+        isExtensionAuthFlow(flowSearchParams.get(AuthFlowQueryParam.ext))
+      ) {
         browserAuthRefreshHandoffStorage.writeRefreshToken(
           registered.refreshToken,
         );

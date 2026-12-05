@@ -1,3 +1,5 @@
+import type { StatKey } from "psp_course_work/shared/hitRate/statKey";
+
 import { prisma } from "../prisma";
 import type { PredictionLogStore } from "./types/predictionLogStore";
 
@@ -40,7 +42,7 @@ export const prismaPredictionLogStore: PredictionLogStore = {
       id: row.id,
       userId: row.userId,
       playerId: row.playerId,
-      stat: row.stat as "pts" | "reb" | "ast",
+      stat: row.stat as StatKey,
       line: row.line,
       lastN: row.lastN,
       opponent: row.opponent ?? undefined,

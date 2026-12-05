@@ -1,5 +1,5 @@
 import type { HitRateFilters, HitRateGame } from "../../hitRate/types/api";
-import type { StatKey } from "../../hitRate/types/computeHitRate";
+import type { StatKey } from "psp_course_work/shared/hitRate/statKey";
 
 export interface ComparePlayerSide {
   playerId: number;

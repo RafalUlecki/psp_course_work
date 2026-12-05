@@ -1,0 +1,11 @@
+export const LOGIN_API_PATH = "/api/auth/login";
+export const REGISTER_API_PATH = "/api/auth/register";
+export const REFRESH_API_PATH = "/api/auth/refresh";
+export const AUTH_REFRESH_API_PATH = REFRESH_API_PATH;
+export const AUTH_REVOKE_API_PATH = "/api/auth/revoke";
+export const AUTH_ME_API_PATH = "/api/me";
+export const ACCURACY_API_PATH = "/api/accuracy";
+export const COMPARE_API_PATH = "/api/compare";
+export const HIT_RATE_API_PATH = "/api/hit-rate";
+export const WATCHLIST_API_PATH = "/api/watchlist";
+export const USER_PREFERENCES_API_PATH = "/api/user-preferences";

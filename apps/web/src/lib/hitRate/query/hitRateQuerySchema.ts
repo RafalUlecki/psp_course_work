@@ -1,38 +1,20 @@
+import { GAME_VENUES } from "psp_course_work/shared/gameLogs/venue";
 import { z } from "zod";
+
 import {
-  INVALID_LAST_N_ERROR,
-  INVALID_LINE_ERROR,
   INVALID_PLAYER_ID_ERROR,
-  INVALID_STAT_ERROR,
   INVALID_VENUE_ERROR,
-  MISSING_LINE_ERROR,
   MISSING_PLAYER_ID_ERROR,
 } from "./errors";
 import type { HitRateRequest } from "../types/api";
-
-const statSearchParamSchema = z
-  .string({ error: INVALID_STAT_ERROR })
-  .transform((value) => value.trim().toLowerCase())
-  .pipe(
-    z.union([z.literal("pts"), z.literal("reb"), z.literal("ast")], {
-      error: INVALID_STAT_ERROR,
-    }),
-  );
-
-const lineSearchParamSchema = z
-  .string({ error: MISSING_LINE_ERROR })
-  .pipe(z.coerce.number({ error: INVALID_LINE_ERROR }))
-  .refine((value) => Number.isFinite(value), { message: INVALID_LINE_ERROR });
-
-const lastNSearchParamSchema = z.optional(
-  z.coerce
-    .number({ error: INVALID_LAST_N_ERROR })
-    .int(INVALID_LAST_N_ERROR)
-    .positive(INVALID_LAST_N_ERROR),
-);
+import {
+  lastNSearchParamSchema,
+  lineSearchParamSchema,
+} from "./sharedSearchParamSchemas";
+import { statSearchParamSchema } from "./statSearchParamSchema";
 
 const venueSearchParamSchema = z
-  .enum(["home", "away"], { error: INVALID_VENUE_ERROR })
+  .enum(GAME_VENUES, { error: INVALID_VENUE_ERROR })
   .optional();
 
 const playerIdSearchParamSchema = z

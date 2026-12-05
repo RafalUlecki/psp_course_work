@@ -1,6 +1,11 @@
+import {
+  DEFAULT_LAST_N_FIVE,
+  DEFAULT_LAST_N_TEN,
+} from "psp_course_work/shared/clientSettings/defaultLastN";
+
 export enum HitRateLastN {
-  Five = 5,
-  Ten = 10,
+  Five = DEFAULT_LAST_N_FIVE,
+  Ten = DEFAULT_LAST_N_TEN,
 }
 
 export const HIT_RATE_LAST_N_OPTIONS: HitRateLastN[] = [

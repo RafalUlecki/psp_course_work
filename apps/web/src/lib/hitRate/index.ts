@@ -12,7 +12,7 @@ export {
   MISSING_PLAYER_ID_ERROR,
 } from "./query/errors";
 export type { FilterGamesOptions } from "./types/filterGames";
-export type { ComputeHitRateResult, StatKey } from "./types/computeHitRate";
+export type { ComputeHitRateResult } from "./types/computeHitRate";
 export type {
   HitRateErrorResponse,
   HitRateFilters,

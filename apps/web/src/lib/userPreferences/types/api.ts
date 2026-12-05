@@ -1,4 +1,4 @@
-import type { DefaultLastN } from "./defaultLastN";
+import type { DefaultLastN } from "psp_course_work/shared/clientSettings/defaultLastN";
 
 export interface UserPreferencesBody {
   userId: string;

@@ -1,7 +1,6 @@
 import { isHit } from "../hitRate/isHit";
-import type { StatKey } from "../hitRate/types/computeHitRate";
+import { statValueFromGame } from "../hitRate/statValueFromGame";
 import type {
-  GameLogForSettle,
   SettleGameLogReader,
   SettlePredictionStore,
   UnsettledPrediction,
@@ -24,19 +23,6 @@ const addUtcDays = (date: Date, days: number): Date => {
   const result = new Date(date.getTime());
   result.setUTCDate(result.getUTCDate() + days);
   return result;
-};
-
-const statValueFromGame = (
-  game: GameLogForSettle,
-  stat: StatKey,
-): number => {
-  if (stat === "pts") {
-    return game.pts;
-  }
-  if (stat === "reb") {
-    return game.reb;
-  }
-  return game.ast;
 };
 
 const trySettleOne = async (props: {

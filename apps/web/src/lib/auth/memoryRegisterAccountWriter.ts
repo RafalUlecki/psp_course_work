@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { USER_ROLE_ADMIN } from "psp_course_work/shared/auth/userRole";
 
 import { createMemoryUserStore } from "./memoryUserStore";
 import type {
@@ -25,7 +26,7 @@ export const createMemoryRegisterAccountWriter = (
       email: input.email,
       passwordHash: input.passwordHash,
       clientId: randomUUID(),
-      role: "admin",
+      role: USER_ROLE_ADMIN,
     });
 
     return { ok: true, user };

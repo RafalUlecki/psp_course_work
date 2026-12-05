@@ -1,6 +1,10 @@
 import styled from "styled-components";
 
 import type { HitRateThresholdFill } from "psp_course_work/shared/design/resolveHitRateThresholdFill";
+import {
+  HIT_STRIP_CELL_HIT,
+  type HitStripCellState,
+} from "psp_course_work/shared/hitRate/hitStripCell";
 
 export const ComparePageFrame = styled.main`
   max-width: 960px;
@@ -250,7 +254,7 @@ export const HitStripRow = styled.div`
 `;
 
 interface HitStripCellProps {
-  $state: "hit" | "miss";
+  $state: HitStripCellState;
 }
 
 export const HitStripCell = styled.span<HitStripCellProps>`
@@ -259,8 +263,12 @@ export const HitStripCell = styled.span<HitStripCellProps>`
   height: 10px;
   border-radius: 2px;
   background: ${(props) =>
-    props.$state === "hit" ? props.theme.success : props.theme.muted};
+    props.$state === HIT_STRIP_CELL_HIT
+      ? props.theme.success
+      : props.theme.muted};
   border: 1px solid
     ${(props) =>
-      props.$state === "hit" ? props.theme.success : props.theme.border};
+      props.$state === HIT_STRIP_CELL_HIT
+        ? props.theme.success
+        : props.theme.border};
 `;

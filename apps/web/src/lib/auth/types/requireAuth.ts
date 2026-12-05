@@ -1,4 +1,4 @@
-import type { UserRole } from "./userRole";
+import type { UserRole } from "psp_course_work/shared/auth/userRole";
 import type { UnauthorizedHttpResult } from "./unauthorizedResult";
 
 export interface RequireAuthProps {

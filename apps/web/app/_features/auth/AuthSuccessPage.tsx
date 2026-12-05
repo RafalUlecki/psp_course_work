@@ -7,6 +7,7 @@ import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/authWeb/browse
 import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthRefreshHandoffStorage";
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import { AUTH_SIGN_IN_PATH, EXTENSION_UNREACHABLE_NOTE } from "@/src/lib/authWeb/constants";
+import { readAuthFlowQueryParams } from "@/src/lib/authWeb/readAuthFlowQueryParams";
 import {
   clearExtensionHandoffComplete,
   readExtensionHandoffComplete,
@@ -37,9 +38,11 @@ export const AuthSuccessPage = (): ReactElement => {
     initialHandoffState,
   );
 
-  const ext = useMemo(() => searchParams.get("ext"), [searchParams]);
-  const state = useMemo(() => searchParams.get("state"), [searchParams]);
-  const extId = useMemo(() => searchParams.get("extId"), [searchParams]);
+  const flowParams = useMemo(
+    () => readAuthFlowQueryParams({ searchParams }),
+    [searchParams],
+  );
+  const { ext, state, extId } = flowParams;
 
   useEffect(() => {
     const token = browserAuthTokenStorage.readToken();

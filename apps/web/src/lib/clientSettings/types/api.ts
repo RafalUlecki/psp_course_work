@@ -1,6 +1,6 @@
 import type { ForbiddenHttpResult } from "../../auth/types/forbiddenResult";
 import type { UnauthorizedHttpResult } from "../../auth/types/unauthorizedResult";
-import type { DefaultLastN } from "./defaultLastN";
+import type { DefaultLastN } from "psp_course_work/shared/clientSettings/defaultLastN";
 
 export interface ClientSettingsResponse {
   clientId: string;

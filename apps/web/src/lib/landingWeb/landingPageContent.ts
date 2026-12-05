@@ -1,3 +1,9 @@
+import {
+  HIT_STRIP_CELL_HIT,
+  HIT_STRIP_CELL_MISS,
+  type HitStripCellState,
+} from "psp_course_work/shared/hitRate/hitStripCell";
+
 export const LANDING_HERO_HEADLINE = "Hover any line. See the hit rate.";
 
 export const LANDING_HERO_SUBLINE =
@@ -25,7 +31,7 @@ export const LANDING_HOW_IT_WORKS_STEPS: LandingHowItWorksStep[] = [
   },
 ];
 
-export type LandingDemoGameOutcome = "hit" | "miss";
+export type LandingDemoGameOutcome = HitStripCellState;
 
 export interface LandingDemoHitRateCardModel {
   playerName: string;
@@ -45,15 +51,15 @@ export const LANDING_DEMO_HIT_RATE_CARD: LandingDemoHitRateCardModel = {
   n: 10,
   lastN: 10,
   gameOutcomes: [
-    "hit",
-    "hit",
-    "hit",
-    "miss",
-    "hit",
-    "hit",
-    "miss",
-    "hit",
-    "hit",
-    "miss",
+    HIT_STRIP_CELL_HIT,
+    HIT_STRIP_CELL_HIT,
+    HIT_STRIP_CELL_HIT,
+    HIT_STRIP_CELL_MISS,
+    HIT_STRIP_CELL_HIT,
+    HIT_STRIP_CELL_HIT,
+    HIT_STRIP_CELL_MISS,
+    HIT_STRIP_CELL_HIT,
+    HIT_STRIP_CELL_HIT,
+    HIT_STRIP_CELL_MISS,
   ],
 };

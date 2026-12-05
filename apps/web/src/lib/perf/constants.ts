@@ -1,16 +1,24 @@
-import { DEV_USERS } from "../auth/devUsers";
+import {
+  HIT_RATE_API_PATH,
+  LOGIN_API_PATH,
+} from "psp_course_work/shared/api/paths";
+import { DEFAULT_LAST_N_TEN } from "psp_course_work/shared/clientSettings/defaultLastN";
+import { STAT_KEY_PTS } from "psp_course_work/shared/hitRate/statKey";
 
-export const PERF_HIT_RATE_PATH = "/api/hit-rate";
-export const PERF_LOGIN_PATH = "/api/auth/login";
+import { DEV_USERS } from "../auth/devUsers";
+import { COMPARE_DEMO_LINE, COMPARE_DEMO_PLAYER_ID_A } from "../compareWeb/demoDefaults";
+
+export const PERF_HIT_RATE_PATH = HIT_RATE_API_PATH;
+export const PERF_LOGIN_PATH = LOGIN_API_PATH;
 export const PERF_DEFAULT_BASE_URL = "http://localhost:3000";
 export const PERF_DEFAULT_MEASURED_COUNT = 200;
 export const PERF_DEFAULT_WARMUP_COUNT = 10;
 export const PERF_TARGET_MS = 300;
-export const PERF_STAT = "pts";
-export const PERF_LAST_N = 10;
-export const PERF_PLAYER_ID = 203999;
+export const PERF_STAT = STAT_KEY_PTS;
+export const PERF_LAST_N = DEFAULT_LAST_N_TEN;
+export const PERF_PLAYER_ID = Number(COMPARE_DEMO_PLAYER_ID_A);
 export const PERF_PLAYER_LABEL = "Nikola Jokic (demo seed)";
-export const PERF_FIXTURE_LINE = 24.5;
+export const PERF_FIXTURE_LINE = COMPARE_DEMO_LINE;
 export const PERF_LINE_STEP = 0.5;
 export const PERF_LINE_RANGE = 10;
 export const PERF_PLAYER_LOG_COUNT_LAST_N = 100_000;

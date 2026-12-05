@@ -1,7 +1,12 @@
 import {
-  ACCESS_TOKEN_REFRESH_BUFFER_MS,
   AUTH_ME_API_PATH,
   AUTH_REVOKE_API_PATH,
+  HIT_RATE_API_PATH,
+  WATCHLIST_API_PATH,
+} from "psp_course_work/shared/api/paths";
+
+import {
+  ACCESS_TOKEN_REFRESH_BUFFER_MS,
   FETCH_PROFILE_MESSAGE,
   SIGN_OUT_MESSAGE,
   START_SIGN_IN_MESSAGE,
@@ -31,8 +36,6 @@ import { validateExternalAuthMessage } from "./auth/validateExternalAuthMessage"
 import type { FetchProfileResponse } from "./auth/types/runtimeMessages";
 import {
   FETCH_HIT_RATE_MESSAGE,
-  HIT_RATE_API_PATH,
-  WATCHLIST_API_PATH,
   WATCHLIST_REQUEST_MESSAGE,
 } from "./lib/genericProp/constants/genericPropConstants";
 import type {

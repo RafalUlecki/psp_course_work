@@ -1,1 +1,0 @@
-export const USER_PREFERENCES_API_PATH = "/api/user-preferences";

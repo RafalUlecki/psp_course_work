@@ -1,8 +1,6 @@
-import type { MeProfile } from "./types/meProfile";
-import type { UserRole } from "./types/userRole";
+import { isUserRole } from "psp_course_work/shared/auth/userRole";
 
-const isUserRole = (value: string): value is UserRole =>
-  value === "admin" || value === "member";
+import type { MeProfile } from "./types/meProfile";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;

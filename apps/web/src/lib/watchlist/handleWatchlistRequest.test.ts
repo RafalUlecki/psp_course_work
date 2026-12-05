@@ -6,7 +6,7 @@ import type {
   RequireAuthAuthenticated,
   RequireAuthSkipped,
 } from "../auth/types/requireAuth";
-import type { UserRole } from "../auth/types/userRole";
+import type { UserRole } from "psp_course_work/shared/auth/userRole";
 import {
   CLIENT_ID_HEADER,
   TEST_CLIENT_A_ID,

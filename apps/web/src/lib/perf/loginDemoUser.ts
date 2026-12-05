@@ -1,3 +1,5 @@
+import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
+
 import {
   PERF_LOGIN_EMAIL,
   PERF_LOGIN_PASSWORD,
@@ -19,7 +21,7 @@ export const loginDemoUser = async (
   const url = new URL(PERF_LOGIN_PATH, baseUrl).toString();
   const response = await fetchImpl(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: JSON_REQUEST_HEADERS,
     body: JSON.stringify({
       email: PERF_LOGIN_EMAIL,
       password: PERF_LOGIN_PASSWORD,

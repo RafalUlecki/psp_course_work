@@ -1,4 +1,4 @@
-import { PROPHOVER_DISPLAY_NAME } from "./constants/shareBrand";
+import { PROPHOVER_DISPLAY_NAME } from "psp_course_work/shared/brand/displayName";
 import { formatShareLine } from "./formatShareLine";
 import type { ShareCardModel } from "./types/shareCardModel";
 

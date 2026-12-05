@@ -1,3 +1,5 @@
-import type { DefaultLastN } from "../clientSettings/types/defaultLastN";
+import { DEFAULT_LAST_N_TEN } from "psp_course_work/shared/clientSettings/defaultLastN";
 
-export const DEFAULT_USER_LAST_N: DefaultLastN = 10;
+import type { DefaultLastN } from "psp_course_work/shared/clientSettings/defaultLastN";
+
+export const DEFAULT_USER_LAST_N: DefaultLastN = DEFAULT_LAST_N_TEN;

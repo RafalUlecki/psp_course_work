@@ -6,9 +6,15 @@ import { useMemo, useState, type ReactElement } from "react";
 import type { ZodError } from "zod";
 
 import {
+  STAT_KEYS,
+  isStatKey,
+} from "psp_course_work/shared/hitRate/statKey";
+
+import {
   compareFormSchema,
   type CompareFormValues,
 } from "@/src/lib/compareWeb/compareFormSchema";
+import { COMPARE_DEMO_FORM_DEFAULTS } from "@/src/lib/compareWeb/demoDefaults";
 import { fetchCompare } from "@/src/lib/compareWeb/fetchCompare";
 import { loadComparePlayerOptions } from "@/src/lib/compareWeb/loadComparePlayerOptions";
 import { resolveComparePlayerLabel } from "@/src/lib/compareWeb/resolveComparePlayerLabel";
@@ -35,13 +41,7 @@ import {
   VsLabel,
 } from "./styles/comparePageStyles";
 
-const DEFAULT_FORM: CompareFormValues = {
-  playerIdA: "203999",
-  playerIdB: "1629029",
-  stat: "pts",
-  line: 24.5,
-  lastN: 10,
-};
+const DEFAULT_FORM: CompareFormValues = COMPARE_DEMO_FORM_DEFAULTS;
 
 const playerOptions = loadComparePlayerOptions();
 
@@ -212,14 +212,16 @@ export const ComparePage = (): ReactElement => {
                   value={field.state.value}
                   onChange={(event) => {
                     const next = event.target.value;
-                    if (next === "pts" || next === "reb" || next === "ast") {
+                    if (isStatKey(next)) {
                       field.handleChange(next);
                     }
                   }}
                 >
-                  <option value="pts">PTS</option>
-                  <option value="reb">REB</option>
-                  <option value="ast">AST</option>
+                  {STAT_KEYS.map((statKey) => (
+                    <option key={statKey} value={statKey}>
+                      {statKey.toUpperCase()}
+                    </option>
+                  ))}
                 </SelectInput>
               </FieldBlock>
             )}

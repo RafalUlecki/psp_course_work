@@ -1,0 +1,1 @@
+export const PROPHOVER_DISPLAY_NAME = "Hoverate";

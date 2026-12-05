@@ -1,6 +1,8 @@
+import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
+
 import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
-import type { DefaultLastN } from "../clientSettings/types/defaultLastN";
-import { USER_PREFERENCES_API_PATH } from "./constants";
+import type { DefaultLastN } from "psp_course_work/shared/clientSettings/defaultLastN";
+import { USER_PREFERENCES_API_PATH } from "psp_course_work/shared/api/paths";
 import type { UserPreferencesDto } from "./fetchUserPreferences";
 
 interface PatchUserPreferencesProps {
@@ -18,7 +20,7 @@ export const patchUserPreferences = async (
     input: USER_PREFERENCES_API_PATH,
     init: {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: JSON_REQUEST_HEADERS,
       body: JSON.stringify({ defaultLastN: props.defaultLastN }),
     },
   });

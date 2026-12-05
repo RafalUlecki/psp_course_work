@@ -9,10 +9,12 @@ import { browserAuthRefreshHandoffStorage } from "@/src/lib/authWeb/browserAuthR
 import { browserAuthTokenStorage } from "@/src/lib/authWeb/browserAuthTokenStorage";
 import { completeExtensionSignInHandoff } from "@/src/lib/authWeb/completeExtensionSignInHandoff";
 import { markExtensionHandoffComplete } from "@/src/lib/authWeb/extensionHandoffSessionStorage";
+import { AuthFlowQueryParam } from "@/src/lib/authWeb/authFlowQueryParam";
 import { isExtensionAuthFlow } from "@/src/lib/authWeb/isExtensionAuthFlow";
+import { LOGIN_API_PATH } from "psp_course_work/shared/api/paths";
+
 import {
   AUTH_REGISTER_PATH,
-  LOGIN_API_PATH,
   SIGN_IN_NETWORK_UI_ERROR,
   SIGN_IN_UNEXPECTED_UI_ERROR,
   WRONG_CREDENTIALS_UI_ERROR,
@@ -109,7 +111,9 @@ export const SignInPage = (): ReactElement => {
 
       browserAuthTokenStorage.writeToken(login.token);
 
-      if (isExtensionAuthFlow(flowSearchParams.get("ext"))) {
+      if (
+        isExtensionAuthFlow(flowSearchParams.get(AuthFlowQueryParam.ext))
+      ) {
         browserAuthRefreshHandoffStorage.writeRefreshToken(login.refreshToken);
         browserAuthAccessExpiresHandoffStorage.writeAccessExpiresAt(
           login.accessExpiresAt,

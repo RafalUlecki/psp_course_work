@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-const defaultLastNFieldSchema = z.union([z.literal(5), z.literal(10)]);
+import { defaultLastNSchema } from "../clientSettings/defaultLastNSchema";
 
 export const userPreferencesFormSchema = z.object({
-  defaultLastN: defaultLastNFieldSchema,
+  defaultLastN: defaultLastNSchema,
 });
 
 export type UserPreferencesFormValues = z.infer<

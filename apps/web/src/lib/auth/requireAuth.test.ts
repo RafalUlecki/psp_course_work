@@ -16,10 +16,12 @@ import { handleAuthRevokeRequest } from "./handleAuthRevokeRequest";
 import { createMemoryAuthTokenStore } from "./memoryAuthTokenStore";
 import { createMemoryUserStore } from "./memoryUserStore";
 import { hashPassword } from "./passwordHash";
-import { addPublicApiRoute, LOGIN_API_PATH } from "./publicApiRoutes";
+import { LOGIN_API_PATH } from "psp_course_work/shared/api/paths";
+
+import { addPublicApiRoute } from "./publicApiRoutes";
 import { isRequireAuthOk, requireAuth } from "./requireAuth";
 import type { RequireAuthAuthenticated } from "./types/requireAuth";
-import type { UserRole } from "./types/userRole";
+import type { UserRole } from "psp_course_work/shared/auth/userRole";
 import type { UserStore } from "./types/userStore";
 
 const CREATED_AT = new Date("2026-01-01T00:00:00.000Z");

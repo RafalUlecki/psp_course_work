@@ -1,5 +1,5 @@
 import { extensionClientHeaderRecord } from "./buildExtensionApiHeaders";
-import { AUTH_REFRESH_API_PATH } from "./constants";
+import { AUTH_REFRESH_API_PATH } from "psp_course_work/shared/api/paths";
 import type {
   RefreshAuthSessionProps,
   RefreshAuthSessionResult,

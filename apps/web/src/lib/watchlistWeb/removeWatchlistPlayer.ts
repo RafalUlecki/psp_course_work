@@ -1,5 +1,5 @@
 import { fetchWithAuthToken } from "../authWeb/fetchWithAuthToken";
-import { WATCHLIST_API_PATH } from "./constants";
+import { WATCHLIST_API_PATH } from "psp_course_work/shared/api/paths";
 
 interface RemoveWatchlistPlayerProps {
   playerId: number;

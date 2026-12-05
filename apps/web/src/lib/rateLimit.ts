@@ -1,7 +1,9 @@
-import { parseAuthorizationHeader } from "@/src/lib/auth/parseAuthorizationHeader";
-import { LOGIN_API_PATH } from "@/src/lib/auth/publicApiRoutes";
+import {
+  HIT_RATE_API_PATH,
+  LOGIN_API_PATH,
+} from "psp_course_work/shared/api/paths";
 
-export { LOGIN_API_PATH };
+import { parseAuthorizationHeader } from "@/src/lib/auth/parseAuthorizationHeader";
 
 /** Fixed window length for all API rate limits (ms). */
 export const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -14,8 +16,6 @@ export const RATE_LIMIT_HIT_RATE_PER_MIN = 120;
 
 /** Cap for sign-in and other token-issuing endpoints (requests per window). */
 export const RATE_LIMIT_AUTH_PER_MIN = 10;
-
-export const HIT_RATE_API_PATH = "/api/hit-rate";
 
 /** Used when no client IP can be inferred (e.g. missing x-forwarded-for). */
 export const RATE_LIMIT_UNKNOWN_CLIENT_IP = "unknown";

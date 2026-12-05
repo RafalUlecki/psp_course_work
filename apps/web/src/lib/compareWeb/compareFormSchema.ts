@@ -1,4 +1,7 @@
+import { STAT_KEYS } from "psp_course_work/shared/hitRate/statKey";
 import { z } from "zod";
+
+import { defaultLastNSchema } from "../clientSettings/defaultLastNSchema";
 
 const playerIdFieldSchema = z
   .string()
@@ -7,11 +10,7 @@ const playerIdFieldSchema = z
     message: "Invalid player.",
   });
 
-const statFieldSchema = z.union([
-  z.literal("pts"),
-  z.literal("reb"),
-  z.literal("ast"),
-]);
+const statFieldSchema = z.enum(STAT_KEYS);
 
 const lineFieldSchema = z.coerce
   .number()
@@ -19,14 +18,12 @@ const lineFieldSchema = z.coerce
     message: "Enter a valid line.",
   });
 
-const lastNFieldSchema = z.union([z.literal(5), z.literal(10)]);
-
 export const compareFormSchema = z.object({
   playerIdA: playerIdFieldSchema,
   playerIdB: playerIdFieldSchema,
   stat: statFieldSchema,
   line: lineFieldSchema,
-  lastN: lastNFieldSchema,
+  lastN: defaultLastNSchema,
 });
 
 export type CompareFormValues = z.infer<typeof compareFormSchema>;

@@ -3,7 +3,7 @@ import type { PlayerGame } from "../gameLogs/types/playerGame";
 import { computeHitRate } from "./computeHitRate";
 import { filterGames } from "./filterGames";
 import { parseHitRateQuery } from "./query/parseHitRateQuery";
-import type { StatKey } from "./types/computeHitRate";
+import type { StatKey } from "psp_course_work/shared/hitRate/statKey";
 import type {
   HitRateFilters,
   HitRateGame,

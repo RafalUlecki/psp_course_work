@@ -9,10 +9,6 @@ export const START_SIGN_IN_MESSAGE = "PROPHOVER_START_SIGN_IN" as const;
 export const SIGN_OUT_MESSAGE = "PROPHOVER_SIGN_OUT" as const;
 export const FETCH_PROFILE_MESSAGE = "PROPHOVER_FETCH_PROFILE" as const;
 
-export const AUTH_REVOKE_API_PATH = "/api/auth/revoke";
-export const AUTH_REFRESH_API_PATH = "/api/auth/refresh";
-export const AUTH_ME_API_PATH = "/api/me";
-
 export const ACCESS_TOKEN_REFRESH_BUFFER_MS = 60 * 1000;
 
 export const AUTH_SIGN_IN_PATH = "/auth/sign-in";

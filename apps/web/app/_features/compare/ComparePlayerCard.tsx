@@ -6,7 +6,7 @@ import type { ReactElement } from "react";
 import type { ComparePlayerSide } from "@/src/lib/compare/types/api";
 import { buildHitStripCells } from "@/src/lib/compareWeb/buildHitStripCells";
 import { formatCompareStatLabel } from "@/src/lib/compareWeb/formatCompareStatLabel";
-import type { StatKey } from "@/src/lib/hitRate/types/computeHitRate";
+import type { StatKey } from "psp_course_work/shared/hitRate/statKey";
 
 import {
   HeroRow,

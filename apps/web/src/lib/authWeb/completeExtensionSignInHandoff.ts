@@ -1,4 +1,5 @@
 import { isExtensionAuthFlow } from "./isExtensionAuthFlow";
+import { readAuthFlowQueryParams } from "./readAuthFlowQueryParams";
 import { resolveAuthHandoff } from "./resolveAuthHandoff";
 import type { ChromeRuntime } from "./types/chromeRuntime";
 import type { ResolveAuthHandoffResult } from "./resolveAuthHandoff";
@@ -22,14 +23,16 @@ export const completeExtensionSignInHandoff = (
     chromeRuntime,
   } = props;
 
-  if (!isExtensionAuthFlow(searchParams.get("ext"))) {
+  const flowParams = readAuthFlowQueryParams({ searchParams });
+
+  if (!isExtensionAuthFlow(flowParams.ext)) {
     return Promise.resolve({ attempted: false, handoff: null });
   }
 
   return resolveAuthHandoff({
-    ext: searchParams.get("ext"),
-    state: searchParams.get("state"),
-    extIdFromQuery: searchParams.get("extId"),
+    ext: flowParams.ext,
+    state: flowParams.state,
+    extIdFromQuery: flowParams.extId,
     fallbackExtensionId: process.env.NEXT_PUBLIC_EXTENSION_ID,
     token,
     refreshToken,

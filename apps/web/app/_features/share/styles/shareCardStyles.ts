@@ -1,7 +1,8 @@
 import styled from "styled-components";
 
+import { PROPHOVER_DISPLAY_NAME } from "psp_course_work/shared/brand/displayName";
+
 import {
-  PROPHOVER_DISPLAY_NAME,
   SHARE_BADGE_SIZE_PX,
   SHARE_CARD_RADIUS_PX,
   SHARE_CARD_WIDTH_PX,

@@ -1,4 +1,9 @@
 import { CompareQueryParam } from "../compare/query/compareQueryParam";
+import {
+  COMPARE_DEMO_LAST_N_QUERY,
+  COMPARE_DEMO_LINE_QUERY,
+  COMPARE_DEMO_STAT,
+} from "../compareWeb/demoDefaults";
 
 interface BuildCompareHrefProps {
   playerId: number;
@@ -7,9 +12,9 @@ interface BuildCompareHrefProps {
 export const buildCompareHref = (props: BuildCompareHrefProps): string => {
   const params = new URLSearchParams({
     [CompareQueryParam.playerIdA]: String(props.playerId),
-    [CompareQueryParam.stat]: "pts",
-    [CompareQueryParam.line]: "24.5",
-    [CompareQueryParam.lastN]: "10",
+    [CompareQueryParam.stat]: COMPARE_DEMO_STAT,
+    [CompareQueryParam.line]: COMPARE_DEMO_LINE_QUERY,
+    [CompareQueryParam.lastN]: COMPARE_DEMO_LAST_N_QUERY,
   });
 
   return `/compare?${params.toString()}`;

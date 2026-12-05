@@ -1,4 +1,4 @@
-export type GameVenue = "home" | "away";
+import type { GameVenue } from "psp_course_work/shared/gameLogs/venue";
 
 export interface PlayerGame {
   id: number;

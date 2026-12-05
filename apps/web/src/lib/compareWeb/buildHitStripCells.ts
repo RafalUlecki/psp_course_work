@@ -1,13 +1,18 @@
+import {
+  HIT_STRIP_CELL_HIT,
+  HIT_STRIP_CELL_MISS,
+} from "psp_course_work/shared/hitRate/hitStripCell";
+
 import { isHit } from "../hitRate/isHit";
 import type { HitRateGame } from "../hitRate/types/api";
-
-export type HitStripCellState = "hit" | "miss";
 
 export const buildHitStripCells = (props: {
   games: readonly HitRateGame[];
   line: number;
-}): HitStripCellState[] => {
+}): ("hit" | "miss")[] => {
   const { games, line } = props;
 
-  return games.map((game) => (isHit(game.value, line) ? "hit" : "miss"));
+  return games.map((game) =>
+    isHit(game.value, line) ? HIT_STRIP_CELL_HIT : HIT_STRIP_CELL_MISS,
+  );
 };

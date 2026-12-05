@@ -1,4 +1,4 @@
-import type { UserRole } from "@/src/lib/auth/types/userRole";
+import type { UserRole } from "psp_course_work/shared/auth/userRole";
 
 export interface MeResponseBody {
   email: string;

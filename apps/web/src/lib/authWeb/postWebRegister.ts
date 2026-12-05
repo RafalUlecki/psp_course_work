@@ -1,6 +1,11 @@
-import { EMAIL_ALREADY_REGISTERED_ERROR } from "@/src/lib/auth/errors";
+import { JSON_REQUEST_HEADERS } from "psp_course_work/shared/http/jsonRequest";
 
-import { REGISTER_API_PATH } from "./constants";
+import {
+  EMAIL_ALREADY_REGISTERED_ERROR,
+  INVALID_REGISTER_BODY_ERROR,
+} from "@/src/lib/auth/errors";
+
+import { REGISTER_API_PATH } from "psp_course_work/shared/api/paths";
 import type {
   PostWebRegisterProps,
   PostWebRegisterResult,
@@ -36,7 +41,7 @@ export const postWebRegister = async (
   try {
     response = await fetchImpl(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: JSON_REQUEST_HEADERS,
       body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
     });
   } catch {
@@ -55,7 +60,9 @@ export const postWebRegister = async (
 
   if (response.status === 400) {
     const message =
-      typeof parsed?.error === "string" ? parsed.error : "Invalid registration.";
+      typeof parsed?.error === "string"
+        ? parsed.error
+        : INVALID_REGISTER_BODY_ERROR;
     return { ok: false, kind: "validation", message };
   }
 

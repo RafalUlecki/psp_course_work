@@ -4,6 +4,7 @@ import { useForm, useStore } from "@tanstack/react-form";
 import { useMemo, useState, type ReactElement } from "react";
 import type { ZodError } from "zod";
 
+import { COMPARE_DEMO_LINE } from "@/src/lib/compareWeb/demoDefaults";
 import { buildShareUrlStub } from "@/src/lib/share/buildShareUrlStub";
 import { copyTextToClipboard } from "@/src/lib/share/copyTextToClipboard";
 import { formatShareSummaryText } from "@/src/lib/share/formatShareSummaryText";
@@ -31,7 +32,7 @@ import {
 const DEFAULT_DEMO_VALUES: ShareDemoFormValues = {
   playerName: "LeBron James",
   stat: "PTS",
-  line: 24.5,
+  line: COMPARE_DEMO_LINE,
   hits: 7,
   n: 10,
   gameHitsPattern: "1011011101",

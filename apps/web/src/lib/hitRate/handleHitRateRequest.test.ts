@@ -5,7 +5,7 @@ import type {
   RequireAuthAuthenticated,
   RequireAuthSkipped,
 } from "../auth/types/requireAuth";
-import type { UserRole } from "../auth/types/userRole";
+import type { UserRole } from "psp_course_work/shared/auth/userRole";
 import { createMemoryClientSettingsStore } from "../clientSettings/memoryClientSettingsStore";
 import type { ClientSettingsStore } from "../clientSettings/types/clientSettingsStore";
 import { TEST_CLIENT_A_ID, TEST_CLIENT_B_ID } from "../clients/constants";

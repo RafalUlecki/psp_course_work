@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import { describe, it, afterEach } from "node:test";
 
 import {
-  checkRateLimit,
   HIT_RATE_API_PATH,
   LOGIN_API_PATH,
+} from "psp_course_work/shared/api/paths";
+
+import {
+  checkRateLimit,
   rateLimitedJsonResponse,
   resetRateLimitStoreForTests,
   retryAfterSecondsForWindow,

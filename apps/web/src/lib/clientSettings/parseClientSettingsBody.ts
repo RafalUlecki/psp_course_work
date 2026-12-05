@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { defaultLastNSchema } from "./defaultLastNSchema";
 import {
   INVALID_DEFAULT_LAST_N_ERROR,
   INVALID_JSON_BODY_ERROR,
@@ -9,10 +10,6 @@ import type {
   ParseClientSettingsBodyProps,
   ParseClientSettingsBodyResult,
 } from "./types/parseClientSettingsBody";
-
-const defaultLastNSchema = z.union([z.literal(5), z.literal(10)], {
-  error: INVALID_DEFAULT_LAST_N_ERROR,
-});
 
 interface JsonClientSettingsBody {
   defaultLastN?: string | number | boolean | null;

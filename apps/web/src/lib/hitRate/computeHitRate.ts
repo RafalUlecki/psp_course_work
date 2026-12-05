@@ -1,6 +1,8 @@
 import type { PlayerGame } from "../gameLogs/types/playerGame";
 import { isHit } from "./isHit";
-import type { ComputeHitRateResult, StatKey } from "./types/computeHitRate";
+import type { StatKey } from "psp_course_work/shared/hitRate/statKey";
+
+import type { ComputeHitRateResult } from "./types/computeHitRate";
 
 const countHits = (
   games: PlayerGame[],
