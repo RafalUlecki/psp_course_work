@@ -1,13 +1,13 @@
-import type { MeProfile } from "./auth/types/meProfile";
+import type { MeProfile } from "./auth/profile/types/meProfile";
 import {
   readAuthSessionExpired,
   readAuthToken,
-} from "./auth/authTokenStorage";
+} from "./auth/storage/authTokenStorage";
 import {
   requestFetchProfile,
   requestSignOut,
   requestStartSignIn,
-} from "./auth/requestAuthRuntime";
+} from "./auth/runtime/requestAuthRuntime";
 
 declare const __PROPHOVER_EXTENSION_VERSION__: string;
 

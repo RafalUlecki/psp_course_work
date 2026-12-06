@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { buildSignInUrl } from "../src/auth/buildSignInUrl";
+import { buildSignInUrl } from "../src/auth/handoff/buildSignInUrl";
 
 describe("buildSignInUrl", () => {
   it("should include ext, state, and extId query parameters", () => {

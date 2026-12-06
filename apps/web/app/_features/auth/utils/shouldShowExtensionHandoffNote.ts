@@ -1,4 +1,4 @@
-import type { ResolveAuthHandoffResult } from "@/src/lib/web/auth/resolveAuthHandoff";
+import type { ResolveAuthHandoffResult } from "@/src/lib/web/auth/handoff/resolveAuthHandoff";
 
 export const shouldShowExtensionHandoffNote = (
   result: ResolveAuthHandoffResult,

@@ -1,5 +1,5 @@
-import { isRequireAuthOk, requireAuth } from "../auth/requireAuth";
-import type { RequireAuthSuccess } from "../auth/types/requireAuth";
+import { isRequireAuthOk, requireAuth } from "../auth/session/requireAuth";
+import type { RequireAuthSuccess } from "../auth/session/types/requireAuth";
 import { withRateLimit } from "../rateLimit/rateLimit";
 
 import type { JsonHttpPayload } from "./extensionApiRoute";

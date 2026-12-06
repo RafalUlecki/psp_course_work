@@ -4,9 +4,9 @@ import { useForm } from "@tanstack/react-form";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 
-import { browserAuthTokenStorage } from "@/src/lib/web/auth/browserAuthTokenStorage";
-import { buildAuthPathWithQuery } from "@/src/lib/web/auth/buildAuthPathWithQuery";
-import { finishWebAuthSession } from "@/src/lib/web/auth/finishWebAuthSession";
+import { browserAuthTokenStorage } from "@/src/lib/web/auth/storage/browserAuthTokenStorage";
+import { buildAuthPathWithQuery } from "@/src/lib/web/auth/navigation/buildAuthPathWithQuery";
+import { finishWebAuthSession } from "@/src/lib/web/auth/session/finishWebAuthSession";
 import { LOGIN_API_PATH } from "hoverate/shared/api/paths";
 
 import {
@@ -15,10 +15,10 @@ import {
   SIGN_IN_UNEXPECTED_UI_ERROR,
   WRONG_CREDENTIALS_UI_ERROR,
 } from "@/src/lib/web/auth/constants";
-import { getSignInRedirectTarget } from "@/src/lib/web/auth/getSignInRedirectTarget";
-import { resolvePostLoginPath } from "@/src/lib/web/auth/resolvePostLoginPath";
-import { postWebLogin } from "@/src/lib/web/auth/postWebLogin";
-import { signInFormSchema } from "@/src/lib/web/auth/signInFormSchema";
+import { getSignInRedirectTarget } from "@/src/lib/web/auth/navigation/getSignInRedirectTarget";
+import { resolvePostLoginPath } from "@/src/lib/web/auth/navigation/resolvePostLoginPath";
+import { postWebLogin } from "@/src/lib/web/auth/api/postWebLogin";
+import { signInFormSchema } from "@/src/lib/web/auth/schemas/signInFormSchema";
 import { formFieldErrorMessage } from "@/src/lib/platform/zod/firstZodIssueMessage";
 
 import { AuthPageFrame } from "./components/AuthPageFrame";

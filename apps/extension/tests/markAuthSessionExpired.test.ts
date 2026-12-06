@@ -10,7 +10,7 @@ import {
   readAuthSessionExpired,
   readAuthToken,
   writeAuthToken,
-} from "../src/auth/authTokenStorage";
+} from "../src/auth/storage/authTokenStorage";
 
 interface MemoryLocalStorage {
   get: (

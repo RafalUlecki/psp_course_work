@@ -1,8 +1,8 @@
-import { forbiddenResult } from "../../platform/auth/forbiddenResult";
+import { forbiddenResult } from "../../platform/auth/session/forbiddenResult";
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "../../platform/auth/requireAuthenticatedSession";
+} from "../../platform/auth/session/requireAuthenticatedSession";
 import {
   badRequestJson,
   jsonHttpOk,

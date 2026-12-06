@@ -37,11 +37,11 @@ flowchart TB
 | Game logs | `domains/gameLogs/` | `getGameLogsByPlayerId` |
 | Watchlist | `domains/watchlist/` | `WatchlistStore`, `handleWatchlistRequest` |
 | User preferences | `domains/userPreferences/` | `UserPreferencesStore`, `defaultLastN` |
-| Auth (server) | `platform/auth/` | `requireAuth`, token stores |
+| Auth (server) | `platform/auth/` (`handlers/`, `session/`, `token/`, `stores/`, `extension/`, `env/`, `routes/`; root: `errors`, `constants`) | `requireAuth`, token stores |
 | HTTP | `platform/http/` | `jsonHttpResult`, `extensionApiRoute` |
 | Browser API | `web/api/`, `web/auth/` | `fetchJsonWithAuth`, login/register helpers |
 | Demo data / import | `tooling/demoSeed/`, `tooling/gameLogImport/` | CSV seed, ESPN import |
-| Performance | `tooling/perf/` | `npm run perf` harness |
+| Performance | `tooling/perf/` (`cli/`, `auth/`, `request/`, `measure/`, `report/`) | `npm run perf` harness |
 
 ## Dependency rules
 

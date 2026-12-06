@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import type { ReactElement } from "react";
 
 import { useBrowserAuthToken } from "@/app/_app/hooks/useBrowserAuthToken";
-import { browserAuthTokenStorage } from "@/src/lib/web/auth/browserAuthTokenStorage";
+import { browserAuthTokenStorage } from "@/src/lib/web/auth/storage/browserAuthTokenStorage";
 import {
   MARKETING_NAV_COMPARE_HREF,
   MARKETING_NAV_DEFAULT_HOW_IT_WORKS_HREF,

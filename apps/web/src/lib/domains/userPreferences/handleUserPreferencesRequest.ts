@@ -7,7 +7,7 @@ import { parseDefaultLastNBody } from "./parseDefaultLastNBody";
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "../../platform/auth/requireAuthenticatedSession";
+} from "../../platform/auth/session/requireAuthenticatedSession";
 import { DEFAULT_USER_LAST_N } from "./constants";
 import { prismaUserPreferencesStore } from "./prismaUserPreferencesStore";
 import type { UserPreferencesHttpResult } from "./types/api";

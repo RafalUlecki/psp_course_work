@@ -1,5 +1,5 @@
-import { prismaUserStore } from "@/src/lib/platform/auth/prismaUserStore";
-import type { UserStore } from "@/src/lib/platform/auth/types/userStore";
+import { prismaUserStore } from "@/src/lib/platform/auth/stores/prismaUserStore";
+import type { UserStore } from "@/src/lib/platform/auth/stores/types/userStore";
 
 import { jsonHttpOk, notFoundJson } from "../../platform/http/jsonHttpResult";
 import { USER_NOT_FOUND_ERROR } from "./errors";

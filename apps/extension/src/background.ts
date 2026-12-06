@@ -19,26 +19,26 @@ import {
   readAuthToken,
   readRefreshToken,
   writeAuthSession,
-} from "./auth/authTokenStorage";
-import { ensureFreshAccessToken } from "./auth/ensureFreshAccessToken";
-import { refreshAuthSession } from "./auth/refreshAuthSession";
-import { buildSignInUrl } from "./auth/buildSignInUrl";
-import { parseMeProfile } from "./auth/parseMeProfile";
-import { generateAuthState } from "./auth/pendingAuthState";
-import { createChromePendingAuthStateStore } from "./auth/pendingAuthStateChrome";
+} from "./auth/storage/authTokenStorage";
+import { ensureFreshAccessToken } from "./auth/refresh/ensureFreshAccessToken";
+import { refreshAuthSession } from "./auth/refresh/refreshAuthSession";
+import { buildSignInUrl } from "./auth/handoff/buildSignInUrl";
+import { parseMeProfile } from "./auth/profile/parseMeProfile";
+import { generateAuthState } from "./auth/handoff/pendingAuthState";
+import { createChromePendingAuthStateStore } from "./auth/handoff/pendingAuthStateChrome";
 import {
   handleUnauthorizedResponse,
   isUnauthorizedResponse,
-} from "./auth/resolveApiUnauthorized";
-import { resolveWebOriginFromBase } from "./auth/resolveAllowedSenderOrigin";
-import { appendExtensionClientHeaders } from "./auth/buildExtensionApiHeaders";
+} from "./auth/http/resolveApiUnauthorized";
+import { resolveWebOriginFromBase } from "./auth/http/resolveAllowedSenderOrigin";
+import { appendExtensionClientHeaders } from "./auth/http/buildExtensionApiHeaders";
 import {
   apiMessageFailure,
   apiMessageUnauthorized,
-} from "./auth/apiMessageFailure";
-import { validateExternalAuthMessage } from "./auth/validateExternalAuthMessage";
+} from "./auth/http/apiMessageFailure";
+import { validateExternalAuthMessage } from "./auth/handoff/validateExternalAuthMessage";
 import { okFailureBare } from "hoverate/shared/result/okResult";
-import type { FetchProfileResponse } from "./auth/types/runtimeMessages";
+import type { FetchProfileResponse } from "./auth/runtime/types/runtimeMessages";
 import {
   FETCH_HIT_RATE_MESSAGE,
   WATCHLIST_REQUEST_MESSAGE,

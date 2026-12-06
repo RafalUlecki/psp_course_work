@@ -3,7 +3,7 @@ import {
   LOGIN_API_PATH,
 } from "hoverate/shared/api/paths";
 
-import { parseAuthorizationHeader } from "@/src/lib/platform/auth/parseAuthorizationHeader";
+import { parseAuthorizationHeader } from "@/src/lib/platform/auth/token/parseAuthorizationHeader";
 
 /** Fixed window length for all API rate limits (ms). */
 export const RATE_LIMIT_WINDOW_MS = 60_000;

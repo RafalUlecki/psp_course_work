@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { UNAUTHORIZED_ERROR } from "../../platform/auth/errors";
-import type { RequireAuthSkipped } from "../../platform/auth/types/requireAuth";
+import type { RequireAuthSkipped } from "../../platform/auth/session/types/requireAuth";
 import { createMemoryUserPreferencesStore } from "./memoryUserPreferencesStore";
 import { handleUserPreferencesRequest } from "./handleUserPreferencesRequest";
 

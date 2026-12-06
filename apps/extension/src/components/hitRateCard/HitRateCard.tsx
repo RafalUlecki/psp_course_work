@@ -23,7 +23,7 @@ import {
   HIT_RATE_CARD_TOKEN_TTL_HINT,
   SIGN_IN_LAUNCH_FAILED_HINT,
 } from "../../auth/constants";
-import { requestStartSignIn } from "../../auth/requestAuthRuntime";
+import { requestStartSignIn } from "../../auth/runtime/requestAuthRuntime";
 import { useAuthSession } from "../../settings/useAuthSession";
 import { WatchlistStar } from "../watchlist/WatchlistStar";
 import {

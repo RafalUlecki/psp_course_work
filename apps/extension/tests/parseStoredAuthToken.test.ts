@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { parseStoredAuthToken } from "../src/auth/authTokenStorage";
+import { parseStoredAuthToken } from "../src/auth/storage/authTokenStorage";
 
 describe("parseStoredAuthToken", () => {
   it("should return the token when it is a non-empty string", () => {

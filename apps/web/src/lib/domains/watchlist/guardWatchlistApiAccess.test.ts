@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { createToken } from "../../platform/auth/createToken";
+import { createToken } from "../../platform/auth/token/createToken";
 import { UNAUTHORIZED_ERROR } from "../../platform/auth/errors";
-import { createMemoryAuthTokenStore } from "../../platform/auth/memoryAuthTokenStore";
-import { createMemoryUserStore } from "../../platform/auth/memoryUserStore";
-import { hashPassword } from "../../platform/auth/passwordHash";
-import type { ExtensionClientConfig } from "../../platform/auth/types/requireExtensionClient";
+import { createMemoryAuthTokenStore } from "../../platform/auth/stores/memoryAuthTokenStore";
+import { createMemoryUserStore } from "../../platform/auth/stores/memoryUserStore";
+import { hashPassword } from "../../platform/auth/env/passwordHash";
+import type { ExtensionClientConfig } from "../../platform/auth/extension/types/requireExtensionClient";
 import { guardWatchlistApiAccess } from "./guardWatchlistApiAccess";
 
 const TEST_KEY = "test-extension-api-key";

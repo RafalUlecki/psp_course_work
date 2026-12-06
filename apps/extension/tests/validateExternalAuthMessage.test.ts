@@ -5,8 +5,8 @@ import { AUTH_TOKEN_MESSAGE_TYPE } from "../src/auth/constants";
 import {
   asAsyncPendingAuthStateStore,
   createPendingAuthStateStore,
-} from "../src/auth/pendingAuthState";
-import { validateExternalAuthMessage } from "../src/auth/validateExternalAuthMessage";
+} from "../src/auth/handoff/pendingAuthState";
+import { validateExternalAuthMessage } from "../src/auth/handoff/validateExternalAuthMessage";
 
 describe("validateExternalAuthMessage", () => {
   it("should accept a valid message from localhost when the state matches", async () => {

@@ -1,4 +1,4 @@
-import { handleRegisterRequest } from "@/src/lib/platform/auth/handleRegisterRequest";
+import { handleRegisterRequest } from "@/src/lib/platform/auth/handlers/handleRegisterRequest";
 import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const registerCorsHeaders = {

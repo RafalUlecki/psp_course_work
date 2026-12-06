@@ -1,7 +1,7 @@
 import {
   HOVERATE_EXTENSION_KEY_HEADER,
   HOVERATE_EXTENSION_ORIGIN_HEADER,
-} from "@/src/lib/platform/auth/types/requireExtensionClient";
+} from "@/src/lib/platform/auth/extension/types/requireExtensionClient";
 import { createExtensionApiRouteHandlers } from "@/src/lib/platform/http/extensionApiRoute";
 import { guardWatchlistApiAccess } from "@/src/lib/domains/watchlist/guardWatchlistApiAccess";
 import { handleWatchlistRequest } from "@/src/lib/domains/watchlist/handleWatchlistRequest";

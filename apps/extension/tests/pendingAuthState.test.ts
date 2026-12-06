@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   createPendingAuthStateStore,
-} from "../src/auth/pendingAuthState";
+} from "../src/auth/handoff/pendingAuthState";
 
 describe("pendingAuthState", () => {
   it("should accept a state exactly once before it expires", () => {

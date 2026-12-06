@@ -1,5 +1,5 @@
-import { handleRefreshRequest } from "@/src/lib/platform/auth/handleRefreshRequest";
-import { HOVERATE_EXTENSION_KEY_HEADER } from "@/src/lib/platform/auth/types/requireExtensionClient";
+import { handleRefreshRequest } from "@/src/lib/platform/auth/handlers/handleRefreshRequest";
+import { HOVERATE_EXTENSION_KEY_HEADER } from "@/src/lib/platform/auth/extension/types/requireExtensionClient";
 import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const refreshCorsHeaders = {

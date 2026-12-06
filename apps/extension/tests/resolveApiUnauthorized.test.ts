@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import {
   handleUnauthorizedResponse,
   isUnauthorizedResponse,
-} from "../src/auth/resolveApiUnauthorized";
+} from "../src/auth/http/resolveApiUnauthorized";
 
 describe("resolveApiUnauthorized", () => {
   it("should detect a 401 response", () => {

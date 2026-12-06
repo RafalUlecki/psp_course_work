@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { AUTH_TOKEN_MESSAGE_TYPE } from "../src/auth/constants";
-import { parseExternalAuthMessage } from "../src/auth/parseExternalAuthMessage";
+import { parseExternalAuthMessage } from "../src/auth/handoff/parseExternalAuthMessage";
 
 describe("parseExternalAuthMessage", () => {
   it("should return null when the message type is not prophover auth", () => {

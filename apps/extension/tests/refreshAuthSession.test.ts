@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 
-import { refreshAuthSession } from "../src/auth/refreshAuthSession";
+import { refreshAuthSession } from "../src/auth/refresh/refreshAuthSession";
 
 const originalChrome = globalThis.chrome;
 

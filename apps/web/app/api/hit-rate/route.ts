@@ -8,7 +8,7 @@ import {
   logShownPrediction,
   shouldLogHitRatePrediction,
 } from "@/src/lib/domains/predictionLog/logShownPrediction";
-import { isGuardExtensionApiAccessOk } from "@/src/lib/platform/auth/requireExtensionClient";
+import { isGuardExtensionApiAccessOk } from "@/src/lib/platform/auth/extension/requireExtensionClient";
 import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const hitRateCorsHeaders = buildExtensionCorsHeaders({

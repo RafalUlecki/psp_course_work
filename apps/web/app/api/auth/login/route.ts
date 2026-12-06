@@ -1,4 +1,4 @@
-import { handleLoginRequest } from "@/src/lib/platform/auth/handleLoginRequest";
+import { handleLoginRequest } from "@/src/lib/platform/auth/handlers/handleLoginRequest";
 import { withRateLimit } from "@/src/lib/platform/rateLimit/rateLimit";
 
 const loginCorsHeaders = {

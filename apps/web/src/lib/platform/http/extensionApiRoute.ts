@@ -1,13 +1,13 @@
 import {
   guardExtensionApiAccess,
   isGuardExtensionApiAccessOk,
-} from "../auth/requireExtensionClient";
+} from "../auth/extension/requireExtensionClient";
 import {
   HOVERATE_EXTENSION_KEY_HEADER,
   HOVERATE_EXTENSION_ORIGIN_HEADER,
-} from "../auth/types/requireExtensionClient";
-import type { RequireAuthSuccess } from "../auth/types/requireAuth";
-import type { GuardExtensionApiAccessResult } from "../auth/types/requireExtensionClient";
+} from "../auth/extension/types/requireExtensionClient";
+import type { RequireAuthSuccess } from "../auth/session/types/requireAuth";
+import type { GuardExtensionApiAccessResult } from "../auth/extension/types/requireExtensionClient";
 import { withRateLimit } from "../rateLimit/rateLimit";
 
 export const extensionApiAllowHeaders = (props: {

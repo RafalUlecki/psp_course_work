@@ -1,8 +1,8 @@
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "@/src/lib/platform/auth/requireAuthenticatedSession";
-import { handleAuthRevokeRequest } from "@/src/lib/platform/auth/handleAuthRevokeRequest";
+} from "@/src/lib/platform/auth/session/requireAuthenticatedSession";
+import { handleAuthRevokeRequest } from "@/src/lib/platform/auth/handlers/handleAuthRevokeRequest";
 import { createExtensionApiRouteHandlers } from "@/src/lib/platform/http/extensionApiRoute";
 
 const revokeHandlers = createExtensionApiRouteHandlers({

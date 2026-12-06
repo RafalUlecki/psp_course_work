@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import type {
   RequireAuthAuthenticated,
   RequireAuthSkipped,
-} from "../../platform/auth/types/requireAuth";
+} from "../../platform/auth/session/types/requireAuth";
 import type { UserRole } from "hoverate/shared/auth/userRole";
 import { createMemoryUserPreferencesStore } from "../userPreferences/memoryUserPreferencesStore";
 import type { UserPreferencesStore } from "../userPreferences/types/userPreferencesStore";

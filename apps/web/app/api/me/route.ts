@@ -1,7 +1,7 @@
 import {
   isRequireAuthenticatedSessionOk,
   requireAuthenticatedSession,
-} from "@/src/lib/platform/auth/requireAuthenticatedSession";
+} from "@/src/lib/platform/auth/session/requireAuthenticatedSession";
 import { createExtensionApiRouteHandlers } from "@/src/lib/platform/http/extensionApiRoute";
 import { handleMeRequest } from "@/src/lib/domains/me/handleMeRequest";
 

@@ -1,5 +1,5 @@
-import type { RequireAuthAuthenticated } from "../../platform/auth/types/requireAuth";
-import type { RequireAuthSkipped } from "../../platform/auth/types/requireAuth";
+import type { RequireAuthAuthenticated } from "../../platform/auth/session/types/requireAuth";
+import type { RequireAuthSkipped } from "../../platform/auth/session/types/requireAuth";
 import type { UserRole } from "hoverate/shared/auth/userRole";
 import { handleWatchlistRequest } from "./handleWatchlistRequest";
 import type { WatchlistHttpResult } from "./types/api";

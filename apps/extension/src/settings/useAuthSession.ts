@@ -4,9 +4,9 @@ import {
   AUTH_SESSION_EXPIRED_STORAGE_KEY,
   AUTH_TOKEN_STORAGE_KEY,
 } from "../auth/constants";
-import { readAuthSessionExpired, readAuthToken } from "../auth/authTokenStorage";
-import type { MeProfile } from "../auth/types/meProfile";
-import { requestFetchProfile } from "../auth/requestAuthRuntime";
+import { readAuthSessionExpired, readAuthToken } from "../auth/storage/authTokenStorage";
+import type { MeProfile } from "../auth/profile/types/meProfile";
+import { requestFetchProfile } from "../auth/runtime/requestAuthRuntime";
 
 export interface AuthSessionState {
   signedIn: boolean;

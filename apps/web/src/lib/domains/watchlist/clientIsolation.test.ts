@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { RequireAuthAuthenticated } from "../../platform/auth/types/requireAuth";
+import type { RequireAuthAuthenticated } from "../../platform/auth/session/types/requireAuth";
 import { handleWatchlistRequest } from "./handleWatchlistRequest";
 import type { WatchlistHttpResult } from "./types/api";
 import type { WatchlistStore } from "./types/watchlistStore";

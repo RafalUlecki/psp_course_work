@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { createMemoryUserStore } from "@/src/lib/platform/auth/memoryUserStore";
-import { hashPassword } from "@/src/lib/platform/auth/passwordHash";
+import { createMemoryUserStore } from "@/src/lib/platform/auth/stores/memoryUserStore";
+import { hashPassword } from "@/src/lib/platform/auth/env/passwordHash";
 
 import { handleMeRequest } from "./handleMeRequest";
 

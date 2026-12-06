@@ -6,8 +6,8 @@ import {
   readAuthSessionExpired,
   readAuthToken,
   writeAuthToken,
-} from "../src/auth/authTokenStorage";
-import { handleUnauthorizedResponse } from "../src/auth/resolveApiUnauthorized";
+} from "../src/auth/storage/authTokenStorage";
+import { handleUnauthorizedResponse } from "../src/auth/http/resolveApiUnauthorized";
 
 interface MemoryLocalStorage {
   get: (

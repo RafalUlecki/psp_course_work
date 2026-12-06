@@ -3,17 +3,17 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 
-import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/web/auth/browserAuthAccessExpiresHandoffStorage";
-import { browserAuthRefreshHandoffStorage } from "@/src/lib/web/auth/browserAuthRefreshHandoffStorage";
-import { browserAuthTokenStorage } from "@/src/lib/web/auth/browserAuthTokenStorage";
+import { browserAuthAccessExpiresHandoffStorage } from "@/src/lib/web/auth/storage/browserAuthAccessExpiresHandoffStorage";
+import { browserAuthRefreshHandoffStorage } from "@/src/lib/web/auth/storage/browserAuthRefreshHandoffStorage";
+import { browserAuthTokenStorage } from "@/src/lib/web/auth/storage/browserAuthTokenStorage";
 import { AUTH_SIGN_IN_PATH, EXTENSION_UNREACHABLE_NOTE } from "@/src/lib/web/auth/constants";
-import { readAuthFlowQueryParams } from "@/src/lib/web/auth/readAuthFlowQueryParams";
+import { readAuthFlowQueryParams } from "@/src/lib/web/auth/navigation/readAuthFlowQueryParams";
 import {
   clearExtensionHandoffComplete,
   readExtensionHandoffComplete,
-} from "@/src/lib/web/auth/extensionHandoffSessionStorage";
-import { resolveAuthHandoff } from "@/src/lib/web/auth/resolveAuthHandoff";
-import type { ResolveAuthHandoffResult } from "@/src/lib/web/auth/resolveAuthHandoff";
+} from "@/src/lib/web/auth/storage/extensionHandoffSessionStorage";
+import { resolveAuthHandoff } from "@/src/lib/web/auth/handoff/resolveAuthHandoff";
+import type { ResolveAuthHandoffResult } from "@/src/lib/web/auth/handoff/resolveAuthHandoff";
 
 import { AuthPageFrame } from "./components/AuthPageFrame";
 import { HoverateMascot } from "./components/HoverateMascot";
