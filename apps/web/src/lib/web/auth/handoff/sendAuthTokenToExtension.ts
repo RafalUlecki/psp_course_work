@@ -1,7 +1,7 @@
 import { HOVERATE_AUTH_TOKEN_MESSAGE_TYPE } from "../constants";
 import { isValidChromeExtensionId } from "./isValidChromeExtensionId";
 import { isValidHandoffState } from "./isValidHandoffState";
-import type { ChromeRuntimeSendMessageResponse } from "../../types/chromeRuntime";
+import type { ChromeRuntimeSendMessageResponse } from "../types/chromeRuntime";
 import type {
   SendAuthTokenToExtensionProps,
   SendAuthTokenToExtensionResult,

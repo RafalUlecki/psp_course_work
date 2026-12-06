@@ -1,6 +1,9 @@
-import type { DemoCsvSize, MachineConditions } from "../../cli/collectConditions";
-import type { PerfFetch } from "./fetchLike";
-import type { LatencySummary } from "../../report/percentile";
+import type {
+  DemoCsvSize,
+  MachineConditions,
+} from "../../cli/types/collectConditions";
+import type { PerfFetch } from "../../request/types/fetchLike";
+import type { LatencySummary } from "../../report/types/percentile";
 
 export interface RunHitRatePerfProps {
   baseUrl: string;

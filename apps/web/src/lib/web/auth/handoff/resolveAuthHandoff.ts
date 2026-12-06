@@ -2,7 +2,7 @@ import { isExtensionAuthFlow } from "../navigation/isExtensionAuthFlow";
 import { isValidHandoffState } from "./isValidHandoffState";
 import { resolveExtensionTargetId } from "./resolveExtensionTargetId";
 import { sendAuthTokenToExtension } from "./sendAuthTokenToExtension";
-import type { ChromeRuntime } from "../../types/chromeRuntime";
+import type { ChromeRuntime } from "../types/chromeRuntime";
 import type { SendAuthTokenToExtensionResult } from "./types/sendAuthTokenToExtension";
 
 interface ResolveAuthHandoffProps {

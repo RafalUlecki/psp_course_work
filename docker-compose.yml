@@ -28,6 +28,8 @@ services:
       - .env
     environment:
       NODE_ENV: production
+      # Override .env so the web container always uses Compose Postgres (not host.docker.internal / local PG on :5432).
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
     depends_on:
       postgres:
         condition: service_healthy

@@ -1,5 +1,6 @@
 import type { MeProfile } from "./auth/profile/types/meProfile";
 import {
+  clearAuthSessionExpired,
   readAuthSessionExpired,
   readAuthToken,
 } from "./auth/storage/authTokenStorage";
@@ -91,7 +92,10 @@ const refreshAccountSection = async (): Promise<void> => {
 
 const bindActions = (): void => {
   signInButton().addEventListener("click", () => {
-    requestStartSignIn();
+    void clearAuthSessionExpired().then(async () => {
+      await refreshAccountSection();
+      await requestStartSignIn();
+    });
   });
 
   signOutButton().addEventListener("click", () => {
@@ -100,7 +104,7 @@ const bindActions = (): void => {
 };
 
 const main = async (): Promise<void> => {
-  versionLine().textContent = `Settings · v${__PROPHOVER_EXTENSION_VERSION__} · Extension ID ${chrome.runtime.id} (set EXTENSION_ALLOWED_ORIGINS to chrome-extension://${chrome.runtime.id} in apps/web/.env)`;
+  versionLine().textContent = `Settings · v${__PROPHOVER_EXTENSION_VERSION__} · Extension ID ${chrome.runtime.id} (root .env / Compose: EXTENSION_ALLOWED_ORIGINS=chrome-extension://${chrome.runtime.id})`;
   bindActions();
   await refreshAccountSection();
 

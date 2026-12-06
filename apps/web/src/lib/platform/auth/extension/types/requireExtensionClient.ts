@@ -3,8 +3,10 @@ import {
   HOVERATE_EXTENSION_ORIGIN_HEADER,
 } from "hoverate/shared/http/extensionHeaders";
 
-import type { RequireAuthProps } from "../../session/requireAuth";
-import type { RequireAuthResult } from "../../session/requireAuth";
+import type {
+  RequireAuthProps,
+  RequireAuthResult,
+} from "../../session/types/requireAuth";
 import type { UnauthorizedHttpResult } from "../../session/types/unauthorizedResult";
 
 export { HOVERATE_EXTENSION_KEY_HEADER, HOVERATE_EXTENSION_ORIGIN_HEADER };

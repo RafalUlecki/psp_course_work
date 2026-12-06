@@ -67,7 +67,10 @@ COPY --from=builder --chown=nextjs:nodejs /repo/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /repo/package.json ./package.json
 COPY --from=builder --chown=nextjs:nodejs /repo/shared ./shared
 COPY --from=builder --chown=nextjs:nodejs /repo/apps/web ./apps/web
-COPY --chmod=755 --chown=nextjs:nodejs apps/web/docker-entrypoint.sh /repo/apps/web/docker-entrypoint.sh
+COPY apps/web/docker-entrypoint.sh /repo/apps/web/docker-entrypoint.sh
+RUN sed -i 's/\r$//' /repo/apps/web/docker-entrypoint.sh \
+  && chmod 755 /repo/apps/web/docker-entrypoint.sh \
+  && chown nextjs:nodejs /repo/apps/web/docker-entrypoint.sh
 
 WORKDIR /repo/apps/web
 
@@ -75,4 +78,4 @@ USER nextjs
 
 EXPOSE 3000
 
-ENTRYPOINT ["./docker-entrypoint.sh"]
+ENTRYPOINT ["/bin/sh", "./docker-entrypoint.sh"]

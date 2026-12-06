@@ -1,4 +1,4 @@
-import type { AuthTokenKind } from "./authTokenKind";
+import type { AuthTokenKind } from "../../token/types/authTokenKind";
 
 export interface AuthTokenRecord {
   id: string;

@@ -1,4 +1,4 @@
-import type { RequireAuthSuccess } from "../../session/requireAuth";
+import type { RequireAuthSuccess } from "../../session/types/requireAuth";
 import type { UnauthorizedHttpResult } from "../../session/types/unauthorizedResult";
 
 export interface HandleAuthRevokeRequestProps {

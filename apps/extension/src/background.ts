@@ -142,11 +142,12 @@ const apiFetch = async (
   const token = await readAuthToken();
   const headers = buildAuthorizedHeaders(token, init?.headers);
   let response = await fetch(url, { ...init, headers });
+  let refreshSucceeded = false;
 
   if (isUnauthorizedResponse(response) && allowRefreshRetry && token !== null) {
-    const refreshed = await rotateAuthSession();
+    refreshSucceeded = await rotateAuthSession();
 
-    if (refreshed) {
+    if (refreshSucceeded) {
       const retryToken = await readAuthToken();
       const retryHeaders = buildAuthorizedHeaders(retryToken, init?.headers);
       response = await fetch(url, { ...init, headers: retryHeaders });
@@ -154,10 +155,15 @@ const apiFetch = async (
   }
 
   if (isUnauthorizedResponse(response)) {
-    await handleUnauthorizedResponse({
-      hadToken: token !== null,
-      onMarkSessionExpired: markAuthSessionExpired,
-    });
+    const likelyInvalidToken =
+      token !== null && !(allowRefreshRetry && refreshSucceeded);
+
+    if (likelyInvalidToken) {
+      await handleUnauthorizedResponse({
+        hadToken: true,
+        onMarkSessionExpired: markAuthSessionExpired,
+      });
+    }
   }
 
   return response;

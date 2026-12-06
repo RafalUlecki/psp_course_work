@@ -1,15 +1,20 @@
 #!/bin/sh
 set -eu
 
+WEB_ROOT="/repo/apps/web"
+BIN="/repo/node_modules/.bin"
+
 if [ -z "${DATABASE_URL:-}" ]; then
   echo "DATABASE_URL is not set" >&2
   exit 1
 fi
 
+cd "${WEB_ROOT}"
+
 echo "Applying Prisma migrations..."
 attempt=1
 max_attempts=30
-until ./node_modules/.bin/prisma migrate deploy; do
+until "${BIN}/prisma" migrate deploy; do
   if [ "${attempt}" -ge "${max_attempts}" ]; then
     echo "prisma migrate deploy failed after ${attempt} attempts" >&2
     exit 1
@@ -20,7 +25,7 @@ until ./node_modules/.bin/prisma migrate deploy; do
 done
 
 echo "Seeding demo data (idempotent)..."
-./node_modules/.bin/tsx prisma/seedDemo.ts
+"${BIN}/tsx" prisma/seedDemo.ts
 
 echo "Starting Next.js on ${HOSTNAME:-0.0.0.0}:${PORT:-3000}..."
-exec ./node_modules/.bin/next start --hostname "${HOSTNAME:-0.0.0.0}" --port "${PORT:-3000}"
+exec "${BIN}/next" start --hostname "${HOSTNAME:-0.0.0.0}" --port "${PORT:-3000}"

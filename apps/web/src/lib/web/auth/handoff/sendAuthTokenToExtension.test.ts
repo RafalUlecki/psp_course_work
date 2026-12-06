@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { sendAuthTokenToExtension } from "./sendAuthTokenToExtension";
-import type { ChromeRuntime } from "../../types/chromeRuntime";
+import type { ChromeRuntime } from "../types/chromeRuntime";
 
 const VALID_EXT_ID = "abababababababababababababababab";
 

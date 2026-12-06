@@ -1,4 +1,7 @@
-import type { DemoCsvSize, MachineConditions } from "../../cli/collectConditions";
+import type {
+  DemoCsvSize,
+  MachineConditions,
+} from "../../cli/types/collectConditions";
 import type { LatencySummary } from "./percentile";
 
 export interface FormatPerfReportProps {

@@ -1,7 +1,7 @@
 import { isExtensionAuthFlow } from "../navigation/isExtensionAuthFlow";
 import { readAuthFlowQueryParams } from "../navigation/readAuthFlowQueryParams";
 import { resolveAuthHandoff } from "./resolveAuthHandoff";
-import type { ChromeRuntime } from "../../types/chromeRuntime";
+import type { ChromeRuntime } from "../types/chromeRuntime";
 import type { ResolveAuthHandoffResult } from "./resolveAuthHandoff";
 
 interface CompleteExtensionSignInHandoffProps {

@@ -1,4 +1,4 @@
-import type { PerfFetch } from "./fetchLike";
+import type { PerfFetch } from "../../request/types/fetchLike";
 
 export interface ProbeHitRateAuthProps {
   baseUrl: string;
