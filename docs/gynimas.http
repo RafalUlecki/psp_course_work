@@ -1,0 +1,143 @@
+# PropHover — gynimo HTTP užklausos (VS Code REST Client / IntelliJ HTTP Client)
+# Prieš paleidimą: nustatykite kintamuosius žemiau. Nekomituokite tikrų slaptų reikšmių.
+
+@baseUrl = http://localhost:3000
+@extensionKey = dev-extension-api-key-change-me
+@extensionOrigin = chrome-extension://YOUR_UNPACKED_EXTENSION_ID
+
+@emailAdminA = admin-a@prophover.local
+@passwordAdminA = password-admin-a
+@emailMemberA = member-a@prophover.local
+@passwordMemberA = password-member-a
+@emailAdminB = admin-b@prophover.local
+@passwordAdminB = password-admin-b
+
+@hitRateQuery = playerId=203999&stat=PTS&line=24.5
+
+### Login — A admin (išsaugokite token iš atsako)
+# @name loginAdminA
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{emailAdminA}}",
+  "password": "{{passwordAdminA}}"
+}
+
+### Login — A member
+# @name loginMemberA
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{emailMemberA}}",
+  "password": "{{passwordMemberA}}"
+}
+
+### Login — B admin
+# @name loginAdminB
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{emailAdminB}}",
+  "password": "{{passwordAdminB}}"
+}
+
+@tokenA = {{loginAdminA.response.body.token}}
+@tokenAMember = {{loginMemberA.response.body.token}}
+@tokenB = {{loginAdminB.response.body.token}}
+
+### Watchlist B — pirmo įrašo id
+# @name watchlistB
+GET {{baseUrl}}/api/watchlist
+Authorization: Bearer {{tokenB}}
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+@bItemId = {{watchlistB.response.body.items[0].id}}
+
+### Cross-client: A skaito B įrašą → 403
+GET {{baseUrl}}/api/watchlist?id={{bItemId}}
+Authorization: Bearer {{tokenA}}
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+### Rolės: visų A watchlist — admin
+GET {{baseUrl}}/api/client/watchlists
+Authorization: Bearer {{tokenA}}
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+### Rolės: visų A watchlist — member → 403
+GET {{baseUrl}}/api/client/watchlists
+Authorization: Bearer {{tokenAMember}}
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+### Client settings — member PATCH → 403
+PATCH {{baseUrl}}/api/client-settings
+Authorization: Bearer {{tokenAMember}}
+Content-Type: application/json
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+{
+  "defaultLastN": 5
+}
+
+### Client settings — admin PATCH defaultLastN=5
+PATCH {{baseUrl}}/api/client-settings
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+{
+  "defaultLastN": 5
+}
+
+### Hit-rate be lastN — A (tikėtina n=5 atsake)
+GET {{baseUrl}}/api/hit-rate?{{hitRateQuery}}
+Authorization: Bearer {{tokenA}}
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+### Hit-rate be lastN — B (tikėtina n=10)
+GET {{baseUrl}}/api/hit-rate?{{hitRateQuery}}
+Authorization: Bearer {{tokenB}}
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+### Extension guard: Bearer be plėtinio antraščių → 401
+GET {{baseUrl}}/api/hit-rate?{{hitRateQuery}}
+Authorization: Bearer {{tokenA}}
+
+### Extension guard: neteisingas Origin
+GET {{baseUrl}}/api/hit-rate?{{hitRateQuery}}
+Authorization: Bearer {{tokenA}}
+X-PropHover-Key: {{extensionKey}}
+Origin: chrome-extension://wrongwrongwrongwrongwrongwrongwrongw
+
+### Rate limit — paleiskite 11 kartų rankiniu būdu (11-as → 429)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{emailAdminA}}",
+  "password": "wrong"
+}
+
+### Atkurti defaultLastN=10
+PATCH {{baseUrl}}/api/client-settings
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+X-PropHover-Key: {{extensionKey}}
+Origin: {{extensionOrigin}}
+
+{
+  "defaultLastN": 10
+}
+
+### Accuracy (viešas)
+GET {{baseUrl}}/api/accuracy
